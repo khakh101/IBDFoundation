@@ -1,3 +1,4 @@
+import Link from "next/link";
 // The interactive or drawn parts a written page can ask for, by name.
 import { CrohnsTypes, ColitisExtent, Microscope } from "./Walls";
 import { DaysGuide } from "./DaysGuide";
@@ -16,7 +17,16 @@ const WIDGETS: Record<string, () => React.ReactNode> = {
   events: () => <Events />,
   reviews: () => <Reviews />,
   "welcome-kit": () => <WelcomeKit />,
-  "join-form": () => <JoinForm />,
+  "join-form": () => (
+    <>
+      <div className="when-out">
+        <JoinForm />
+      </div>
+      <p className="join when-in">
+        You are logged in. <Link href="/members">Go to my account</Link>
+      </p>
+    </>
+  ),
   "inside-crohns": () => <Passage id="crohns" />,
   "inside-uc": () => <Passage id="uc" />,
   "inside-mc": () => <Passage id="mc" />,

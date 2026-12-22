@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { bmi, group, lost } from "../src/lib/bmi";
 import { work, type Score } from "../src/lib/score";
 
 test.describe("the cookie choice", () => {
@@ -36,13 +37,21 @@ test("reading tools stay on from page to page, and nothing overflows with them",
   }
 });
 
-test("the question about the page comes near its end, sends the answers and does not ask twice", async ({ page }) => {
+test("the question about a page waits five minutes, stays off the home page, sends the answers and asks only once", async ({ page }) => {
   let sent: Record<string, unknown> = {};
   await page.route("**/api/feedback", (r) => ((sent = r.request().postDataJSON()), r.fulfill({ json: {} })));
-  await page.goto("/learn/surgery");
+  await page.clock.install();
   const ask = page.locator(".ask");
+  await page.goto("/");
+  await expect(page.locator(".access-btn")).toBeVisible();
+  await page.clock.runFor("10:00");
   await expect(ask).toHaveCount(0);
+  await page.goto("/learn/surgery");
+  await expect(page.locator(".access-btn")).toBeVisible();
   await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+  await page.clock.runFor("04:55");
+  await expect(ask).toHaveCount(0);
+  await page.clock.runFor("00:06");
   await expect(ask).toBeVisible();
   await expect(ask.locator("input[type=range]")).toHaveCount(0);
   await ask.getByRole("button", { name: "No", exact: true }).click();
@@ -51,9 +60,9 @@ test("the question about the page comes near its end, sends the answers and does
   await ask.getByRole("button", { name: "Send" }).click();
   await expect(ask).toContainText("Thank you");
   expect(sent).toMatchObject({ page: "/learn/surgery", useful: false, length: 3, clarity: 1, answered: 3, comment: "A correction" });
-  await page.reload();
-  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
-  await page.waitForTimeout(400);
+  await page.goto("/learn/medications");
+  await expect(page.locator(".access-btn")).toBeVisible();
+  await page.clock.runFor("06:00");
   await expect(ask).toHaveCount(0);
 });
 
@@ -90,7 +99,7 @@ test("only the general contact form asks for a topic", async ({ page }) => {
 });
 
 test("the members' area and the staff page need a login", async ({ page }) => {
-  for (const href of ["/members", "/members/booklet", "/staff"]) {
+  for (const href of ["/members", "/members/booklet", "/members/medicines", "/members/foods", "/members/diary", "/members/bmi", "/members/details", "/staff"]) {
     await page.goto(href);
     await expect(page, href).toHaveURL(/\/sign-in/);
   }
@@ -113,4 +122,29 @@ test("scores add up, and an unanswered item is never taken as normal", () => {
   expect(work(rule, { 0: "6", 1: "90" }).label).toBeUndefined();
   expect(work(rule, { 0: "6", 1: "90", 2: "30" }).label).toBe("no");
   expect(work(rule, { 0: "999" }).bad).toEqual([0]);
+});
+
+test("a logged-in reader is offered the account, not joining or logging in", async ({ page, context }) => {
+  await page.goto("/membership");
+  const nav = page.locator("#primary-nav .join-in");
+  await expect(nav.getByRole("link", { name: "Become a member" })).toBeVisible();
+  await expect(nav.getByRole("link", { name: "My account" })).toBeHidden();
+  await context.addCookies([{ name: "ibd-in", value: "1", url: page.url() }]);
+  for (const href of ["/", "/membership"]) {
+    await page.goto(href);
+    await expect(nav.getByRole("link", { name: "My account" }), href).toBeVisible();
+    await expect(page.locator('a[href="/membership"]:visible, a[href="/sign-in"]:visible'), href).toHaveCount(0);
+  }
+  await expect(page.locator("form.join")).toBeHidden();
+  // the mark is only a hint: whoever sees the log-in page is not logged in
+  await page.goto("/sign-in");
+  await expect(nav.getByRole("link", { name: "Log in" })).toBeVisible();
+});
+
+test("BMI and weight loss follow the NHS sums", () => {
+  expect(bmi(170, 70)).toBe(24.2);
+  expect([18.4, 18.5, 25, 30].map((v) => group(v, false))).toEqual(["underweight", "healthy weight", "overweight", "obese"]);
+  expect([22.9, 23, 27.5].map((v) => group(v, true))).toEqual(["healthy weight", "overweight", "obese"]);
+  expect(lost(80, 76)).toBe(5);
+  expect(lost(70, 77)).toBe(-10);
 });

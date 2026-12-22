@@ -1,10 +1,11 @@
 "use client";
-// Slides in on the right towards the end of a page and asks whether it was useful.
+// Slides in after five minutes on a page and asks, once per visit, whether it was useful.
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { sendForm, type FormResult } from "@/lib/send-form";
 
-const QUIET = /^\/(sign-in|members|staff|urgent-help)(\/|$)/;
+const QUIET = /^\/($|(sign-in|members|staff|urgent-help)(\/|$))/;
+const WAIT = 5 * 60_000;
 const SLIDERS = [
   { name: "length", label: "Length", marks: ["Too short", "Just right", "Too long"] },
   { name: "clarity", label: "Easy to understand", marks: ["Very hard", "In between", "Very easy"] },
@@ -15,7 +16,7 @@ const FAILED: Partial<Record<FormResult, string>> = {
   not_configured: "This form is not open yet.",
   error: "That did not work. Please try again.",
 };
-const key = (page: string) => `ibd-asked:${page}`;
+const KEY = "ibd-asked";
 
 export function Feedback() {
   const page = usePathname();
@@ -30,26 +31,17 @@ function Ask({ page }: { page: string }) {
 
   useEffect(() => {
     try {
-      if (sessionStorage.getItem(key(page))) return;
+      if (sessionStorage.getItem(KEY)) return;
     } catch {
       /* private browsing: ask anyway */
     }
-    const main = document.getElementById("main")!;
-    const check = () => {
-      const r = main.getBoundingClientRect();
-      // the reader has scrolled, and the end of the text is less than a screen away
-      if (window.scrollY > 200 && r.bottom < window.innerHeight * 1.9) {
-        setOpen(true);
-        window.removeEventListener("scroll", check);
-      }
-    };
-    window.addEventListener("scroll", check, { passive: true });
-    return () => window.removeEventListener("scroll", check);
-  }, [page]);
+    const wait = setTimeout(() => setOpen(true), WAIT);
+    return () => clearTimeout(wait);
+  }, []);
 
   const remember = () => {
     try {
-      sessionStorage.setItem(key(page), "1");
+      sessionStorage.setItem(KEY, "1");
     } catch {
       /* it will ask again next time */
     }

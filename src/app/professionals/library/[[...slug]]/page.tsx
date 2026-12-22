@@ -13,7 +13,7 @@ import { membership } from "@/lib/pro";
 const SHELVES = ["Score calculators", "Treatment steps", "Medicines", "Risk and safety", "For your clinic"];
 
 type Props = { params: Promise<{ slug?: string[] }> };
-export const metadata: Metadata = { title: "Members' library", robots: { index: false } };
+export const metadata: Metadata = { title: "Professional library", robots: { index: false } };
 
 export default async function Library({ params }: Props) {
   const slug = (await params).slug;
@@ -23,7 +23,7 @@ export default async function Library({ params }: Props) {
     return (
       <article className="page">
         <header className="page-head">
-          <h1>Members&rsquo; library</h1>
+          <h1>Professional library</h1>
           <p className="lead">This part of the site is for healthcare professionals with a yearly membership.</p>
         </header>
         <div className="prose locked">
@@ -64,7 +64,7 @@ export default async function Library({ params }: Props) {
     return (
       <>
         <p className="pro-back">
-          <Link href="/professionals/library">Members&rsquo; library</Link>
+          <Link href="/professionals/library">Professional library</Link>
         </p>
         <Article page={renderPage(data.body, { glossary: false })} sources />
       </>
@@ -75,7 +75,7 @@ export default async function Library({ params }: Props) {
   return (
     <article className="page">
       <header className="page-head">
-        <h1>Members&rsquo; library</h1>
+        <h1>Professional library</h1>
         <p className="lead">Every page ends with its references. Nothing you enter in a calculator is stored or sent.</p>
         <p className="page-review">
           Logged in as {email}. Membership paid until {day(until!)}.

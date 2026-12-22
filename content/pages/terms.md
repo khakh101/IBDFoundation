@@ -22,7 +22,7 @@ You may read, link to and print our pages for personal use, and give printed pag
 
 ## Letters of support and membership cards
 
-A letter of support is general information about IBD. It is not medical evidence and it cannot promise a result. The toilet card is a polite request and gives no legal right.
+A letter of support is general information about IBD. It is not medical evidence and it cannot promise a result. The toilet card is for members who have IBD. It is a polite request and gives no legal right.
 
 ## Professional library
 

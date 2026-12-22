@@ -11,7 +11,8 @@ related:
 ## What stays on your device
 
 - **My questions.** The list you save for your appointment is stored in your browser. It is never sent to us
-- **The urgent help message and the question at the end of a page.** If you close them, your browser remembers that until you close the tab
+- **Your medicines and your symptom diary** in the members' area. They are stored in your browser only and never sent to us. On a shared computer, delete the diary when you are done
+- **The urgent help message and the question about a page.** If you close them, your browser remembers that until you close the tab
 - **Your reading settings,** such as larger text, and **your cookie choice,** which we ask for again after six months
 
 When you log in, we set the cookies that keep you logged in, and one that tells the menu to say "My account". They are not used for anything else. Apart from these there is only the live chat, described below, and it needs your permission. You can change that at any time with *Cookie choices* at the bottom of every page.

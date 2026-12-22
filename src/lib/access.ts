@@ -11,6 +11,9 @@ const KEY = "ibd-access";
 
 export const ACCESS_BOOT = `try{var a=JSON.parse(localStorage.getItem('${KEY}')||'{}'),h=document.documentElement;for(var k in a)if(a[k]&&a[k]!=='normal'&&a[k]!=='none')h.setAttribute('data-a-'+k,a[k]);}catch(e){}`;
 
+/** Marks the page for a logged-in reader before it is painted. It only shows and hides links. */
+export const LOGIN_BOOT = `if(document.cookie.includes('ibd-in=1'))document.documentElement.setAttribute('data-in','')`;
+
 export function readAccess(): Access {
   try {
     return { ...PLAIN, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") };

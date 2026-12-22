@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { day, daysUntil, type Member } from "@/lib/members";
 import { account } from "@/lib/pro";
+import { signOut } from "@/app/sign-in/actions";
 import { kitPosted, savePro, settle } from "./actions";
 
 export const metadata: Metadata = { title: "Moderation", robots: { index: false } };
@@ -31,7 +32,8 @@ export default async function Staff({ searchParams }: { searchParams: Promise<{ 
       <header className="page-head">
         <h1>Moderation</h1>
         <p className="page-review">
-          Logged in as {me.email}. <Link href="/members">Back to your account</Link>
+          Logged in as {me.email}.{" "}
+          {me.member && <Link href="/members">Back to your account</Link>}
         </p>
       </header>
       <nav className="tabs" aria-label="Moderation">
@@ -50,6 +52,9 @@ export default async function Staff({ searchParams }: { searchParams: Promise<{ 
       {show === "messages" && <MessageList me={me} done={done} />}
       {show === "members" && <MemberList me={me} />}
       {show === "professionals" && <ProList me={me} />}
+      <form action={signOut} className="signout">
+        <button className="btn btn-member">Log out</button>
+      </form>
     </article>
   );
 }
@@ -111,7 +116,7 @@ async function MessageList({ me, done }: { me: Me; done: boolean }) {
 }
 
 async function MemberList({ me }: { me: Me }) {
-  const { data } = await me.db.from("members").select("email,first_name,last_name,address,postcode,wants_kit,kit_sent_on,renews_on,joined_on").order("joined_on").limit(1000);
+  const { data } = await me.db.from("members").select("email,first_name,last_name,reason,address,postcode,wants_kit,kit_sent_on,renews_on,joined_on").order("joined_on").limit(1000);
   const list = (data ?? []) as Member[];
   const kits = list.filter((m) => m.wants_kit && !m.kit_sent_on);
   const ending = list.filter((m) => daysUntil(m.renews_on) <= 30).sort((a, b) => a.renews_on.localeCompare(b.renews_on));
@@ -130,6 +135,7 @@ async function MemberList({ me }: { me: Me }) {
               <br />
               {m.postcode}
             </address>
+            <p>{m.reason === "ibd" ? "With the toilet card." : "Without the toilet card: this member has not told us that they have IBD."}</p>
             <form action={kitPosted}>
               <input type="hidden" name="email" value={m.email} />
               <button className="btn btn-member">Posted today</button>
