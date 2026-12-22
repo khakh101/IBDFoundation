@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { common, handleForm } from "@/lib/forms";
+import { welcome } from "@/lib/letters";
+import { sendMail } from "@/lib/mail";
 import { CONSENT, REASONS } from "@/lib/members";
 
 const text = (max: number) => z.string().trim().min(1).max(max);
@@ -20,4 +22,4 @@ export const POST = (req: Request) =>
   handleForm(req, Body, "join_members", (d) => ({
     p_first: d.first, p_last: d.last, p_email: d.email, p_address: d.address, p_postcode: d.postcode, p_reason: d.reason,
     p_kit: d.kit, p_newsletter: d.newsletter, p_consent_version: CONSENT,
-  }));
+  }), (d) => sendMail(d.email, welcome(d.kit)));

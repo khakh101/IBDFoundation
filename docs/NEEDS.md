@@ -7,9 +7,14 @@ The site runs without these, and says honestly on the page that they are missing
 1. **A medical reviewer.** Every medical page and every stop of the journey is a draft. `npm run review` lists what is waiting. The reviewer's name and the date go in the page's `reviewer` and `reviewedOn`, and `status` becomes `reviewed`. Only a person may do this.
 2. **Legal name, address and data controller** for `/privacy` and `/terms`, and a legal check of both.
 3. **Someone who reads the messages.** Messages and page feedback appear at `/staff` for people in the table `staff` (email, and `moderator` for feedback only or `admin` for everything). Nobody is notified yet: that needs an email service.
-4. **Confirmation emails for the newsletter.** Without them anyone can enter someone else's address. Do not send to the list before this exists.
+4. **Confirmation emails.** Every form writes back to the sender once these are set in Vercel: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`. Without them the forms still work and simply do not promise an email. Name the email provider on the privacy page. The newsletter email is a receipt, not a proof: do not send to the list until signups are confirmed by a click.
 5. **Professional membership.** £25 a year. How it is paid is still open. Until then an admin adds people, and renews them, at `/staff`.
-6. **Sign-in emails.** In Supabase > Authentication > URL Configuration set the Site URL and allow `https://<domain>/auth/confirm`. Set up an SMTP sender: nobody can log in by email without it, because the built-in one only writes to the project's own team. Leave "Confirm email" on: without it anyone could claim a member's address.
+6. **The password email.** People log in with an email address and a password. Once, to choose it or when they forget it, they need a link by email. In Supabase > Authentication:
+   - **SMTP Settings:** set up a sender (the same provider as point 4 will do). Nobody new can log in without it, because the built-in one only writes to the project's own team
+   - **URL Configuration:** set the Site URL and allow `https://<domain>/auth/confirm`
+   - **Email Templates,** for both "Magic Link" and "Confirm signup", let the link be `{{ .SiteURL }}/sign-in/password?key={{ .TokenHash }}`. The standard link works only in the browser that asked for it, and mail filters can use it up
+   - **Passwords:** a minimum of 10 characters, and leaked password protection on if the plan has it
+   - Leave "Confirm email" on: without it anyone could claim a member's address
 7. **Medicines check against the BNF** by a UK prescriber. The BNF could not be opened from the build environment (it is limited to the UK), so the side-effect pages use NHS pages where those exist. Biologics other than adalimumab, JAK inhibitors and S1P modulators have no NHS page behind them and need the closest look.
 8. **The welcome kit.** Stock, postage, printing the A5 booklet (`content/booklet.md`, a draft for the reviewer), and the wording on the toilet card. `/staff` says who gets a card. Addresses and what was posted are at `/staff`.
    **Renewal emails** are promised to members and are not sent yet. They need the sender from point 6.
@@ -19,6 +24,8 @@ The site runs without these, and says honestly on the page that they are missing
 12. **A domain.**
 13. **The professional library.** All of it is a draft: doses, figures and the treatment steps need a gastroenterologist and a pharmacist. Only the abstract of the ECCO ulcerative colitis guideline of 2026 could be read. **Calculators:** MHRA guidance ([Appendix 2](https://assets.publishing.service.gov.uk/media/64a7d23c7a4c230013bba33e/Appendix_2_-_clinical_calculators.pdf)) says simple scores that only add whole numbers and are easy to verify are unlikely to be medical devices. That fits Mayo, UCEIS, SCCAI, Harvey-Bradshaw, SES-CD, PDAI and PUCAI. The CDAI (weighted sums), the Oxford day 3 criteria (prognosis) and Truelove and Witts (names a diagnosis) are less clear. Ask the MHRA or a regulatory adviser about those three, or take them out, before launch.
 14. **Delete the demo accounts** (all end in `@ibdfoundation.example`) from `staff`, `pro_members`, `members` and Authentication.
+
+15. **Materials for professionals.** Requests appear at `/staff` under Material requests, with a phone number to confirm them. Nobody is notified yet. Decide who calls, who posts, and how an offer to cover part of the cost is paid. The most per item and request is 500 (`src/lib/materials.ts` and the table's checks).
 
 ## When available
 

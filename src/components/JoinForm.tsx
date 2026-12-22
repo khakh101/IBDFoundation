@@ -2,10 +2,11 @@
 import Link from "next/link";
 import { useState } from "react";
 import { REASONS } from "@/lib/members";
-import { sendForm, type FormResult } from "@/lib/send-form";
+import { done, sendForm, type FormResult } from "@/lib/send-form";
 
 const MESSAGES: Record<FormResult, string> = {
   ok: "Welcome. You are a member now, for one year.",
+  mailed: "Welcome. You are a member now, for one year. We have sent you a confirmation by email.",
   limited: "That is a lot of forms in a short time. Please try again in an hour.",
   not_configured: "Membership is not open yet. Please try again soon.",
   error: "Something went wrong and you have not been signed up. Please check the form and try again.",
@@ -31,7 +32,7 @@ export function JoinForm() {
   return (
     <form className="contact join" id="join" onSubmit={submit} aria-labelledby="join-t">
       <h2 id="join-t">Join us</h2>
-      {state !== "ok" && (
+      {!done(state) && (
         <>
           <div className="contact-row">
             <label>
@@ -101,10 +102,10 @@ export function JoinForm() {
       <p className="news-msg" role="status">
         {state in MESSAGES ? MESSAGES[state as FormResult] : ""}
       </p>
-      {state === "ok" && (
+      {done(state) && (
         <p>
-          <Link className="btn btn-member" href="/sign-in">
-            Log in to the members&rsquo; area
+          <Link className="btn btn-member" href="/sign-in/new">
+            Choose a password and log in
           </Link>
         </p>
       )}

@@ -1,7 +1,9 @@
 import { z } from "zod";
 import { common, handleForm } from "@/lib/forms";
+import { newsletter } from "@/lib/letters";
+import { sendMail } from "@/lib/mail";
 
 const Body = z.object(common);
 
 export const POST = (req: Request) =>
-  handleForm(req, Body, "join_newsletter", (d) => ({ p_email: d.email, p_consent_version: "newsletter-2026-12" }));
+  handleForm(req, Body, "join_newsletter", (d) => ({ p_email: d.email, p_consent_version: "newsletter-2026-12" }), (d) => sendMail(d.email, newsletter));

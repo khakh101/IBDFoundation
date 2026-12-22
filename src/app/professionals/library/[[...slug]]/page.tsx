@@ -3,8 +3,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { signOut } from "@/app/sign-in/actions";
 import { Article } from "@/components/Article";
+import { LogOut, ProClosed, ProTabs } from "@/components/ProFrame";
 import { day } from "@/lib/members";
 import { renderPage } from "@/lib/pages";
 import { membership } from "@/lib/pro";
@@ -19,43 +19,7 @@ export default async function Library({ params }: Props) {
   const slug = (await params).slug;
   const { db, email, until, active } = await membership();
 
-  if (!db || !active)
-    return (
-      <article className="page">
-        <header className="page-head">
-          <h1>Professional library</h1>
-          <p className="lead">This part of the site is for healthcare professionals with a yearly membership.</p>
-        </header>
-        <div className="prose locked">
-          {email ? (
-            <>
-              <p>
-                You are logged in as <strong>{email}</strong>. {until ? `Your membership ended on ${day(until)}.` : "There is no paid membership for this address yet."}
-              </p>
-              <p>
-                <Link className="btn j-go" href="/professionals/membership">
-                  {until ? "Renew membership" : "Become a professional member"}
-                </Link>
-              </p>
-              <form action={signOut}>
-                <button className="btn btn-member" type="submit">
-                  Log out
-                </button>
-              </form>
-            </>
-          ) : (
-            <p className="home-actions">
-              <Link className="btn j-go" href="/sign-in">
-                Log in
-              </Link>
-              <Link className="btn btn-member" href="/professionals/membership">
-                See what membership includes
-              </Link>
-            </p>
-          )}
-        </div>
-      </article>
-    );
+  if (!db || !active) return <ProClosed title="Professional library" email={email} until={until} />;
 
   if (slug) {
     if (slug.length > 1) notFound();
@@ -81,6 +45,7 @@ export default async function Library({ params }: Props) {
           Logged in as {email}. Membership paid until {day(until!)}.
         </p>
       </header>
+      <ProTabs at="library" />
       {SHELVES.map((shelf, i) => {
         const books = (pages ?? []).filter((p) => Math.floor(p.place / 100) === i + 1);
         return (
@@ -101,11 +66,7 @@ export default async function Library({ params }: Props) {
           )
         );
       })}
-      <form action={signOut}>
-        <button className="btn btn-member" type="submit">
-          Log out
-        </button>
-      </form>
+      <LogOut />
     </article>
   );
 }

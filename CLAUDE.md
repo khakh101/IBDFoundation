@@ -14,7 +14,8 @@ Free patient education about Crohn's disease, ulcerative colitis and microscopic
 - This repository is public. The paid professional library lives in the database table `pro_pages`; never put its text here.
 - Public pages show no source lists and link only to official services. Glossary words come from `content/glossary.json`.
 - `--urgent` red is only for emergencies.
-- An email on the newsletter list can imply a health condition. The public Supabase key may call `join_newsletter`, `send_message`, `join_members` and `send_feedback` and nothing else. Signed-in people reach only their own membership, professionals `pro_pages` while they have paid, and people in the table `staff` what their role allows. Those rules live in the database, not in the pages.
+- An email on the newsletter list can imply a health condition. The public Supabase key may call `join_newsletter`, `send_message`, `join_members` and `send_feedback` and nothing else. Signed-in people reach only their own membership, professionals `pro_pages` and `request_materials` while they have paid, and people in the table `staff` what their role allows. Those rules live in the database, not in the pages.
+- Confirmation emails (`src/lib/letters.ts`) never repeat what somebody typed into a public form.
 - Professional pages cite PubMed-indexed papers or guidelines at the bottom, numbered in the text. Give a percentage with its source, or say that none was found. Never estimate one.
 - Never copy wording from other charities.
 

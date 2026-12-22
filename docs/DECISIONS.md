@@ -23,3 +23,6 @@
 - **The inside view** of a healthy and an affected bowel is on the three condition pages. It is a drawn model, not a photograph.
 - **Glossary words** are marked once per page, at their first use. Mark an entry `quiet` to keep it out of the text.
 - **Live chat** loads nothing from outside until the visitor opens it.
+- **Login is by email address and password.** One email is still needed, to choose the password: it proves that the address is theirs. Otherwise anyone could open a member's account by typing that member's address. The key in the email is used when the password is saved, not when the page opens.
+- **Materials for professionals** are asked for, not bought. The slider notes how much somebody could cover. Nothing is charged, and it starts at nothing.
+- **Confirmation emails** never repeat what was typed into a public form, because anyone can enter someone else's address.

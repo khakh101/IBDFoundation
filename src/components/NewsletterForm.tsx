@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { sendForm, type FormResult } from "@/lib/send-form";
+import { done, sendForm, type FormResult } from "@/lib/send-form";
 
 const MESSAGES: Record<FormResult, string> = {
   limited: "That is a lot of signups in a short time. Please try again in an hour.",
-  ok: "Thank you. Your address is saved, and we will email you to confirm it before sending anything else.",
+  ok: "Thank you. Your address is saved.",
+  mailed: "Thank you. Your address is saved, and we have sent you a confirmation by email.",
   not_configured: "Signups are not open yet. Please try again soon.",
   error: "Something went wrong and your address was not saved. Please try again.",
 };
@@ -22,7 +23,7 @@ export function NewsletterForm() {
 
   return (
     <form onSubmit={submit}>
-      {state !== "ok" && (
+      {!done(state) && (
         <>
           <label className="sr-only" htmlFor="news-email">
             Email address
