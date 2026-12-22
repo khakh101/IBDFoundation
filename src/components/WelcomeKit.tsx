@@ -2,6 +2,18 @@
 const INK = "#1B3A5C";
 const ITEMS = [
   {
+    name: "What you need to know",
+    text: "A small A5 booklet with the essentials: your condition, your medicines, the danger signs and who to call. Members can also read and print it online.",
+    art: (
+      <>
+        <path d="M60 24C48 16 30 14 14 16V92C30 90 48 92 60 100C72 92 90 90 106 92V16C90 14 72 16 60 24Z" fill="#fff" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+        <path d="M60 24V100" stroke={INK} strokeWidth="4" />
+        <path d="M26 34H46M26 46H48M26 58H42" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+        <path d="M84 66s-13-7-13-17a7.5 7.5 0 0 1 13-4 7.5 7.5 0 0 1 13 4c0 10-13 17-13 17z" fill="#E86A7A" />
+      </>
+    ),
+  },
+  {
     name: "Membership card",
     text: "On the back it asks staff to let you use a toilet urgently. Shops and cafés do not have to agree, but many do.",
     art: (

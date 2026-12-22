@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { readConsent, saveConsent } from "@/lib/consent";
 
 // Free live chat from tawk.to. Nothing is loaded from them until the visitor agrees, and the button
 // only exists once the foundation has an account: NEXT_PUBLIC_TAWK_ID="property/widget".
@@ -11,6 +12,7 @@ export function LiveChat() {
   if (!ID || !/^[\w-]+\/[\w-]+$/.test(ID) || state === "on") return null;
 
   function start() {
+    saveConsent({ chat: true });
     const s = document.createElement("script");
     s.src = `https://embed.tawk.to/${ID}`;
     s.async = true;
@@ -31,7 +33,7 @@ export function LiveChat() {
           </button>
         </div>
       )}
-      <button type="button" className="btn chat-btn" aria-expanded={state === "ask"} onClick={() => setState(state === "ask" ? "idle" : "ask")}>
+      <button type="button" className="btn chat-btn" aria-expanded={state === "ask"} onClick={() => (state === "ask" ? setState("idle") : readConsent()?.chat ? start() : setState("ask"))}>
         {state === "ask" ? "Close" : "Chat with us"}
       </button>
     </div>

@@ -163,7 +163,7 @@ test("urgent help gives the UK numbers", async ({ page }) => {
 });
 
 test("the professional library is closed to everyone who is not signed in", async ({ page }) => {
-  for (const p of ["", "/risk-figures", "/clinical-guidance"]) {
+  for (const p of ["", "/risk-figures", "/scores-uc"]) {
     await page.goto(`/professionals/library${p}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Members\u2019 library");
     await expect(page.locator("article")).not.toContainText("hazard");
@@ -173,4 +173,5 @@ test("the professional library is closed to everyone who is not signed in", asyn
 
 test("old addresses still lead somewhere", async ({ request }) => {
   for (const p of ["/support/help-center", "/support/communities", "/support/caregivers-family", "/support/patient-stories", "/professionals/clinical-guidance"]) expect((await request.get(p)).status(), p).toBe(200);
+  expect((await request.get("/no/such/page")).status()).toBe(404);
 });

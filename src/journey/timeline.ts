@@ -11,8 +11,8 @@ type Numbers = {
   from: number; to: number; ghost: number;
   /** how much of the comparison shows */
   disease: number;
-  /** the model itself, 1 = visible; it gives way to the logo at the end */
-  model: number;
+  /** how far the bowel has bent into the shape of the logo (0..1) */
+  morph: number;
 };
 export type State = Numbers & {
   section: number;
@@ -23,7 +23,7 @@ export type State = Numbers & {
   veil: number;
 };
 
-const WHOLE: Numbers = { x: 0.4, y: -4, z: 0, size: 37, az: 0, el: 0.05, route: 0, heart: 1, from: 0, to: TOTAL, ghost: 0, disease: 0, model: 1 };
+const WHOLE: Numbers = { x: 0.4, y: -4, z: 0, size: 37, az: 0, el: 0.05, route: 0, heart: 1, from: 0, to: TOTAL, ghost: 0, disease: 0, morph: 0 };
 
 const CAMERA: Record<StopId, { size: number; az: number; el: number }> = {
   duodenum: { size: 17, az: -0.35, el: 0.12 },
@@ -44,7 +44,7 @@ function stop(id: StopId): Numbers[] {
   // look at the middle of the stretch, averaged so coils do not pull the camera about
   const pts = Array.from({ length: 9 }, (_, i) => pointAt(a + ((b - a) * i) / 8));
   const [x, y, z] = [0, 1, 2].map((k) => pts.reduce((sum, p) => sum + p[k], 0) / 9);
-  const base = { x, y, z, ...c, heart: 1, from: a, to: id === "terminal-ileum" ? b + 0.6 : b, ghost: 1, disease: 0, model: 1 };
+  const base = { x, y, z, ...c, heart: 1, from: a, to: id === "terminal-ileum" ? b + 0.6 : b, ghost: 1, disease: 0, morph: 0 };
   return [
     { ...base, route: a + 0.4 },
     { ...base, az: c.az + 0.14, route: b - 0.4 },
@@ -57,8 +57,10 @@ const KEYS: Record<string, Numbers[]> = {
   "inside-jejunum": [stop("jejunum")[1], { ...stop("ileum")[0], route: RANGE.jejunum[1] }],
   "inside-valve": [stop("terminal-ileum")[1], stop("caecum")[0]],
   compare: [{ ...WHOLE, route: TOTAL, heart: 0, disease: 1 }],
-  home: [{ ...WHOLE, heart: 0, az: 0 }, { ...WHOLE, heart: 0, model: 0, size: 40 }],
+  home: [{ ...WHOLE, route: TOTAL, heart: 0, el: 0 }, { ...WHOLE, route: TOTAL, el: 0, morph: 1 }, { ...WHOLE, route: TOTAL, el: 0, morph: 1 }],
 };
+/** Where in its scene each view is reached, when they are not evenly spread. */
+const AT: Record<string, number[]> = { home: [0, 0.78, 1] };
 const PASSAGES: Record<string, State["passage"]> = { "inside-jejunum": "jejunum", "inside-valve": "valve" };
 
 export type Timeline = { ids: string[]; tops: number[]; heights: number[]; view: number; pos: number[]; keys: Numbers[] };
@@ -70,7 +72,7 @@ export function buildTimeline(ids: string[], tops: number[], heights: number[], 
     const span = Math.max(1, heights[i] - view);
     const ks = KEYS[id];
     ks.forEach((k, j) => {
-      pos.push(tops[i] + (ks.length > 1 ? (j / (ks.length - 1)) * span : 0));
+      pos.push(tops[i] + (ks.length > 1 ? (AT[id]?.[j] ?? j / (ks.length - 1)) * span : 0));
       keys.push(k);
     });
     // a scene with a single view holds it for as long as its text is pinned
@@ -112,6 +114,8 @@ export function sample(tl: Timeline, y: number): State {
   for (const k of Object.keys(a) as (keyof Numbers)[]) out[k] = a[k] + (b[k] - a[k]) * t;
   // between distant close-ups, draw back in mid-flight so the visitor keeps their bearings
   const far = Math.hypot(a.x - b.x, a.y - b.y) / Math.min(a.size, b.size);
+  // the bend into the logo follows the scroll evenly; model.ts softens it along the tube
+  out.morph = a.morph + (b.morph - a.morph) * (gap > 0 ? Math.min(1, (y - tl.pos[i]) / gap) : 0);
   out.size *= 1 + Math.min(0.55, far * 0.6) * Math.sin(Math.PI * t);
   let section = 0;
   tl.tops.forEach((top, s) => {
@@ -126,7 +130,7 @@ export function settled(id: string): State {
   const k = ks[0];
   const [a, b] = [k.from, k.to];
   const passage = PASSAGES[id] ?? null;
-  return { ...k, model: 1, route: id === "opening" ? 0 : (a + b) / 2, section: 0, passage, progress: passage === "valve" ? 0.3 : 0.4, veil: 0 };
+  return { ...k, route: id === "opening" ? 0 : (a + b) / 2, section: 0, passage, progress: passage === "valve" ? 0.3 : 0.4, veil: 0 };
 }
 
 /** How far up the colon ulcerative colitis reaches: 0 = rectum only, 1 = the whole colon. */

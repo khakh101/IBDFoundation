@@ -6,16 +6,19 @@ The site runs without these, and says honestly on the page that they are missing
 
 1. **A medical reviewer.** Every medical page and every stop of the journey is a draft. `npm run review` lists what is waiting. The reviewer's name and the date go in the page's `reviewer` and `reviewedOn`, and `status` becomes `reviewed`. Only a person may do this.
 2. **Legal name, address and data controller** for `/privacy` and `/terms`, and a legal check of both.
-3. **Someone who reads the messages.** Forms are stored in Supabase (`contact_messages`, `newsletter_signups`). Nobody is notified yet: that needs an email service.
+3. **Someone who reads the messages.** Messages and page feedback appear at `/staff` for people in the table `staff` (email, and `moderator` for feedback only or `admin` for everything). Nobody is notified yet: that needs an email service.
 4. **Confirmation emails for the newsletter.** Without them anyone can enter someone else's address. Do not send to the list before this exists.
-5. **Professional membership.** The yearly fee and how it is paid. Until then members are added by hand: Supabase > Table Editor > `pro_members` (email, name, `paid_until`). Moving `paid_until` forward renews it.
-6. **Sign-in emails.** In Supabase > Authentication > URL Configuration set the Site URL and allow `https://<domain>/auth/confirm`. Set up an SMTP sender, because the built-in one only writes to the project's own team. Leave "Confirm email" on: without it anyone could claim a member's address.
+5. **Professional membership.** £25 a year. How it is paid is still open. Until then an admin adds people, and renews them, at `/staff`.
+6. **Sign-in emails.** In Supabase > Authentication > URL Configuration set the Site URL and allow `https://<domain>/auth/confirm`. Set up an SMTP sender: nobody can log in by email without it, because the built-in one only writes to the project's own team. Leave "Confirm email" on: without it anyone could claim a member's address.
 7. **Medicines check against the BNF** by a UK prescriber. The BNF could not be opened from the build environment (it is limited to the UK), so the side-effect pages use NHS pages where those exist. Biologics other than adalimumab, JAK inhibitors and S1P modulators have no NHS page behind them and need the closest look.
-8. **The welcome kit.** Stock, postage, how addresses are collected and deleted, and the wording on the membership card. The pages promise a free first-year kit and no proof of hardship.
+8. **The welcome kit.** Stock, postage, printing the A5 booklet (`content/booklet.md`, a draft for the reviewer), and the wording on the membership card. Addresses and what was posted are at `/staff`.
+   **Renewal emails** are promised to members and are not sent yet. They need the sender from point 6.
 9. **Who writes and signs letters of support**, and how a request is checked.
 10. **How long messages are kept.** The privacy page should give a number.
 11. **The independence promise.** "No pharmaceutical or medical device money" comes from the supplied footer and is repeated on several pages. Check that it holds.
 12. **A domain.**
+13. **The professional library.** All of it is a draft: doses, figures and the treatment steps need a gastroenterologist and a pharmacist. Only the abstract of the ECCO ulcerative colitis guideline of 2026 could be read. The calculators may count as a medical device in the UK: ask the MHRA or a regulatory adviser before launch.
+14. **Delete the demo account** from `staff`, `pro_members`, `members` and Authentication.
 
 ## When available
 
@@ -24,7 +27,7 @@ The site runs without these, and says honestly on the page that they are missing
 - Patient stories, with written consent
 - A payment provider, before `/donate` can take money
 - Terms of professional membership
-- The members' yearly contribution, and a way to pay it
+- Someone to help patients film and edit their story, and a consent form for video
 - Events, in `content/events.json`, and reviews with written consent, in `content/reviews.json`. Both are empty and the pages say so
 - A tawk.to account for live chat: put `property/widget` in `NEXT_PUBLIC_TAWK_ID`. Someone has to answer it
 - Designed brochures

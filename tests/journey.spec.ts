@@ -73,13 +73,13 @@ test("the comparison changes with the choice", async ({ page }) => {
   }
 });
 
-test("the disclaimer opens on the journey and lists its sources without links", async ({ page }) => {
+test("the disclaimer opens on the journey, without references", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.getByRole("link", { name: "Start the journey" }).click();
-  await page.getByRole("button", { name: "Disclaimer and sources" }).click();
+  await page.getByRole("button", { name: "Disclaimer" }).click();
   await expect(page.locator("#j-about")).toBeVisible();
-  await expect(page.locator("#j-about")).toContainText("Physiology, Small Bowel (StatPearls)");
+  await expect(page.locator("#j-about")).not.toContainText(/StatPearls|Sources/);
   await expect(page.locator("#j-about a")).toHaveCount(0);
   await page.locator("#j-about").getByRole("button", { name: "Close" }).click();
   await expect(page.locator("#j-about")).toBeHidden();

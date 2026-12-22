@@ -1,35 +1,41 @@
 ---
 title: "Become a member"
-lead: "Joining is free, and we send you a welcome kit that makes going out easier. Once a year you can renew, and help us be there for the next person."
-widget: welcome-kit
-form: membership
+lead: "Membership is free. You get a welcome kit, a members' area online, and people who understand."
+widget: join-form
 related:
+  - /donate
   - /community/events
   - /support/letter-of-support
-  - /volunteer
 ---
 
-## How it works
+## What you get
 
-1. **Join for free.** For anyone living with Crohn's disease, ulcerative colitis or microscopic colitis, and for families and friends
-2. **Get your welcome kit** in the first year
-3. **Renew every year.** When you renew, you support the foundation with a yearly contribution. We write to you first, and nothing renews by itself
+- **A welcome kit** by post, free
+- **The members' area:** your membership card on your phone, the booklet to read or print, and your details in one place
+- **Invitations** to talks, question evenings and meet-ups
+- **A letter of support** when you need one. That is open to everyone, member or not
 
-## Give a membership to someone
+[[welcome-kit]]
 
-You can pay for a membership for someone who is having a hard time. Choose a person you know, or let us choose someone who asked. Pick *Giving a membership to someone* in the form.
+## What it costs
 
-## If you cannot afford it
+**We are proud not to charge for membership.** We do need support to order more kits and print more leaflets, so any [donation](/donate) is welcome.
 
-Then you do not pay. We keep memberships for people who genuinely need one, and members who give a second membership help to fund them. Pick *I cannot afford a membership* in the form. **You do not have to prove anything or explain your finances.** One line is enough.
+A membership lasts one year. We email you when yours is about to end, so that you can renew. You do not need to pay anything to renew. If you can give something then, thank you: it pays for the next person's kit.
+
+## Who can join
+
+Anyone living with Crohn's disease, ulcerative colitis or microscopic colitis, anyone waiting for a diagnosis, and the families, friends and carers around them.
+
+Do you look after people with IBD as part of your job? Then see [Professional Membership](/professionals/membership).
 
 ## About the toilet card and the radar key
 
 - The card asks staff to let you use a toilet urgently. Shops and cafés do not have to agree, but many do
-- The radar key opens locked accessible toilets of the National Key Scheme across the UK. It is meant for people who need these toilets because of a disability or health condition, so tell us if you would like one
+- The radar key opens locked accessible toilets of the National Key Scheme across the UK. It is meant for people who need these toilets because of a disability or health condition
 
-## How to join
+## Your details
 
-Write to us below. Your name and email address are enough for now. We will ask for a postal address only when your kit is ready to be sent. You do not have to tell us about your health.
+We ask why you are joining so that we can invite you to the right things. You can choose "I would rather not say". You can change your details or leave at any time in the members' area, and then we delete them. More in our [privacy page](/privacy).
 
-You can leave at any time, and we will delete your details when you ask. If you only want our newsletter, sign up at the bottom of the page instead.
+If you only want our newsletter, sign up at the bottom of the page instead.

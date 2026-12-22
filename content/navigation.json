@@ -155,8 +155,8 @@
           "href": "/professionals/library"
         },
         {
-          "label": "Sign In",
-          "href": "/professionals/sign-in"
+          "label": "Log In",
+          "href": "/sign-in"
         }
       ]
     },

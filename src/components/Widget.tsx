@@ -6,6 +6,7 @@ import { GlossaryList } from "./GlossaryList";
 import { Passage } from "./Passage";
 import { Planner } from "./Planner";
 import { WelcomeKit } from "./WelcomeKit";
+import { JoinForm } from "./JoinForm";
 
 const WIDGETS: Record<string, () => React.ReactNode> = {
   planner: () => <Planner />,
@@ -15,6 +16,7 @@ const WIDGETS: Record<string, () => React.ReactNode> = {
   events: () => <Events />,
   reviews: () => <Reviews />,
   "welcome-kit": () => <WelcomeKit />,
+  "join-form": () => <JoinForm />,
   "inside-crohns": () => <Passage id="crohns" />,
   "inside-uc": () => <Passage id="uc" />,
   "inside-mc": () => <Passage id="mc" />,

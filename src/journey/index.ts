@@ -1,10 +1,14 @@
 // mountJourney() brings the journey's HTML to life. No framework: the same markup and this script
 // work in the Next.js app and in a WordPress theme (npm run build:journey bundles it).
 import type { createModel, Look } from "./model";
+import { calmMotion } from "./motion";
 import { mountNotebook } from "./notebook";
 import { buildTimeline, colitisStart, sample, settled, type State, type Timeline } from "./timeline";
 
 type Mode = "healthy" | "crohns" | "uc" | "mc";
+/** width and height of ibd-logo-icon.svg */
+const LOGO = [2280, 3072];
+
 export type JourneyOptions = {
   /** folder holding the still pictures made by scripts/build-stills.mjs */
   stills?: string;
@@ -31,7 +35,7 @@ export function mountJourney(root: HTMLElement, options: JourneyOptions = {}) {
   const ids = scenes.map((s) => s.dataset.scene!);
   const folder = options.stills ?? "/journey";
 
-  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const motion = calmMotion();
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
   const low = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 3;
   const flat = options.noWebGL || nav.connection?.saveData || !canTry3D();
@@ -41,6 +45,7 @@ export function mountJourney(root: HTMLElement, options: JourneyOptions = {}) {
   let tl: Timeline;
   let state: State;
   let frame = { x: 0, y: 0, width: 1, height: 1 };
+  let mark = frame;
   let mode: Mode = "crohns";
   const look: Look = { crohns: 1, uc: 0, extent: colitisStart(0.45), spin: 0, time: 0, still: motion.matches };
   let paused = false;
@@ -74,6 +79,11 @@ export function mountJourney(root: HTMLElement, options: JourneyOptions = {}) {
     const c = canvas.getBoundingClientRect();
     const f = frameEl.getBoundingClientRect();
     frame = { x: f.left - c.left, y: f.top - c.top, width: Math.max(1, f.width), height: Math.max(1, f.height) };
+    // the logo keeps its shape inside its box, so work out where the picture itself lands
+    const l = logo.firstElementChild!.getBoundingClientRect();
+    const high = Math.max(1, Math.min(l.height, (l.width * LOGO[1]) / LOGO[0]));
+    const wide = (high * LOGO[0]) / LOGO[1];
+    mark = { x: l.left - c.left + (l.width - wide) / 2, y: l.top - c.top + (l.height - high) / 2, width: wide, height: high };
     model?.resize(c.width, c.height, ratio);
     update();
   }
@@ -83,13 +93,14 @@ export function mountJourney(root: HTMLElement, options: JourneyOptions = {}) {
     const s = sample(tl, y);
     // without motion, each scene is a still view: no flight between them
     state = motion.matches ? { ...settled(ids[s.section]), section: s.section } : s;
-    if (ids[s.section] === "home") state.model = motion.matches ? 0 : s.model;
+    if (motion.matches && ids[s.section] === "home") state = { ...state, morph: 1 };
     dirty = true;
     veil.style.opacity = String(motion.matches || flat ? 0 : state.veil);
-    logo.style.opacity = String(Math.max(0, 1 - state.model * 1.6));
-    const fade = String(Math.max(0, Math.min(1, state.model * 1.4 - 0.2)));
-    canvas.style.opacity = fade;
-    frameEl.style.opacity = fade;
+    // the bowel has taken the logo's exact shape by now, so the drawn logo can settle over it
+    const drawn = Math.max(0, Math.min(1, (state.morph - 0.9) / 0.08));
+    logo.style.opacity = String(drawn);
+    canvas.style.opacity = String(Math.max(0, Math.min(1, (1 - state.morph) / 0.02)));
+    frameEl.style.opacity = String(1 - drawn);
     if (s.section !== shown) {
       shown = s.section;
       const id = ids[shown];
@@ -133,7 +144,7 @@ export function mountJourney(root: HTMLElement, options: JourneyOptions = {}) {
     look.still = quiet();
     if (!look.still) look.time += dt;
     if (dirty || !look.still) {
-      model.render(state, look, frame);
+      model.render(state, look, frame, mark);
       dirty = false;
       // if this device cannot keep up, draw fewer pixels rather than fewer frames
       slow = dt > 0.03 ? slow + 1 : Math.max(0, slow - 0.5);
@@ -159,7 +170,7 @@ export function mountJourney(root: HTMLElement, options: JourneyOptions = {}) {
       if (dead) return;
       model = createModel(canvas, { low });
       measure();
-      model.render(state, look, frame);
+      model.render(state, look, frame, mark);
       root.dataset.live = "";
       wake();
     } catch {
@@ -225,7 +236,7 @@ export function mountJourney(root: HTMLElement, options: JourneyOptions = {}) {
   window.addEventListener("scroll", update, { passive: true, signal });
   window.addEventListener("resize", measure, { signal });
   document.addEventListener("visibilitychange", wake, { signal });
-  motion.addEventListener("change", update, { signal });
+  motion.onChange(update, signal);
   canvas.addEventListener("webglcontextlost", (e) => {
     e.preventDefault();
     delete root.dataset.live;

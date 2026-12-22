@@ -1,5 +1,5 @@
-// Renews the professional's sign-in before a library page is drawn. It protects nothing by itself:
-// the page and the database both check the membership.
+// Renews a sign-in before a page behind it is drawn. It protects nothing by itself: the page and the
+// database both check who may see it.
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
@@ -23,4 +23,4 @@ export async function proxy(req: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/professionals/library/:path*", "/professionals/sign-in"] };
+export const config = { matcher: ["/professionals/library/:path*", "/sign-in", "/members/:path*", "/staff/:path*"] };

@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { proClient } from "@/lib/pro";
+import { proClient, SIGNED_IN } from "@/lib/pro";
 
 /** Where the link in the sign-in email leads. */
 export async function GET(req: NextRequest) {
@@ -7,7 +7,9 @@ export async function GET(req: NextRequest) {
   const db = await proClient();
   const ok = !!code && !!db && !(await db.auth.exchangeCodeForSession(code)).error;
   const to = req.nextUrl.clone();
-  to.pathname = ok ? "/professionals/library" : "/professionals/sign-in";
+  to.pathname = ok ? "/members" : "/sign-in";
   to.search = ok ? "" : "?link=expired";
-  return NextResponse.redirect(to);
+  const res = NextResponse.redirect(to);
+  if (ok) res.cookies.set(...SIGNED_IN);
+  return res;
 }

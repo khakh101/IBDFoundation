@@ -45,7 +45,7 @@ export function Journey() {
             <span>Pause</span>
             <span className="j-long">motion</span>
           </button>
-          <button type="button" className="j-tool" popoverTarget="j-about" aria-label="Disclaimer and sources">
+          <button type="button" className="j-tool" popoverTarget="j-about" aria-label="Disclaimer">
             <span className="j-short" aria-hidden="true">i</span>
             <span className="j-long">Disclaimer</span>
           </button>
@@ -171,7 +171,7 @@ export function Journey() {
           </div>
         </Scene>
 
-        <Scene id="home" h={170}>
+        <Scene id="home" h={270}>
           <div className="j-open j-close">
             <h2 id="t-home">{W.closing}</h2>
             <p>{W.closing2}</p>
@@ -186,16 +186,13 @@ export function Journey() {
   );
 }
 
-/** What the journey is based on, opened from the journey itself. */
+/** Opened from the journey itself. */
 function Disclaimer() {
   return (
     <div id="j-about" className="j-about" popover="auto" role="dialog" aria-labelledby="j-about-t">
       <h2 id="j-about-t">About this journey</h2>
       <p>
         {W.disclaimer} {W.lengths}
-      </p>
-      <p>
-        Journey sources: {Object.values(data.sources).map((s) => s.title).join("; ")}.
       </p>
       <button type="button" className="btn" popoverTarget="j-about" popoverTargetAction="hide">
         Close

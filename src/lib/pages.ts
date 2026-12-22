@@ -4,6 +4,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
 import { annotate, type Entry } from "./glossary";
+import type { Score } from "./score";
 
 export type Page = {
   title: string;
@@ -18,7 +19,7 @@ export type Page = {
   /** something interactive above the text; a line [[name]] places one inside it */
   widget?: string;
   related?: string[];
-  parts: ({ html: string } | { widget: string })[];
+  parts: ({ html: string } | { widget: string } | { score: Score })[];
   headings: { id: string; text: string }[];
 };
 
@@ -28,16 +29,18 @@ const slugify = (s: string) => s.toLowerCase().replace(/&[a-z#0-9]+;/g, "").repl
 export function renderPage(text: string, { glossary = true } = {}): Page {
   const { data, content } = matter(text);
   const headings: Page["headings"] = [];
-  const html = (marked.parse(content, { async: false }) as string).replace(/<h2>(.*?)<\/h2>/g, (_, text: string) => {
+  const scores: Score[] = [];
+  const source = content.replace(/^```score\n([\s\S]*?)^```$/gm, (_, json: string) => `[[score:${scores.push(JSON.parse(json)) - 1}]]`);
+  const html = (marked.parse(source, { async: false }) as string).replace(/<h2>(.*?)<\/h2>/g, (_, text: string) => {
     const id = slugify(text);
     headings.push({ id, text });
     return `<h2 id="${id}">${text}</h2>`;
   });
   const seen = new Set<Entry>();
   const parts = html
-    .split(/<p>\[\[([\w-]+)\]\]<\/p>/)
-    .map((part, i) => (i % 2 ? { widget: part } : { html: glossary ? annotate(part, seen) : part }))
-    .filter((p) => "widget" in p || p.html.trim());
+    .split(/<p>\[\[([\w:-]+)\]\]<\/p>/)
+    .map((part, i) => (i % 2 ? (part.startsWith("score:") ? { score: scores[Number(part.slice(6))] } : { widget: part }) : { html: glossary ? annotate(part, seen) : part }))
+    .filter((p) => !("html" in p) || !!p.html?.trim()) as Page["parts"];
   return { ...(data as Omit<Page, "parts" | "headings">), parts, headings };
 }
 

@@ -1,6 +1,7 @@
 // Every page in the menu and footer. Its text is content/pages/<address>.md; a real route
 // (src/app/learn/ibd-basics/page.tsx, say) takes over from this one automatically.
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Article } from "@/components/Article";
 import { PAGES } from "@/lib/navigation";
 import { readPage } from "@/lib/pages";
@@ -13,6 +14,7 @@ export const generateStaticParams = () => PAGES.map((p) => ({ slug: p.href.slice
 const hrefOf = async (params: Props["params"]) => `/${(await params).slug.join("/")}`;
 
 function load(href: string) {
+  if (!PAGES.some((p) => p.href === href)) notFound();
   const page = readPage(href);
   if (!page) throw new Error(`${href} is in navigation.json but content/pages${href}.md does not exist`);
   return page;

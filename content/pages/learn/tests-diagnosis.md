@@ -47,7 +47,7 @@ An **MRI** or **ultrasound** shows parts of the small bowel that the camera cann
 | Test | What it shows | Good to know |
 | --- | --- | --- |
 | Sigmoidoscopy | The rectum and lower colon | Short, often without sedation |
-| Colonoscopy | The whole colon and the end of the small bowel | Needs bowel preparation |
+| Colonoscopy | All of the colon, often the last part of the small bowel too | Needs bowel preparation |
 | MRI enterography | The small bowel wall, strictures and fistulas | You drink a liquid beforehand |
 | Ultrasound | Thickness of the bowel wall | No preparation, no radiation |
 | Capsule endoscopy | The lining of the small bowel | Not if you may have a stricture |

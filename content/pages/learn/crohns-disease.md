@@ -1,6 +1,6 @@
 ---
 title: "Crohn's disease"
-lead: "Crohn's is a long-term condition that can inflame any part of the gut, from the mouth to the bottom. There is no cure yet, but there is a lot that helps."
+lead: "Crohn's can cause inflammation anywhere food passes through, though most often where the small bowel meets the large one. There is no cure yet, but there is a lot that helps."
 medical: true
 status: needs-review
 sources:
@@ -81,7 +81,7 @@ Up to 1 in 2 people with Crohn's have problems somewhere else in the body at som
 - **Bones:** osteoporosis, from inflammation, steroids or too little calcium and vitamin D
 - **Liver and bile ducts:** gallstones and, rarely, primary sclerosing cholangitis
 - **Kidneys:** kidney stones
-- **Blood:** anaemia, and a higher risk of blood clots during a flare or after surgery
+- **Blood:** anaemia. Clots form more easily too, in a flare and after an operation
 
 ## How it is found
 
@@ -94,7 +94,7 @@ Treatment has two jobs: calm the flare, then keep it calm. In the UK, doctors fo
 - **To settle a flare:** steroids for a short time, up to about eight weeks. Budesonide is an option when mild Crohn's sits at the end of the small bowel
 - **To stay well:** steroids are not used for this. Adalimumab or infliximab, often together with azathioprine or mercaptopurine, or risankizumab, ustekinumab or upadacitinib
 - **Fistulas near the bottom:** an MRI scan first, then draining any infection, often with a soft thread called a seton, and then usually infliximab
-- **Liquid diet:** exclusive enteral nutrition for 6 to 8 weeks, mainly for children, and sometimes for adults before an operation
+- **Liquid diet:** only special drinks and no food, for about 6 to 8 weeks (exclusive enteral nutrition). Mainly for children, and sometimes for adults before an operation
 - **Surgery:** for a stricture, a fistula, an abscess, or a short diseased piece at the end of the small bowel
 
 Advanced medicines are often started early, because damage to the bowel wall is easier to prevent than to repair. See [medications explained](/learn/medications).

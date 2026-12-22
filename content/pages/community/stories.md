@@ -1,23 +1,39 @@
 ---
-title: "Patient stories"
-lead: "Nobody explains IBD like someone who lives with it. We are collecting the first stories now."
+title: "Your story, on stage, on film or on paper"
+lead: "Most people have never heard anyone talk about IBD out loud. You could be the first person they hear."
 form: story
 related:
+  - /community/events
+  - /membership
   - /community/finding-people
-  - /support/first-30-days
 ---
 
-There are no stories here yet. We would rather leave this page empty than fill it with invented ones.
+We want IBD to be talked about at schools, at work, in hospitals and online. That needs voices, and not only confident ones. We will help you find the way that suits you.
 
-## What we are looking for
+## Speak
 
-An honest account of one part of life with IBD: the week you were diagnosed, a job interview during a flare, a first holiday with a stoma, being the brother or the wife. It does not need a happy ending.
+We are looking for people who would like to speak at our events, to student nurses and doctors, at workplaces, or to a journalist. You do not need any experience. We prepare the talk with you, practise it with you, and come along.
 
-## How it works
+## Film
 
-1. You write to us with a few lines about what you would like to tell
-2. We talk about it, and help with the writing if you want
-3. You see the final version and decide whether it is published
-4. You can use another name, and you can ask us to take the story down at any time
+**Send us a video.** A minute on your phone is enough: hold it sideways, sit facing a window, and talk as you would to a friend. We can help with what to say, the editing, the subtitles and the sound, and then share it on our website and social media.
 
-We do not publish stories that recommend a treatment or a product. Please do not send medical records or photos in your first message.
+If you would rather not be seen, we can work with your voice, your hands or drawings.
+
+## Write
+
+One moment is enough. The day of the diagnosis, the interview during a flare, the first swim with a stoma, being the brother or the wife. It does not need a happy ending.
+
+## What we promise
+
+- Nothing goes out until you have seen the final version and said yes in writing
+- You choose the name we use, and where it may be shown
+- You can change your mind later. We take it down from our own pages and channels, though we cannot call back copies that others have made
+- We do not pay for stories, and we do not let companies use them
+- If you are under 18, a parent or guardian has to agree too
+
+## Before you send something
+
+Tell us below what you have in mind, and we will reply with a safe way to send a video. Please keep other people's names and faces out of it unless they agree, and leave out medicine recommendations: what helped you may harm someone else.
+
+The first stories are still being made. We would rather show none than invent them.

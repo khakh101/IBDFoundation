@@ -3,14 +3,12 @@ import Link from "next/link";
 import { useState } from "react";
 import { sendForm, type FormResult } from "@/lib/send-form";
 
+/** What the general form offers. A page about one subject never asks: its form is already about it. */
 const TOPICS: Record<string, string> = {
   general: "A general question",
-  membership: "Becoming a member",
-  gift: "Giving a membership to someone",
-  hardship: "I cannot afford a membership",
+  membership: "My membership",
   letter: "A letter of support",
   event: "An event",
-  review: "A review of the foundation",
   professional: "Professional membership",
   volunteer: "Volunteering or contributing",
   partner: "Partnership",
@@ -21,6 +19,21 @@ const TOPICS: Record<string, string> = {
   privacy: "My personal data",
 };
 
+type Subject = { title: string; label: string; hint?: string; button: string; topic?: string };
+const SUBJECTS: Record<string, Subject> = {
+  general: { title: "Write to us", label: "Your message", button: "Send message" },
+  story: { title: "Tell us you are interested", label: "What would you like to share, and how?", hint: "A few lines are enough: writing, a video, or speaking at an event. Please do not send medical records.", button: "Send to the stories team" },
+  review: { title: "Leave a review", label: "Your review", hint: "Say whether we may publish it, and under which name.", button: "Send review" },
+  event: { title: "Ask about an event, or suggest one", label: "Which event, or what is your idea?", button: "Send" },
+  partner: { title: "Talk to us about a partnership", label: "Tell us about your organisation and your idea", button: "Send" },
+  professional: { title: "Apply for professional membership", label: "Your profession, where you work and your registration number", hint: "For example GMC, NMC, HCPC or GPhC. We check it on the public register.", button: "Send application" },
+  reviewer: { title: "Offer to review our pages", label: "Your profession, registration number and the subjects you could review", button: "Send", topic: "professional" },
+  volunteer: { title: "Offer your help", label: "What would you like to do, and how much time do you have?", button: "Send" },
+  accessibility: { title: "Report a problem using the site", label: "Which page was it, and what went wrong?", hint: "It helps to know what you use to browse, such as a phone or a screen reader.", button: "Send report" },
+  donate: { title: "Tell us you would like to donate", label: "Your message", hint: "Please do not send payment details.", button: "Send" },
+  letter: { title: "Ask for a letter of support", label: "What is the letter for, who is it addressed to, and when do you need it?", hint: "Please leave out medical details for now.", button: "Ask for a letter" },
+};
+
 const MESSAGES: Record<FormResult, string> = {
   ok: "Thank you. Your message has reached us.",
   limited: "That is a lot of messages in a short time. Please try again in an hour.",
@@ -29,6 +42,8 @@ const MESSAGES: Record<FormResult, string> = {
 };
 
 export function ContactForm({ topic }: { topic: string }) {
+  const subject = SUBJECTS[topic];
+  if (!subject) throw new Error(`There is no contact form called ${topic}`);
   const [state, setState] = useState<"idle" | "sending" | FormResult>("idle");
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -37,27 +52,29 @@ export function ContactForm({ topic }: { topic: string }) {
     setState("sending");
     setState(
       await sendForm("/api/contact", {
-        topic: f.get("topic"), name: f.get("name"), email: f.get("email"), message: f.get("message"), consent: f.get("consent") === "on", website: f.get("website"),
+        topic: f.get("topic") ?? subject.topic ?? topic, name: f.get("name"), email: f.get("email"), message: f.get("message"), consent: f.get("consent") === "on", website: f.get("website"),
       }),
     );
   }
 
   return (
     <form className="contact" onSubmit={submit} aria-labelledby="contact-t">
-      <h2 id="contact-t">Write to us</h2>
+      <h2 id="contact-t">{subject.title}</h2>
       {state !== "ok" && (
         <>
           <p className="contact-warn">We cannot give medical advice, and nobody watches this inbox around the clock. If you feel very unwell, call NHS 111 or see <Link href="/urgent-help">urgent help</Link>.</p>
-          <label>
-            What is it about?
-            <select name="topic" defaultValue={topic}>
-              {Object.entries(TOPICS).map(([v, l]) => (
-                <option key={v} value={v}>
-                  {l}
-                </option>
-              ))}
-            </select>
-          </label>
+          {topic === "general" && (
+            <label>
+              What is it about?
+              <select name="topic" defaultValue="general">
+                {Object.entries(TOPICS).map(([v, l]) => (
+                  <option key={v} value={v}>
+                    {l}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <div className="contact-row">
             <label>
               Your name
@@ -69,10 +86,10 @@ export function ContactForm({ topic }: { topic: string }) {
             </label>
           </div>
           <label>
-            Your message
+            {subject.label}
             <textarea name="message" rows={6} maxLength={4000} required aria-describedby="contact-hint" />
           </label>
-          <p id="contact-hint" className="contact-hint">Please leave out details about your health that we do not need.</p>
+          <p id="contact-hint" className="contact-hint">{subject.hint ?? "Please leave out details about your health that we do not need."}</p>
           <label className="consent">
             <input type="checkbox" name="consent" required />
             <span>
@@ -83,7 +100,7 @@ export function ContactForm({ topic }: { topic: string }) {
             <input name="website" tabIndex={-1} autoComplete="off" />
           </div>
           <button className="btn j-go" type="submit" disabled={state === "sending"}>
-            Send message
+            {subject.button}
           </button>
         </>
       )}

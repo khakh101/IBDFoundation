@@ -5,12 +5,16 @@
 - **The model is generated**, not scanned: `scripts/build-anatomy.mjs` lays the small bowel inside the frame of the colon and checks that nothing overlaps. It is simplified, and a clinician should look at it too.
 - **The conditions on the model** use pattern as well as colour. Colitis starts at the rectum and has no gaps.
 - **No WebGL, data saver or reduced motion:** still pictures or still views, with the same text.
-- **Forms** go through two database functions. The public key can call those and read nothing. Rate limits use a daily-changing hash of the address.
+- **Forms** go through four database functions. The public key can call those and read nothing. Rate limits use a daily-changing hash of the address.
 - **Saved questions** stay in the browser.
-- **No source lists on public pages**, by the owner's wish. Sources stay in each page's header in the repository, and are shown only in the professional library. The journey names its sources in its disclaimer.
+- **No source lists on public pages**, by the owner's wish. Sources stay in each page's header in the repository, and are shown only in the professional library. The journey's sources are in `content/journey.json`.
 - **Outside links** go only to official services people must use (NHS 111, GOV.UK, mygov.scot, nidirect, Yellow Card). Other organisations are not linked.
 - **The professional library is in the database** (`pro_pages`), because this repository is public. Edit it in Supabase. The database itself refuses anyone without a paid membership, whatever the website does.
-- **Severity scores are explained, not calculated.** A tool that works out a person's score could count as a medical device in the UK.
+- **Severity scores are calculated** at the owner's request, for paid professionals only. They add up published scores and give no advice; nothing is stored or sent. A page holds a score as a ```` ```score ```` block of JSON, added up by `src/lib/score.ts`.
+- **Membership is free** and lasts a year. Joining an address that is already a member changes nothing, and the form does not say so, so nobody can find out who is a member.
+- **Accessibility tools and cookie choice are our own**, not a plug-in from another company, which would see every visitor. The only optional cookie is live chat.
+- **Page feedback** is anonymous and asks once per page and visit, near the end of the text.
+- **The journey ends** with the bowel itself drawing the logo's colon, instead of a fade between two pictures.
 - **Numbers on risk** are for professionals. Patient pages say what to look for and what to do.
 - **The inside view** of a healthy and an affected bowel is on the three condition pages. It is a drawn model, not a photograph.
 - **Glossary words** are marked once per page, at their first use. Mark an entry `quiet` to keep it out of the text.

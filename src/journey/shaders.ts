@@ -40,6 +40,7 @@ const PALETTE = /* glsl */ `
   const vec3 BLUSH = vec3(0.957, 0.855, 0.855);
   const vec3 SMALLC = vec3(0.960, 0.640, 0.665);
   const vec3 LARGEC = vec3(0.905, 0.430, 0.490);
+  const vec3 LOGO  = vec3(0.910, 0.416, 0.478);
   const vec3 BERRY = vec3(0.640, 0.205, 0.375);
 `;
 
@@ -50,6 +51,7 @@ export const FRAG = /* glsl */ `
   varying vec3 vN, vV, vP;
   varying float vS, vT, vO, vI;
   uniform vec2 uDisease;
+  uniform float uMorph;    // 0 = bowel, 1 = the logo
   ${PALETTE}
   void main() {
     float on = smoothstep(uFocus.x - 0.5, uFocus.x + 0.5, vS) * (1.0 - smoothstep(uFocus.y - 0.5, uFocus.y + 0.5, vS));
@@ -67,7 +69,7 @@ export const FRAG = /* glsl */ `
     float wrap = clamp((dot(n, key) + 0.45) / 1.45, 0.0, 1.0);
     float sky = 0.5 + 0.5 * n.y;
     float rim = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 2.6);
-    vec3 base = vS < uSplit ? SMALLC : LARGEC;
+    vec3 base = mix(vS < uSplit ? SMALLC : LARGEC, LOGO, smoothstep(0.1, 0.8, uMorph));
     base = mix(base, BLUSH, away * 0.75);
     // inflamed stretches: deeper colour, and a pattern so they never rely on colour alone
     vec3 sick = BERRY;
@@ -75,11 +77,13 @@ export const FRAG = /* glsl */ `
     float bars = smoothstep(0.32, 0.40, abs(fract(vS * 0.9 + vT * 0.955) - 0.5));
     float mark = uDisease.x > uDisease.y ? dots : bars;
     base = mix(base, mix(sick, vec3(0.86, 0.45, 0.56), mark * 0.75), vI * 0.88);
-    float occ = mix(vO, 1.0, away * 0.6);
+    float occ = mix(vO, 1.0, max(away * 0.6, smoothstep(0.0, 0.5, uMorph)));
     vec3 c = base * (0.50 + 0.52 * wrap + 0.14 * sky) * mix(vec3(0.70, 0.52, 0.58), vec3(1.0), occ);
     c += vec3(1.0, 0.72, 0.70) * rim * 0.26 * occ;
     float spec = pow(max(0.0, dot(n, normalize(key + v))), 26.0);
     c += vec3(0.16) * spec * occ;
+    // the last of the shading melts into the flat colour of the logo
+    c = mix(c, LOGO, smoothstep(0.72, 0.97, uMorph));
     gl_FragColor = vec4(mix(c, PAGE, away * 0.25), alpha);
   }
 `;

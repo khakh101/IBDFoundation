@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { setEmergencyOff } from "@/lib/emergency";
 import { MENU } from "@/lib/navigation";
@@ -74,6 +75,12 @@ export function SiteHeader() {
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+
+  // the menu is the same file for everybody, so who is logged in is only known in the browser
+  const [inside, setInside] = useState(false);
+  const page = usePathname();
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setInside(document.cookie.includes("ibd-in=1")), [page]);
 
   const leave = () => {
     setMenu(null);
@@ -163,9 +170,14 @@ export function SiteHeader() {
               </ul>
 
               <div className="actions">
-                <Link className="btn btn-member" href="/membership" onClick={leave}>
-                  Become a Member
-                </Link>
+                <div className="join-in">
+                  <Link href="/membership" onClick={leave}>
+                    Become a member
+                  </Link>
+                  <Link href={inside ? "/members" : "/sign-in"} prefetch={false} onClick={leave}>
+                    {inside ? "My account" : "Log in"}
+                  </Link>
+                </div>
                 <Link className="btn btn-donate" href="/donate" onClick={leave}>
                   <svg className="heart" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill="currentColor" d="M12 21s-8-4.9-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.1-8 11-8 11z" />

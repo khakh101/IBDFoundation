@@ -1,7 +1,7 @@
 ---
 title: "Medical reviewers"
 lead: "We are looking for our first reviewers. Until a named professional has checked a page, we say so at the top of it."
-form: professional
+form: reviewer
 related:
   - /team/editorial-policy
   - /professionals/membership

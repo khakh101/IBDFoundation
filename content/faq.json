@@ -16,15 +16,15 @@
     { "q": "Can I get PIP or a Blue Badge?", "a": "Possibly. It depends on how IBD affects your daily life, not on the diagnosis. See [PIP](/support/pip) and [Blue Badge](/support/blue-badge), and ask us for a [letter of support](/support/letter-of-support)." }
   ] },
   { "title": "Membership", "items": [
-    { "q": "What does membership cost?", "a": "Joining is free, and so is the welcome kit. After a year we ask you to renew, and that is when you can support the foundation. If money is tight, tell us and you stay a member. [Become a member](/membership)." },
-    { "q": "Can I give a membership to someone else?", "a": "Yes. You can pay for someone you know, or for someone we choose who could not afford it." },
+    { "q": "What does membership cost?", "a": "Nothing. The welcome kit is free, and so is renewing each year. A donation is welcome, because it pays for more kits and leaflets, but you never have to give one. [Become a member](/membership)." },
+    { "q": "Do I have to renew?", "a": "Only if you want to stay. We email you when your year is about to end. You log in and press one button." },
     { "q": "Does the toilet card give me a legal right?", "a": "No. It asks for help politely and quickly. Many shops and cafés say yes, but they do not have to." },
     { "q": "Who can use a radar key?", "a": "Anyone who needs accessible toilets because of a disability or health condition, and that includes IBD." }
   ] },
   { "title": "About us", "items": [
     { "q": "Can you look at my results or tell me what to take?", "a": "No. Only a professional who knows you can do that. We can explain words, point you to a page, and help you prepare questions." },
     { "q": "Who writes your pages?", "a": "Our pages follow UK guidelines. Until a named medical professional has checked a page, it says *Draft* at the top. [How we work](/team/editorial-policy)." },
-    { "q": "Who pays for this?", "a": "Members and donors. We take no money from pharmaceutical or medical device companies." },
+    { "q": "Who pays for this?", "a": "Donors, and the yearly fee of our professional members. We take no money from pharmaceutical or medical device companies." },
     { "q": "I feel very unwell. Can you help?", "a": "Please do not wait for us. Call **999** in an emergency or **NHS 111** for urgent advice. [Urgent help](/urgent-help)." }
   ] }
 ]

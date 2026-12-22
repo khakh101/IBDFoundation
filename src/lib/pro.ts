@@ -1,8 +1,12 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import type { Member } from "./members";
 
-/** The database as the signed-in professional sees it, or null until the project's keys are set. */
+/** Tells the menu to say "My account". It opens nothing: the real sign-in is in cookies scripts cannot read. */
+export const SIGNED_IN = ["ibd-in", "1", { sameSite: "lax", path: "/", maxAge: 30 * 86400 }] as const;
+
+/** The database as the signed-in person sees it, or null until the project's keys are set. */
 export async function proClient() {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_PUBLISHABLE_KEY;
@@ -21,6 +25,21 @@ export async function proClient() {
     },
     cookieOptions: { httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax" },
   });
+}
+
+/** Everything a signed-in person may open. The database decides; this only asks it. */
+export async function account() {
+  const db = await proClient();
+  const user = db ? (await db.auth.getUser()).data.user : null;
+  if (!db || !user) return null;
+  const [member, until, role] = await Promise.all([db.rpc("my_membership"), db.rpc("pro_paid_until"), db.rpc("staff_role")]);
+  return {
+    db,
+    email: user.email ?? "",
+    member: (member.data as Member | null) ?? null,
+    until: (until.data as string | null) ?? null,
+    role: (role.data as "moderator" | "admin" | null) ?? null,
+  };
 }
 
 /** Who is signed in, and whether their yearly membership is paid. The database checks this again. */

@@ -1,4 +1,5 @@
 // Runs the "inside the gut" comparison on the pages about each condition.
+import { calmMotion } from "./motion";
 import type { Condition, createPassage } from "./passage-model";
 import { PLACES } from "./passage-places";
 
@@ -13,7 +14,7 @@ export function mountPassage(root: HTMLElement, stills = "/journey") {
   const play = root.querySelector<HTMLButtonElement>("[data-play]")!;
   const steps = [...root.querySelectorAll<HTMLButtonElement>("[data-step]")];
   const notes = [...root.querySelectorAll<HTMLElement>("[data-note]")];
-  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const motion = calmMotion();
   const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
   let model: ReturnType<typeof createPassage> | null = null;
   let d = places[0];
@@ -102,7 +103,7 @@ export function mountPassage(root: HTMLElement, stills = "/journey") {
   }, { signal });
   steps.forEach((b, i) => b.addEventListener("click", () => go(places[i]), { signal }));
   document.addEventListener("visibilitychange", wake, { signal });
-  motion.addEventListener("change", wake, { signal });
+  motion.onChange(wake, signal);
   const drop = () => {
     delete root.dataset.live;
     model = null;

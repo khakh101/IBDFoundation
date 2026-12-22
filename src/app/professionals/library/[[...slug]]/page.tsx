@@ -3,15 +3,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { signOut } from "../../actions";
+import { signOut } from "@/app/sign-in/actions";
 import { Article } from "@/components/Article";
+import { day } from "@/lib/members";
 import { renderPage } from "@/lib/pages";
 import { membership } from "@/lib/pro";
 
+/** pro_pages.place 100 to 199 is on the first shelf, 200 to 299 on the second, and so on */
+const SHELVES = ["Score calculators", "Treatment steps", "Medicines", "Risk and safety", "For your clinic"];
+
 type Props = { params: Promise<{ slug?: string[] }> };
 export const metadata: Metadata = { title: "Members' library", robots: { index: false } };
-
-const day = (d: string) => new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(d));
 
 export default async function Library({ params }: Props) {
   const slug = (await params).slug;
@@ -28,7 +30,7 @@ export default async function Library({ params }: Props) {
           {email ? (
             <>
               <p>
-                You are signed in as <strong>{email}</strong>. {until ? `Your membership ended on ${day(until)}.` : "There is no paid membership for this address yet."}
+                You are logged in as <strong>{email}</strong>. {until ? `Your membership ended on ${day(until)}.` : "There is no paid membership for this address yet."}
               </p>
               <p>
                 <Link className="btn j-go" href="/professionals/membership">
@@ -37,14 +39,14 @@ export default async function Library({ params }: Props) {
               </p>
               <form action={signOut}>
                 <button className="btn btn-member" type="submit">
-                  Sign out
+                  Log out
                 </button>
               </form>
             </>
           ) : (
             <p className="home-actions">
-              <Link className="btn j-go" href="/professionals/sign-in">
-                Sign in
+              <Link className="btn j-go" href="/sign-in">
+                Log in
               </Link>
               <Link className="btn btn-member" href="/professionals/membership">
                 See what membership includes
@@ -69,29 +71,39 @@ export default async function Library({ params }: Props) {
     );
   }
 
-  const { data: pages } = await db.from("pro_pages").select("slug,title,summary").order("place");
+  const { data: pages } = await db.from("pro_pages").select("slug,place,title,summary").order("place");
   return (
     <article className="page">
       <header className="page-head">
         <h1>Members&rsquo; library</h1>
-        <p className="lead">Guideline summaries, scores and risk figures, with their sources.</p>
+        <p className="lead">Every page ends with its references. Nothing you enter in a calculator is stored or sent.</p>
         <p className="page-review">
-          Signed in as {email}. Membership paid until {day(until!)}.
+          Logged in as {email}. Membership paid until {day(until!)}.
         </p>
       </header>
-      <ul className="pro-list">
-        {(pages ?? []).map((p) => (
-          <li key={p.slug}>
-            <Link href={`/professionals/library/${p.slug}`}>
-              <strong>{p.title}</strong>
-              <span>{p.summary}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {SHELVES.map((shelf, i) => {
+        const books = (pages ?? []).filter((p) => Math.floor(p.place / 100) === i + 1);
+        return (
+          !!books.length && (
+            <section key={shelf} aria-labelledby={`shelf-${i}`}>
+              <h2 id={`shelf-${i}`}>{shelf}</h2>
+              <ul className="pro-list">
+                {books.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/professionals/library/${p.slug}`}>
+                      <strong>{p.title}</strong>
+                      <span>{p.summary}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        );
+      })}
       <form action={signOut}>
         <button className="btn btn-member" type="submit">
-          Sign out
+          Log out
         </button>
       </form>
     </article>

@@ -4,9 +4,10 @@ import {
 } from "three";
 import { COLON, COLON_LENGTH, RADIUS, RANGE, SMALL, SMALL_LENGTH, STEP, TOTAL, pointAt } from "./anatomy";
 import { curve, type Vec } from "./curve";
+import logo from "./logo-route.json";
 import { FRAG, INSIDE_FRAG, VERT } from "./shaders";
 import type { State } from "./timeline";
-import { dome, tube } from "./tube";
+import { dome, relay, tube } from "./tube";
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (a: number, b: number, x: number) => {
@@ -53,7 +54,7 @@ function valveInside(d: number, a: number) {
   return r * (1 - lips * (0.52 + 0.1 * Math.cos(a * 2)));
 }
 
-function heartTexture() {
+function heartTexture(glow: boolean) {
   const c = document.createElement("canvas");
   c.width = c.height = 160;
   const g = c.getContext("2d")!;
@@ -62,7 +63,7 @@ function heartTexture() {
   halo.addColorStop(0.55, "rgba(255,255,255,.82)");
   halo.addColorStop(1, "rgba(255,255,255,0)");
   g.fillStyle = halo;
-  g.fillRect(0, 0, 160, 160);
+  if (glow) g.fillRect(0, 0, 160, 160);
   g.fillStyle = "#1B3A5C";
   g.translate(80, 82);
   g.beginPath();
@@ -75,6 +76,13 @@ function heartTexture() {
   const texture = new CanvasTexture(c);
   texture.colorSpace = SRGBColorSpace;
   return texture;
+}
+
+/** A smooth line through the points, cut into as many equal steps as the bowel it takes the place of. */
+function route(points: number[][], count: number) {
+  const fine = curve(points as Vec[], 0.002);
+  const line = Array.from({ length: count }, (_, i) => fine[Math.round((i / (count - 1)) * (fine.length - 1))]);
+  return { line, step: (fine.length * 0.002) / count };
 }
 
 /** Where, in CSS pixels, the model should sit on the canvas. */
@@ -102,6 +110,7 @@ export function createModel(canvas: HTMLCanvasElement, { low = false } = {}) {
     uDisease: { value: new Vector2() },
     uExtent: { value: TOTAL },
     uEnd: { value: TOTAL },
+    uMorph: { value: 0 },
     // one patch crosses from the terminal ileum into the caecum, where Crohn's is most often found
     uPatch: { value: [new Vector2(RANGE["terminal-ileum"][0], RANGE.caecum[1]), mid(RANGE.ileum, 0.42, 0.56), mid(RANGE.ileum, 0.74, 0.82), mid(RANGE.jejunum, 0.62, 0.7), mid(RANGE.transverse, 0.3, 0.5)] },
   };
@@ -131,6 +140,41 @@ export function createModel(canvas: HTMLCanvasElement, { low = false } = {}) {
       outside.add(mesh);
     });
 
+  // ── bending the bowel into the logo ─────────────────────────────────────────
+  const bends = [
+    { g: parts[0], line: SMALL, to: route(logo.small, SMALL.length), sides: low ? 14 : 22, r: smallRadius, from: 0 },
+    { g: parts[1], line: COLON, to: route(logo.colon, COLON.length), sides: low ? 28 : 48, r: colonRadius, from: 0.35 },
+  ];
+  let bent = "";
+  /** x, y: middle of the logo in the model's space; tall: its height */
+  function bend(m: number, x: number, y: number, tall: number) {
+    const key = m ? [m, x, y, tall].map((v) => v.toFixed(4)).join() : "0";
+    if (key === bent) return;
+    bent = key;
+    uniforms.uMorph.value = m;
+    let pole = COLON[0];
+    for (const b of bends) {
+      const n = b.line.length;
+      // each part of the tube starts a moment after the one before it, like a wave going through
+      const local = b.line.map((_, i) => smooth(0, 1, m * 1.6 - 0.6 * (b.from + (b.from ? 0.65 : 0.35) * (i / (n - 1)))));
+      const line = b.line.map((p, i): Vec => {
+        const t = local[i];
+        const q = b.to.line[i];
+        return [mix(p[0], x + q[0] * tall, t), mix(p[1], y + q[1] * tall, t), mix(p[2], q[2] * tall, t)];
+      });
+      if (b.line === COLON) pole = line[0];
+      const thick = logo.radius * tall;
+      relay(b.g, line, b.sides, (i, angle) => {
+        const flat = thick * dome(Math.min(i, n - 1 - i) * b.to.step * tall, thick);
+        return mix(b.r(i * STEP, angle), flat, local[i]);
+      });
+    }
+    // the appendix draws back into the pouch it grew from
+    const left = 1 - smooth(0, 0.3, m);
+    const curled = appendix.map((p): Vec => [0, 1, 2].map((k) => pole[k] + (p[k] - COLON[0][k]) * left) as Vec);
+    relay(parts[2], curled, 12, (i) => 0.36 * left * dome((appendix.length - 1 - i) * STEP, 0.36));
+  }
+
   const passages: Partial<Record<Passage, Mesh>> = {};
   const passageMesh = (id: Passage) => {
     if (passages[id]) return passages[id]!;
@@ -145,9 +189,13 @@ export function createModel(canvas: HTMLCanvasElement, { low = false } = {}) {
     return (passages[id] = mesh);
   };
 
-  const heart = new Sprite(new SpriteMaterial({ map: heartTexture(), depthTest: false, depthWrite: false, transparent: true }));
-  heart.renderOrder = 9;
-  scene.add(heart);
+  // the heart that travels wears a glow so it shows up on the bowel; the one in the logo does not
+  const [heart, plain] = [true, false].map((glow) => {
+    const sprite = new Sprite(new SpriteMaterial({ map: heartTexture(glow), depthTest: false, depthWrite: false, transparent: true }));
+    sprite.renderOrder = 9;
+    scene.add(sprite);
+    return sprite;
+  });
 
   let w = 1;
   let h = 1;
@@ -158,9 +206,10 @@ export function createModel(canvas: HTMLCanvasElement, { low = false } = {}) {
     renderer.setSize(w, h, false);
   }
 
-  function render(s: State, look: Look, frame: Frame) {
+  /** mark: where the page shows the logo, in CSS pixels; the bowel bends to fit exactly over it */
+  function render(s: State, look: Look, frame: Frame, mark?: Frame) {
     uniforms.uTime.value = look.time;
-    uniforms.uSqueeze.value = look.still ? 0 : 0.16;
+    uniforms.uSqueeze.value = look.still ? 0 : 0.16 * (1 - Math.min(1, s.morph * 2));
     const beat = look.still ? 1 : 1 + 0.09 * Math.sin(look.time * 2.6);
     const inside = s.passage;
     outside.visible = !inside;
@@ -186,6 +235,7 @@ export function createModel(canvas: HTMLCanvasElement, { low = false } = {}) {
       heart.position.set(...at(d + 7.5));
       heart.scale.setScalar(0.62 * beat);
       heart.visible = true;
+      plain.visible = false;
       renderer.render(scene, camera);
       return;
     }
@@ -199,7 +249,7 @@ export function createModel(canvas: HTMLCanvasElement, { low = false } = {}) {
     // model is centred on the frame rather than on the canvas
     const tall = Math.max((s.size * h) / frame.height, (s.size * 0.8 * h) / frame.width);
     const dist = tall / 2 / TAN;
-    const az = s.az + look.spin;
+    const az = s.az + look.spin * (1 - s.morph);
     camera.fov = FOV;
     camera.aspect = w / h;
     camera.near = 1;
@@ -209,10 +259,25 @@ export function createModel(canvas: HTMLCanvasElement, { low = false } = {}) {
     camera.setViewOffset(w, h, w / 2 - (frame.x + frame.width / 2), h / 2 - (frame.y + frame.height / 2), w, h);
     camera.updateProjectionMatrix();
 
-    heart.position.set(...pointAt(s.route));
-    heart.scale.setScalar(tall * 0.075 * beat * Math.min(1, 900 / h));
-    heart.visible = s.heart > 0.02;
-    (heart.material as SpriteMaterial).opacity = s.heart;
+    const cm = tall / h; // of one CSS pixel
+    const at = mark ?? frame;
+    const lx = s.x + (at.x + at.width / 2 - frame.x - frame.width / 2) * cm;
+    const ly = s.y - (at.y + at.height / 2 - frame.y - frame.height / 2) * cm;
+    const lh = at.height * cm;
+    bend(s.morph, lx, ly, lh);
+
+    // the heart travels on to its place in the middle of the logo
+    const home = smooth(0.1, 0.9, s.morph);
+    const [hx, hy, hz] = pointAt(s.route);
+    heart.position.set(mix(hx, lx + logo.heart[0] * lh, home), mix(hy, ly + logo.heart[1] * lh, home), mix(hz, 0, home));
+    heart.scale.setScalar(mix(tall * 0.075 * beat * Math.min(1, 900 / h), lh * 0.335, home));
+    plain.position.copy(heart.position);
+    plain.scale.copy(heart.scale);
+    const shed = smooth(0.15, 0.45, s.morph);
+    heart.material.opacity = s.heart * (1 - shed);
+    plain.material.opacity = s.heart * shed;
+    heart.visible = heart.material.opacity > 0.02;
+    plain.visible = plain.material.opacity > 0.02;
     renderer.render(scene, camera);
   }
 

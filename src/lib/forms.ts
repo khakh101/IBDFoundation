@@ -13,8 +13,8 @@ function client(req: Request) {
   return createHmac("sha256", `${process.env.SUPABASE_PUBLISHABLE_KEY}${new Date().toISOString().slice(0, 10)}`).update(ip).digest("hex");
 }
 
-/** Checks a posted form and hands it to one of the two database functions that accept them. */
-export async function handleForm<T extends { website?: string | null }>(req: Request, schema: z.ZodType<T>, fn: string, args: (data: T) => Record<string, string>) {
+/** Checks a posted form and hands it to one of the database functions that accept them. */
+export async function handleForm<T extends { website?: string | null }>(req: Request, schema: z.ZodType<T>, fn: string, args: (data: T) => Record<string, string | number | boolean | null>) {
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "invalid" }, { status: 400 });
   if (parsed.data.website) return Response.json({ ok: true });

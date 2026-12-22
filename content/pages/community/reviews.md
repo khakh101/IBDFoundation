@@ -16,4 +16,4 @@ Tell us what helped, what did not, and what was missing. Say whether we may publ
 - We do not pay for reviews or give anything in return
 - Please do not review hospitals, doctors or medicines here
 
-If something on a page is wrong, choose "A correction to a page" instead, so that we can fix it quickly.
+If something on a page is wrong, use the question at the end of that page instead, so that we can fix it quickly.

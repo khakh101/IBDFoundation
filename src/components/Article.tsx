@@ -4,6 +4,7 @@ import { PAGES } from "@/lib/navigation";
 import type { Page } from "@/lib/pages";
 import { SITE_LIVE } from "@/lib/review";
 import { ContactForm } from "./ContactForm";
+import { ScoreTool } from "./ScoreTool";
 import { Widget } from "./Widget";
 
 export function Article({ page, sources = false, children }: { page: Page; /** professionals see what a page is based on */ sources?: boolean; children?: React.ReactNode }) {
@@ -34,15 +35,15 @@ export function Article({ page, sources = false, children }: { page: Page; /** p
         </nav>
       )}
       {page.widget && <Widget name={page.widget} />}
-      {page.parts.map((p, i) => ("widget" in p ? <Widget key={i} name={p.widget} /> : <div key={i} className="prose" dangerouslySetInnerHTML={{ __html: p.html }} />))}
+      {page.parts.map((p, i) => ("widget" in p ? <Widget key={i} name={p.widget} /> : "score" in p ? <ScoreTool key={i} score={p.score} /> : <div key={i} className="prose" dangerouslySetInnerHTML={{ __html: p.html }} />))}
       {children}
       {page.form && <ContactForm topic={page.form} />}
       {sources && !!page.sources?.length && (
         <section className="page-sources" aria-labelledby="sources-t">
-          <h2 id="sources-t">Sources</h2>
+          <h2 id="sources-t">References</h2>
           <ol>
-            {page.sources.map((s) => (
-              <li key={s.url}>
+            {page.sources.map((s, i) => (
+              <li key={s.url} id={`ref-${i + 1}`}>
                 <a href={s.url}>{s.title}</a>
               </li>
             ))}

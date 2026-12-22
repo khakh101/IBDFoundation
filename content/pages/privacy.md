@@ -11,16 +11,20 @@ related:
 ## What stays on your device
 
 - **My questions.** The list you save for your appointment is stored in your browser. It is never sent to us
-- **The urgent help message.** If you close it, your browser remembers that until you close the tab
+- **The urgent help message and the question at the end of a page.** If you close them, your browser remembers that until you close the tab
+- **Your reading settings,** such as larger text, and **your cookie choice,** which we ask for again after six months
+
+When you log in, we set the cookies that keep you logged in, and one that tells the menu to say "My account". They are not used for anything else. Apart from these there is only the live chat, described below, and it needs your permission. You can change that at any time with *Cookie choices* at the bottom of every page.
 
 ## What you send us
 
 - **Newsletter:** your email address, and when you agreed. We use it only for the newsletter
-- **Contact form:** your name, email address, topic and message. We use them only to answer you, to manage a membership you asked for, or to write a letter you asked for
-- **Welcome kit:** your postal address, only when your kit is ready to be sent
-- **Professional members:** your email address, your name, and the date your membership is paid until. When you sign in, we set cookies that keep you signed in. They are not used for anything else
+- **Membership:** your name, email address, why you are joining, and your postal address if you want a welcome kit. We use them to run your membership, post your kit and tell you when your membership is about to end. You can change or delete them yourself in the members' area
+- **Contact form:** your name, email address, topic and message. We use them only to answer you or to write a letter you asked for
+- **"Was this page useful?"** Your answers and your comment, without your name or address. Our team reads them to improve the page
+- **Professional members:** your email address, your name, and the date your membership is paid until.
 
-Being on our list, or writing to us, may suggest something about your health. We treat this information as sensitive and do not share it for advertising.
+Being a member, being on our list or writing to us may say something about your health. We ask for your agreement first, treat this information as sensitive, show it only to the people here who need it, and do not share it for advertising.
 
 ## Preventing abuse
 
@@ -28,12 +32,12 @@ To stop automated messages, our forms count how often they are used. For this we
 
 ## Who processes data for us
 
-- **Supabase** stores form entries and the professional library, in Ireland, and sends the sign-in emails for professionals
+- **Supabase** stores memberships, form entries and the professional library, in Ireland, and sends the login emails
 - **Vercel** delivers the website and keeps short-lived technical logs, which can include internet addresses
 
 ## Live chat
 
-If a chat button is shown, the chat is run by tawk.to. Nothing is loaded from them until you press *Start the chat*. After that, tawk.to sets cookies and stores what you write. Please do not send medical details there.
+If a chat button is shown, the chat is run by tawk.to. Nothing is loaded from them until you allow live chat and open it. After that, tawk.to sets cookies and stores what you write. Please do not send medical details there.
 
 ## What we do not do
 

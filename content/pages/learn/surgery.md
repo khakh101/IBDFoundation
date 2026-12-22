@@ -38,7 +38,7 @@ Surgery does not cure Crohn's. It can come back, often close to the join, so you
 
 ## Living with a stoma
 
-A stoma is an opening on the tummy where the bowel empties into a bag. It can be temporary or permanent. People with stomas work, swim, travel, have sex and have children. A specialist stoma nurse is the best person to learn from, ideally before the operation.
+With a stoma, the end of the bowel is brought through the skin of the tummy, and poo collects in a bag that sticks to the skin. Some are closed again after a few months, others stay for life. People with stomas work, swim, travel, have sex and have children. A specialist stoma nurse is the best person to learn from, ideally before the operation.
 
 ## Getting ready
 

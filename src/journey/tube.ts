@@ -24,17 +24,10 @@ export type TubeOptions = {
   neighbours?: { p: Vec; r: number; s: number }[];
 };
 
-export function tube(o: TubeOptions): BufferGeometry {
-  const { line, sides } = o;
+/** The rings of a tube around a centreline: where each vertex sits and which way it faces. */
+function rings(line: Vec[], sides: number, radius: (i: number, angle: number) => number, put: (v: number, i: number, angle: number, d: Vec, r: number) => void) {
   const n = line.length;
-  const pos = new Float32Array(n * sides * 3);
-  const cen = new Float32Array(n * sides * 3);
-  const sAt = new Float32Array(n * sides);
-  const tAt = new Float32Array(n * sides);
-  const ao = new Float32Array(n * sides).fill(1);
-
   let normal: Vec = [0, 0, 1];
-  const dirs: Vec[] = [];
   for (let i = 0; i < n; i++) {
     const a = line[Math.max(0, i - 1)];
     const b = line[Math.min(n - 1, i + 1)];
@@ -48,18 +41,30 @@ export function tube(o: TubeOptions): BufferGeometry {
       const angle = (j / sides) * Math.PI * 2;
       const c = Math.cos(angle);
       const s = Math.sin(angle);
-      const d: Vec = [normal[0] * c + side[0] * s, normal[1] * c + side[1] * s, normal[2] * c + side[2] * s];
-      dirs.push(d);
-      const r = o.radius(i * o.step, angle);
-      const v = i * sides + j;
-      for (let m = 0; m < 3; m++) {
-        pos[v * 3 + m] = line[i][m] + d[m] * r;
-        cen[v * 3 + m] = line[i][m];
-      }
-      sAt[v] = o.offset + (o.fixedS ? 0 : i * o.step);
-      tAt[v] = angle;
+      put(i * sides + j, i, angle, [normal[0] * c + side[0] * s, normal[1] * c + side[1] * s, normal[2] * c + side[2] * s], radius(i, angle));
     }
   }
+}
+
+export function tube(o: TubeOptions): BufferGeometry {
+  const { line, sides } = o;
+  const n = line.length;
+  const pos = new Float32Array(n * sides * 3);
+  const cen = new Float32Array(n * sides * 3);
+  const sAt = new Float32Array(n * sides);
+  const tAt = new Float32Array(n * sides);
+  const ao = new Float32Array(n * sides).fill(1);
+
+  const dirs: Vec[] = [];
+  rings(line, sides, (i, angle) => o.radius(i * o.step, angle), (v, i, angle, d, r) => {
+    dirs.push(d);
+    for (let m = 0; m < 3; m++) {
+      pos[v * 3 + m] = line[i][m] + d[m] * r;
+      cen[v * 3 + m] = line[i][m];
+    }
+    sAt[v] = o.offset + (o.fixedS ? 0 : i * o.step);
+    tAt[v] = angle;
+  });
 
   if (o.neighbours) {
     // soft contact shading, worked out on every fourth ring and blended between them
@@ -107,6 +112,19 @@ export function tube(o: TubeOptions): BufferGeometry {
   g.setIndex(new BufferAttribute(index, 1));
   g.computeVertexNormals();
   return g;
+}
+
+/** Lays an existing tube along another centreline, with the same number of rings. */
+export function relay(g: BufferGeometry, line: Vec[], sides: number, radius: (i: number, angle: number) => number) {
+  const pos = g.getAttribute("position") as BufferAttribute;
+  const cen = g.getAttribute("aC") as BufferAttribute;
+  rings(line, sides, radius, (v, i, _, d, r) => {
+    const c = line[i];
+    cen.setXYZ(v, c[0], c[1], c[2]);
+    pos.setXYZ(v, c[0] + d[0] * r, c[1] + d[1] * r, c[2] + d[2] * r);
+  });
+  pos.needsUpdate = cen.needsUpdate = true;
+  g.computeVertexNormals();
 }
 
 /** Closes a tube with a rounded end. */

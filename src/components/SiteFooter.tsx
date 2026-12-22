@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LEGAL, MENU } from "@/lib/navigation";
 import { HideEmergency, ShowEmergency } from "./EmergencyControls";
+import { CookieSettings } from "./Cookies";
 import { NewsletterForm } from "./NewsletterForm";
 
 export function SiteFooter() {
@@ -48,6 +49,9 @@ export function SiteFooter() {
             <strong>Independence:</strong> IBD Foundation is an independent, free patient education resource. It is not affiliated with any other organisation using a similar name. We do not accept pharmaceutical or medical device industry funding.
           </p>
           <p>&copy; 2026 IBD Foundation. All rights reserved.</p>
+          <p>
+            <CookieSettings />
+          </p>
           <p className="show-emergency">
             <ShowEmergency />
           </p>
