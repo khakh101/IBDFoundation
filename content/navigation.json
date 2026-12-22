@@ -21,6 +21,14 @@
           "href": "/learn/microscopic-colitis"
         },
         {
+          "label": "Indeterminate Colitis",
+          "href": "/learn/indeterminate-colitis"
+        },
+        {
+          "label": "IBD in Children",
+          "href": "/learn/ibd-in-children"
+        },
+        {
           "label": "Tests & Diagnosis",
           "href": "/learn/tests-diagnosis"
         },
@@ -105,6 +113,10 @@
         {
           "label": "Children & Teens",
           "href": "/support/children-teens"
+        },
+        {
+          "label": "For Parents",
+          "href": "/support/parents"
         },
         {
           "label": "Staying Well: Vaccines & Checks",

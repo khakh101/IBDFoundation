@@ -9,6 +9,7 @@ sources:
   - title: "Prevalence of anxiety and depression in IBD (meta-analysis, 2021)"
     url: https://pubmed.ncbi.nlm.nih.gov/33721557/
 related:
+  - /support/parents
   - /support/children-teens
   - /support/mental-health
   - /learn/flare-warning-signs
