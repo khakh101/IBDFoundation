@@ -8,7 +8,7 @@
 - **Forms** go through four database functions. The public key can call those and read nothing. Rate limits use a daily-changing hash of the address.
 - **Diary, weights, medicines and questions** stay in the browser until the member agrees to save them to the account (`src/components/tools/Keep.tsx`, table `member_saves`). No policy or function lets the team read them.
 - **No source lists on public pages**, by the owner's wish. Sources stay in each page's header in the repository, and are shown only in the professional library. The journey's sources are in `content/journey.json`.
-- **Outside links** go only to official services people must use (NHS 111, GOV.UK, mygov.scot, nidirect, Yellow Card). Other organisations are not linked.
+- **Outside links** go only to official services people must use (NHS, NICE, GOV.UK, gov.scot, mygov.scot, gov.wales, nidirect, education-ni.gov.uk, Yellow Card). Other organisations are not linked.
 - **The professional library is in the database** (`pro_pages`), because this repository is public. Edit it in Supabase. The database itself refuses anyone without a paid membership, whatever the website does.
 - **Severity scores are calculated** at the owner's request, for paid professionals only. They add up published scores and give no advice; nothing is stored or sent. A page holds a score as a ```` ```score ```` block of JSON, added up by `src/lib/score.ts`.
 - **Membership is free** and lasts a year. Joining an address that is already a member changes nothing, and the form does not say so, so nobody can find out who is a member.
@@ -31,3 +31,4 @@
 - **Login is by email address and password.** One email is still needed, to choose the password: it proves that the address is theirs. Otherwise anyone could open a member's account by typing that member's address. The key in the email is used when the password is saved, not when the page opens.
 - **Materials for professionals** are asked for, not bought. The slider notes how much somebody could cover. Nothing is charged, and it starts at nothing.
 - **Confirmation emails** never repeat what was typed into a public form, because anyone can enter someone else's address.
+- **Children have three pages, each with one job.** `/learn/ibd-in-children` is the medicine, `/support/parents` is school, money, work and rights in the four nations, `/support/children-teens` is for talking to the child and for the teenager. Benefit amounts are left out, because they change every April.

@@ -9,6 +9,8 @@ sources:
   - title: "British Society of Gastroenterology guidelines on inflammatory bowel disease in adults (2025)"
     url: https://doi.org/10.1136/gutjnl-2024-334395
 related:
+  - /learn/indeterminate-colitis
+  - /learn/ibd-in-children
   - /learn/medications
   - /learn/flare-warning-signs
   - /learn/surgery

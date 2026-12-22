@@ -11,10 +11,14 @@ sources:
   - title: "Structured transition to adult care in IBD (study)"
     url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6642593/
 related:
+  - /support/parents
+  - /learn/ibd-in-children
   - /support/carers-family
   - /support/food-nutrition
   - /support/work-school-travel
 ---
+
+For signs, tests and treatment, see [IBD in children](/learn/ibd-in-children). For school rules, money and time off work, see [our page for parents](/support/parents).
 
 ## What is different in children
 
@@ -38,7 +42,7 @@ Agree on toilet access without asking, a private place for medicines, and what h
 
 ## Moving to adult care
 
-This works best as a gradual process that starts years ahead. By the time they move, teens should be able to name their condition and medicines, book an appointment, and know who to call in a flare.
+This works best as a gradual process that starts years ahead, by the age of 13 or 14. By the time they move, teens should be able to name their condition and medicines, book an appointment, and know who to call in a flare.
 
 ## If you are the teenager
 

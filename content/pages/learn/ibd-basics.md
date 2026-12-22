@@ -38,7 +38,7 @@ Most people move between **flares**, when the disease is active, and **remission
 
 Travel through each of them on the pages about [Crohn's disease](/learn/crohns-disease), [ulcerative colitis](/learn/ulcerative-colitis) and [microscopic colitis](/learn/microscopic-colitis).
 
-Sometimes doctors cannot yet tell which one it is. You may hear IBD unclassified or indeterminate colitis. Treatment can still begin.
+Sometimes doctors cannot yet tell which one it is. You may hear IBD unclassified or [indeterminate colitis](/learn/indeterminate-colitis). Treatment can still begin.
 
 ## Common symptoms
 
