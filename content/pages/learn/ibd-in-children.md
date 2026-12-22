@@ -115,10 +115,6 @@ Care should suit your child's age and come from a team. That can include a child
 
 Call 999 or go to A&E if your child is losing a lot of blood, vomits blood, or is very drowsy or hard to wake. Call NHS 111 for bloody diarrhoea, bad tummy pain, a high temperature while on medicines that lower the immune system, or if they cannot keep drinks down. See [urgent help](/urgent-help).
 
-## UK guidance
-
-- [Crohn's disease: information for the public](https://www.nice.org.uk/guidance/ng129/informationforpublic) from NICE
-- [Ulcerative colitis: information for the public](https://www.nice.org.uk/guidance/ng130/informationforpublic) from NICE
-- [Crohn's disease](https://www.nhs.uk/conditions/crohns-disease/) and [ulcerative colitis](https://www.nhs.uk/conditions/ulcerative-colitis/) on the NHS website
+## Everyday life
 
 For school, money, time off work and moving to adult care, see [our page for parents](/support/parents).

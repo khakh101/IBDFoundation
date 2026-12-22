@@ -68,10 +68,14 @@ test("every page has its own title, text and no sideways overflow on a small pho
   expect(titles.size).toBe(hrefs.length);
 });
 
-test("draft medical pages say so", async ({ page }) => {
+test("draft medical pages say so, practical pages do not", async ({ page }) => {
   await page.goto("/learn/medications");
   await expect(page.locator(".page-draft")).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  for (const href of ["/support/parents", "/support/carers-family", "/support/work-school-travel", "/support/benefits"]) {
+    await page.goto(href);
+    await expect(page.locator(".page-review"), href).toHaveCount(0);
+  }
 });
 
 test("the contact form reports the result, and its endpoint refuses bad input", async ({ page, request }) => {

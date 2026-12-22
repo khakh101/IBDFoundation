@@ -1,8 +1,6 @@
 ---
 title: "Carers & family"
 lead: "You cannot fix it, and nobody expects you to. Being steady, curious and kind goes a long way."
-medical: true
-status: needs-review
 sources:
   - title: "Supporting someone with Crohn's or Colitis (Crohn's & Colitis UK)"
     url: https://www.crohnsandcolitis.org.uk/info-support/information-about-crohns-and-colitis/all-information-about-crohns-and-colitis/supporting-someone
