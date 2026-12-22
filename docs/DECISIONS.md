@@ -6,23 +6,28 @@
 - **The conditions on the model** use pattern as well as colour. Colitis starts at the rectum and has no gaps.
 - **No WebGL, data saver or reduced motion:** still pictures or still views, with the same text.
 - **Forms** go through four database functions. The public key can call those and read nothing. Rate limits use a daily-changing hash of the address.
-- **Saved questions** stay in the browser.
+- **Diary, weights, medicines and questions** stay in the browser until the member agrees to save them to the account (`src/components/tools/Keep.tsx`, table `member_saves`). No policy or function lets the team read them.
 - **No source lists on public pages**, by the owner's wish. Sources stay in each page's header in the repository, and are shown only in the professional library. The journey's sources are in `content/journey.json`.
 - **Outside links** go only to official services people must use (NHS 111, GOV.UK, mygov.scot, nidirect, Yellow Card). Other organisations are not linked.
 - **The professional library is in the database** (`pro_pages`), because this repository is public. Edit it in Supabase. The database itself refuses anyone without a paid membership, whatever the website does.
 - **Severity scores are calculated** at the owner's request, for paid professionals only. They add up published scores and give no advice; nothing is stored or sent. A page holds a score as a ```` ```score ```` block of JSON, added up by `src/lib/score.ts`.
 - **Membership is free** and lasts a year. Joining an address that is already a member changes nothing, and the form does not say so, so nobody can find out who is a member.
-- **Accessibility tools and cookie choice are our own**, not a plug-in from another company, which would see every visitor. The only optional cookie is live chat.
+- **Accessibility tools and cookie choice are our own**, not a plug-in from another company, which would see every visitor. No cookie is optional, so there is a notice and nothing to refuse.
 - **Page feedback** is anonymous. It asks after five minutes on a page, once per visit, and never on the home page.
 - **Accounts come in three kinds.** Members (patients, carers, supporters) have `/members`, professionals have `/professionals/library`, the team has `/staff`. "My account" leads each to their own.
 - **The toilet card** is only for members who say they have IBD. It opens on a tap, so nobody sees it by accident.
-- **Medicines, foods, diary and BMI** are in the members' area. The texts are `content/medicines.json` and `content/nutrients.json`. What a member enters there stays in their browser.
+- **Medicines, foods, diary and BMI** are in the members' area. The texts are `content/medicines.json` and `content/nutrients.json`.
 - **BNF links** in the members' medicines page are at the owner's request.
 - **The journey ends** with the bowel itself drawing the logo's colon, instead of a fade between two pictures.
 - **Numbers on risk** are for professionals. Patient pages say what to look for and what to do.
 - **The inside view** of a healthy and an affected bowel is on the three condition pages. It is a drawn model, not a photograph.
 - **Glossary words** are marked once per page, at their first use. Mark an entry `quiet` to keep it out of the text.
-- **Live chat** loads nothing from outside until the visitor opens it.
+- **Live chat is our own,** for members, answered by volunteers at `/staff`. The page asks for news every few seconds, because the login cookies are closed to scripts and so to Supabase's live connection. Volunteers see a first name and an initial.
+- **The team has permissions, not ranks.** A founder gives each person single tasks and, if wished, an end date. Founders can do everything and never expire. The database enforces it.
+- **The newsletter tool** groups equal addresses by itself and only suggests the others: a person decides. One stopped address stops the whole person. Audiences come from the account, and somebody without one is "Newsletter only".
+- **The numbers** are counts from our own database. There is no visitor tracking.
+- **The stool chart** is drawn and worded by us, after the published seven-type scale.
+- **Weight change** is measured against the first weight in the six months before the last one, the period the warning about losing 5% refers to.
 - **Login is by email address and password.** One email is still needed, to choose the password: it proves that the address is theirs. Otherwise anyone could open a member's account by typing that member's address. The key in the email is used when the password is saved, not when the page opens.
 - **Materials for professionals** are asked for, not bought. The slider notes how much somebody could cover. Nothing is charged, and it starts at nothing.
 - **Confirmation emails** never repeat what was typed into a public form, because anyone can enter someone else's address.

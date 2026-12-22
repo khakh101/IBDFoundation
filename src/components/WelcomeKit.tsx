@@ -30,21 +30,43 @@ const PATIENT: Item[] = [
   },
 ];
 
+const ONLINE: Item[] = [
+  { name: "Medicines, explained", text: "How to take yours, what not to mix with it, and what to do about a missed dose.", art: "medicines" },
+  { name: "Stool diary", text: "Tap a day in the calendar and note each visit. See your month at a glance, and print it.", art: "diary" },
+  { name: "BMI and weight tracker", text: "Save your weight and see how much you have lost or gained, and when to tell your team.", art: "weight" },
+  { name: "Foods and vitamins", text: "Iron, B12, vitamin D and more: where to find them.", art: "food" },
+  { name: "Live chat", text: "Write to our volunteers. If nobody is there, your message waits for them.", art: "chat" },
+  { name: "Card on your phone", text: "Your toilet card in one tap, if you have IBD.", art: "phone" },
+  { name: "Appointment planner", text: "Your questions in one list, ready for the day.", art: "planner" },
+  { name: "Letter of support", text: "For a Blue Badge, PIP, work or school.", art: "letter" },
+  { name: "Events and newsletter", text: "Talks and meet-ups, and news that fits why you joined.", art: "events" },
+];
+
 const PROFESSIONAL: Item[] = [
   { name: "Packs for your patients", text: "Order welcome kits, booklets, lanyards and pins to hand out, free of charge. As many as you need, while stocks last.", art: "packs" },
   { name: "Score calculators", text: "Mayo, UCEIS, Harvey-Bradshaw, CDAI, SES-CD and more. Each shows its sums.", art: "calculator" },
   { name: "A page for each medicine", text: "Doses, time to response, side effects with their figures, pregnancy, and the checks before and during treatment.", art: "medicines" },
   { name: "Treatment steps", text: "European (ECCO) and British (BSG) guidelines side by side.", art: "steps" },
   { name: "Risk figures", text: "Absolute numbers, to decide together with your patient.", art: "risk" },
+  { name: "Screening and monitoring", text: "What to check before a treatment starts, and while it runs.", art: "planner" },
+  { name: "Pages for your patient", text: "Sorted by the moment they need them, from diagnosis to surgery.", art: "booklets" },
+  { name: "References you can check", text: "Every page ends with its sources, most of them in PubMed.", art: "letter" },
+  { name: "Newsletter for professionals", text: "News for your work, separate from what patients get.", art: "events" },
 ];
 
-export const WelcomeKit = () => <Kit title="Your welcome kit" items={PATIENT} />;
-export const ProKit = () => <Kit title="What you receive" items={PROFESSIONAL} />;
+export const WelcomeKit = () => (
+  <>
+    <Kit id="kit-post" title="By post: your welcome kit" items={PATIENT} />
+    <Kit id="kit-online" title="Online: in your account" text="You can save your diary, weights, medicines and questions to your account, so that you do not lose them." items={ONLINE} />
+  </>
+);
+export const ProKit = () => <Kit id="kit-pro" title="What you receive" items={PROFESSIONAL} />;
 
-function Kit({ title, items }: { title: string; items: Item[] }) {
+function Kit({ id, title, text, items }: { id: string; title: string; text?: string; items: Item[] }) {
   return (
-    <section className="kit" aria-labelledby="kit-t">
-      <h2 id="kit-t">{title}</h2>
+    <section className="kit" aria-labelledby={id}>
+      <h2 id={id}>{title}</h2>
+      {text && <p>{text}</p>}
       <ul>
         {items.map((i) => (
           <li key={i.name}>

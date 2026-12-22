@@ -11,16 +11,18 @@ related:
 ## What stays on your device
 
 - **My questions.** The list you save for your appointment is stored in your browser. It is never sent to us
-- **Your medicines and your symptom diary** in the members' area. They are stored in your browser only and never sent to us. On a shared computer, delete the diary when you are done
+- **Your stool diary, weights and medicines** in the members' area, until you choose to save them to your account. On a shared computer, delete them when you are done
 - **The urgent help message and the question about a page.** If you close them, your browser remembers that until you close the tab
-- **Your reading settings,** such as larger text, and **your cookie choice,** which we ask for again after six months
+- **Your reading settings,** such as larger text, and that you have read **the note about cookies,** which we show again after six months
 
-When you log in, we set the cookies that keep you logged in, and one that tells the menu to say "My account". They are not used for anything else. Apart from these there is only the live chat, described below, and it needs your permission. You can change that at any time with *Cookie choices* at the bottom of every page.
+When you log in, we set the cookies that keep you logged in, and one that tells the menu to say "My account". They are not used for anything else, and we set no others.
 
 ## What you send us
 
-- **Newsletter:** your email address, and when you agreed. We use it only for the newsletter
+- **Newsletter:** your email address, and when you agreed. We use it only for the newsletter. If you also have an account, we match the two, so that you get one email that fits why you joined
 - **Membership:** your name, email address, why you are joining, and your postal address if you want a welcome kit. We use them to run your membership, post your kit and tell you when your membership is about to end. You can change or delete them yourself in the members' area
+- **Health notes you save to your account:** your stool diary, weights, height, medicines and questions. We store them only after you agree, and only to show them to you. Our team and volunteers cannot open them on this site. You can remove them at any time, and they are deleted when you leave
+- **Live chat:** what you write, and when. Volunteers see your first name and the first letter of your surname, not your email address. You can delete the conversation yourself, for you and for us
 - **Contact form:** your name, email address, topic and message. We use them only to answer you or to write a letter you asked for
 - **"Was this page useful?"** Your answers and your comment, without your name or address. Our team reads them to improve the page
 - **Professional members:** your email address, your name, and the date your membership is paid until. If you request materials: your organisation, phone number, delivery address, who hands them out, and what you asked for. We use these only to confirm and send your order
@@ -37,13 +39,17 @@ To stop automated messages, our forms count how often they are used. For this we
 - **Supabase** stores memberships, form entries and the professional library, in Ireland, and sends the email you need to choose a password
 - **Vercel** delivers the website and keeps short-lived technical logs, which can include internet addresses
 
-## Live chat
+Our live chat is our own. No other company runs it.
 
-If a chat button is shown, the chat is run by tawk.to. Nothing is loaded from them until you allow live chat and open it. After that, tawk.to sets cookies and stores what you write. Please do not send medical details there.
+**Your card in a phone wallet.** If you add the toilet card to Apple Wallet or Google Wallet, your name, the end date of your membership and the text of the card go to Apple or Google. Nothing goes there unless you press the button.
+
+## Numbers
+
+Our team sees totals, such as how many members we have, why they joined, and how many joined or left in a month. After you leave, only that count remains.
 
 ## What we do not do
 
-We use no advertising, no analytics and no tracking cookies of our own.
+We use no advertising, no visitor tracking and no tracking cookies.
 
 ## Your rights
 

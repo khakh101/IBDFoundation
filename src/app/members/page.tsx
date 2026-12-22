@@ -5,8 +5,9 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { signOut } from "@/app/sign-in/actions";
 import { MemberCard } from "@/components/MemberCard";
-import { day, daysUntil } from "@/lib/members";
+import { day, daysUntil, endless } from "@/lib/members";
 import { account } from "@/lib/pro";
+import { wallets } from "@/lib/wallet";
 import { renew } from "./actions";
 
 export const metadata: Metadata = { title: "My account", robots: { index: false } };
@@ -14,9 +15,9 @@ export const metadata: Metadata = { title: "My account", robots: { index: false 
 export default async function Members() {
   const me = await account();
   if (!me) redirect("/sign-in");
-  const { member: m, until, role } = me;
+  const { member: m, until, staff } = me;
+  if (!m && staff) redirect("/staff");
   if (!m && until) redirect("/professionals/library");
-  if (!m && role) redirect("/staff");
   const left = m ? daysUntil(m.renews_on) : 0;
 
   return (
@@ -24,7 +25,7 @@ export default async function Members() {
       <header className="page-head">
         <h1>{m ? `Hello, ${m.first_name}` : "Your account"}</h1>
         <p className="page-review">
-          Logged in as {me.email}.{m && left >= 0 && ` Member until ${day(m.renews_on)}.`}
+          Logged in as {me.email}.{m && left >= 0 && ` ${endless(m.renews_on) ? "Founder account, without an end." : `Member until ${day(m.renews_on)}.`}`}
         </p>
       </header>
 
@@ -45,15 +46,18 @@ export default async function Members() {
             </section>
           )}
 
-          {m.reason === "ibd" && left >= 0 && <MemberCard name={`${m.first_name} ${m.last_name}`} until={day(m.renews_on)} />}
+          {m.reason === "ibd" && left >= 0 && <MemberCard name={`${m.first_name} ${m.last_name}`} until={endless(m.renews_on) ? null : day(m.renews_on)} wallet={wallets()} />}
 
           <h2>Tools</h2>
           <ul className="pro-list">
             <Tile href="/members/medicines" title="How to take my medicines" text="Milk, meals, missed doses, and what not to mix." />
             <Tile href="/members/foods" title="Foods and vitamins" text="Iron, B12, vitamin D and more: where to find them." />
-            <Tile href="/members/diary" title="Symptom diary" text="A minute a day. Print it for your appointment." />
-            <Tile href="/members/bmi" title="BMI and weight change" text="See whether you have lost too much." />
-            <Tile href="/support/appointment-planner" title="Appointment planner" text="Write down your three most important questions." />
+            <Tile href="/members/diary" title="Stool diary" text="A calendar of your days: how often, which type, blood, pain." />
+            <Tile href="/members/bmi" title="BMI and weight tracker" text="See how your weight changes, and when to tell your team." />
+            <Tile href="/members/chat" title="Live chat" text="Write to our volunteers." />
+            <Tile href="/members/questions" title="My questions" text="Your list for the next appointment." />
+            <Tile href="/learn/stool-chart" title="Stool chart" text="The seven types, drawn." />
+            <Tile href="/support/appointment-planner" title="Appointment planner" text="Ideas for what to ask, by situation." />
             <Tile href="/support/letter-of-support" title="Letter of support" text="For a Blue Badge, PIP, work or school." />
           </ul>
           <h2>Your membership</h2>
@@ -62,11 +66,11 @@ export default async function Members() {
             <Tile href="/community/events" title="Events" text="Talks and meet-ups, online and in person." />
             <Tile href="/members/details" title="My details" text="Address, welcome kit, newsletter, leaving." />
           </ul>
-          {(until || role) && (
+          {(until || staff) && (
             <p>
               You also have {until && <Link href="/professionals/library">a professional account</Link>}
-              {until && role && " and "}
-              {role && <Link href="/staff">a team account</Link>}.
+              {until && staff && " and "}
+              {staff && <Link href="/staff">a team account</Link>}.
             </p>
           )}
         </>

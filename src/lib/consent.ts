@@ -1,24 +1,21 @@
-// The visitor's cookie choice. Only two kinds exist here; add one only when the site really uses it.
-export type Consent = { chat: boolean };
+// The site uses only what it needs, so there is a notice and nothing to refuse. Should something optional
+// ever be added, it has to ask here first.
 const KEY = "ibd-cookies";
-export const CONSENT_EVENT = "ibd-cookies";
-export const COOKIE_SETTINGS_EVENT = "ibd-cookie-settings";
+export const COOKIE_EVENT = "ibd-cookie-notice";
 
-export function readConsent(): Consent | null {
+export function hasRead() {
   try {
     const c = JSON.parse(localStorage.getItem(KEY) ?? "null");
-    // ask again after six months
-    return c && Date.now() - c.at < 183 * 864e5 ? { chat: !!c.chat } : null;
+    // shown again after six months
+    return !!c && Date.now() - c.at < 183 * 864e5;
   } catch {
-    return null;
+    return false;
   }
 }
-
-export function saveConsent(c: Consent) {
+export function markRead() {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ ...c, at: Date.now() }));
+    localStorage.setItem(KEY, JSON.stringify({ at: Date.now() }));
   } catch {
-    /* storage blocked: applies to this page only */
+    /* storage blocked: it closes for this page only */
   }
-  window.dispatchEvent(new CustomEvent(CONSENT_EVENT, { detail: c }));
 }

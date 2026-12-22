@@ -2,19 +2,17 @@ import { expect, test } from "@playwright/test";
 import { bmi, group, lost } from "../src/lib/bmi";
 import { work, type Score } from "../src/lib/score";
 
-test.describe("the cookie choice", () => {
+test.describe("the cookie notice", () => {
   test.use({ storageState: { cookies: [], origins: [] } });
-  test("is asked once, and can be changed from the footer", async ({ page }) => {
+  test("is shown once, and opens again from the footer", async ({ page }) => {
     await page.goto("/team/founder");
-    await page.getByRole("button", { name: "Necessary only" }).click();
+    await page.getByRole("button", { name: "All right" }).click();
     await expect(page.locator(".cookies")).toBeHidden();
     await page.reload();
     await expect(page.locator(".access-btn")).toBeVisible();
     await expect(page.locator(".cookies")).toHaveCount(0);
-    await page.getByRole("button", { name: "Cookie choices" }).click();
-    await page.getByRole("checkbox", { name: /Live chat/ }).check();
-    await page.getByRole("button", { name: "Save my choice" }).click();
-    expect(await page.evaluate(() => JSON.parse(localStorage.getItem("ibd-cookies")!).chat)).toBe(true);
+    await page.getByRole("button", { name: "About cookies" }).click();
+    await expect(page.locator(".cookies")).toBeVisible();
   });
 });
 
@@ -30,7 +28,7 @@ test("reading tools stay on from page to page, and nothing overflows with them",
   await page.keyboard.press("Escape");
   await expect(page.locator("#access-panel")).toHaveCount(0);
   expect(await size()).toBeGreaterThan(before * 1.4);
-  for (const href of ["/", "/membership", "/learn/medications", "/contact", "/sign-in", "/sign-in/new", "/sign-in/password?key=x", "/professionals/membership"]) {
+  for (const href of ["/", "/membership", "/learn/medications", "/learn/stool-chart", "/contact", "/sign-in", "/sign-in/new", "/sign-in/password?key=x", "/professionals/membership"]) {
     await page.goto(href);
     await expect(page.locator("html"), href).toHaveAttribute("data-a-colours", "dark");
     expect(await page.evaluate(() => document.documentElement.scrollWidth), href).toBeLessThanOrEqual(320);
@@ -99,7 +97,7 @@ test("only the general contact form asks for a topic", async ({ page }) => {
 });
 
 test("the members' area and the staff page need a login", async ({ page }) => {
-  for (const href of ["/members", "/members/booklet", "/members/medicines", "/members/foods", "/members/diary", "/members/bmi", "/members/details", "/staff"]) {
+  for (const href of ["/members", "/members/booklet", "/members/medicines", "/members/foods", "/members/diary", "/members/bmi", "/members/chat", "/members/questions", "/members/details", "/staff"]) {
     await page.goto(href);
     await expect(page, href).toHaveURL(/\/sign-in/);
   }
@@ -164,7 +162,7 @@ test("log-in asks for an email address and a password", async ({ page }) => {
 
 test("professionals see what they receive, and materials stay behind the membership", async ({ page }) => {
   await page.goto("/professionals/membership");
-  await expect(page.locator(".kit li")).toHaveCount(5);
+  await expect(page.locator(".kit li")).toHaveCount(9);
   await expect(page.locator(".kit")).toContainText("Packs for your patients");
   await page.goto("/professionals/materials");
   await expect(page.locator(".locked")).toBeVisible();

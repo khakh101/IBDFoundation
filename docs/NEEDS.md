@@ -6,9 +6,9 @@ The site runs without these, and says honestly on the page that they are missing
 
 1. **A medical reviewer.** Every medical page and every stop of the journey is a draft. `npm run review` lists what is waiting. The reviewer's name and the date go in the page's `reviewer` and `reviewedOn`, and `status` becomes `reviewed`. Only a person may do this.
 2. **Legal name, address and data controller** for `/privacy` and `/terms`, and a legal check of both.
-3. **Someone who reads the messages.** Messages and page feedback appear at `/staff` for people in the table `staff` (email, and `moderator` for feedback only or `admin` for everything). Nobody is notified yet: that needs an email service.
-4. **Confirmation emails.** Every form writes back to the sender once these are set in Vercel: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`. Without them the forms still work and simply do not promise an email. Name the email provider on the privacy page. The newsletter email is a receipt, not a proof: do not send to the list until signups are confirmed by a click.
-5. **Professional membership.** £25 a year. How it is paid is still open. Until then an admin adds people, and renews them, at `/staff`.
+3. **Someone who reads the messages.** Messages and page feedback appear at `/staff` for people a founder gave that task to, under Team. Nobody is notified yet: that needs an email service.
+4. **Confirmation emails.** Every form writes back to the sender once these are set in Vercel: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`. Without them the forms still work and simply do not promise an email. Name the email provider on the privacy page. The newsletter goes out through the same sender: check how many emails a day it allows.
+5. **Professional membership.** £25 a year. How it is paid is still open. Until then somebody with that task adds people, and renews them, at `/staff`.
 6. **The password email.** People log in with an email address and a password. Once, to choose it or when they forget it, they need a link by email. In Supabase > Authentication:
    - **SMTP Settings:** set up a sender (the same provider as point 4 will do). Nobody new can log in without it, because the built-in one only writes to the project's own team
    - **URL Configuration:** set the Site URL and allow `https://<domain>/auth/confirm`
@@ -19,13 +19,18 @@ The site runs without these, and says honestly on the page that they are missing
 8. **The welcome kit.** Stock, postage, printing the A5 booklet (`content/booklet.md`, a draft for the reviewer), and the wording on the toilet card. `/staff` says who gets a card. Addresses and what was posted are at `/staff`.
    **Renewal emails** are promised to members and are not sent yet. They need the sender from point 6.
 9. **Who writes and signs letters of support**, and how a request is checked.
-10. **How long messages are kept.** The privacy page should give a number.
+10. **How long messages and chats are kept.** The privacy page should give a number.
 11. **The independence promise.** "No pharmaceutical or medical device money" comes from the supplied footer and is repeated on several pages. Check that it holds.
 12. **A domain.**
 13. **The professional library.** All of it is a draft: doses, figures and the treatment steps need a gastroenterologist and a pharmacist. Only the abstract of the ECCO ulcerative colitis guideline of 2026 could be read. **Calculators:** MHRA guidance ([Appendix 2](https://assets.publishing.service.gov.uk/media/64a7d23c7a4c230013bba33e/Appendix_2_-_clinical_calculators.pdf)) says simple scores that only add whole numbers and are easy to verify are unlikely to be medical devices. That fits Mayo, UCEIS, SCCAI, Harvey-Bradshaw, SES-CD, PDAI and PUCAI. The CDAI (weighted sums), the Oxford day 3 criteria (prognosis) and Truelove and Witts (names a diagnosis) are less clear. Ask the MHRA or a regulatory adviser about those three, or take them out, before launch.
 14. **Delete the demo accounts** (all end in `@ibdfoundation.example`) from `staff`, `pro_members`, `members` and Authentication.
 
 15. **Materials for professionals.** Requests appear at `/staff` under Material requests, with a phone number to confirm them. Nobody is notified yet. Decide who calls, who posts, and how an offer to cover part of the cost is paid. The most per item and request is 500 (`src/lib/materials.ts` and the table's checks).
+
+16. **The founders' own accounts.** Log in as a demo founder, open Team, add each founder with their real address and tick Founder. Then remove the demo account. Founders never expire.
+17. **Volunteers for the live chat.** Give each one an account under Team with only "Answer the live chat". They need to know what to do when somebody is unwell or in distress (NHS 111, 999), when to pass a chat to a founder, and that they may not give medical advice. Nobody is notified of a new message yet: somebody has to have the page open.
+18. **A data protection assessment (DPIA).** Members can now save health notes and chat with volunteers. UK law asks for one before launch.
+19. **Phone wallets.** *Apple:* a paid Apple Developer account, a Pass Type ID with its certificate, and Apple's WWDR certificate. *Google:* a Google Wallet issuer account approved for publishing, and a service account. The names for Vercel are in `.env.example`. The buttons appear once they are set. Swap in the official "Add to Apple Wallet" and "Add to Google Wallet" badges then, as both companies ask. An Apple certificate runs out after about a year.
 
 ## When available
 
@@ -36,7 +41,6 @@ The site runs without these, and says honestly on the page that they are missing
 - Terms of professional membership
 - Someone to help patients film and edit their story, and a consent form for video
 - Events, in `content/events.json`, and reviews with written consent, in `content/reviews.json`. Both are empty and the pages say so
-- A tawk.to account for live chat: put `property/widget` in `NEXT_PUBLIC_TAWK_ID`. Someone has to answer it
 - Designed brochures
 - `content/medicines.json` first of all: how to take each medicine, and what not to mix. Open every BNF link once from the UK, since the BNF does not answer our build machine
 

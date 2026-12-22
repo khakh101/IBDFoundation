@@ -1,3 +1,4 @@
+import Link from "next/link";
 // The list of questions to take to an appointment. Markup only; src/journey/notebook.ts runs it.
 export function Notebook({ dialog = false }: { dialog?: boolean }) {
   const inner = (
@@ -19,6 +20,9 @@ export function Notebook({ dialog = false }: { dialog?: boolean }) {
           Add
         </button>
       </form>
+      <p className="when-in">
+        <Link href="/members/questions">Keep them in my account</Link>
+      </p>
       <div className="nb-tools">
         <span data-nb-tools="" hidden>
           <button type="button" className="j-tool" data-nb-print="">Print</button>{" "}

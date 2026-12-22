@@ -83,7 +83,7 @@ export function JoinForm() {
           </div>
           <label className="consent">
             <input type="checkbox" name="newsletter" />
-            <span>Send me the newsletter as well. I can stop it at any time.</span>
+            <span>Send me the newsletter as well, with news that fits why I am joining. I can stop it at any time.</span>
           </label>
           <label className="consent">
             <input type="checkbox" name="consent" required />
