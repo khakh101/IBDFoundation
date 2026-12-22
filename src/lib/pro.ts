@@ -2,7 +2,9 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
 import type { Member } from "./members";
+import type { StaffMember } from "./staff";
 
 /** Tells the menu to say "My account". It opens nothing: the real sign-in is in cookies scripts cannot read. */
 export const SIGNED_IN = ["ibd-in", "1", { sameSite: "lax", path: "/", maxAge: 30 * 86400 }] as const;
@@ -29,19 +31,19 @@ export async function proClient() {
 }
 
 /** Everything a signed-in person may open. The database decides; this only asks it. */
-export async function account() {
+export const account = cache(async () => {
   const db = await proClient();
   const user = db ? (await db.auth.getUser()).data.user : null;
   if (!db || !user) return null;
-  const [member, until, role] = await Promise.all([db.rpc("my_membership"), db.rpc("pro_paid_until"), db.rpc("staff_role")]);
+  const [member, until, staff] = await Promise.all([db.rpc("my_membership"), db.rpc("pro_paid_until"), db.rpc("my_staff")]);
   return {
     db,
     email: user.email ?? "",
     member: (member.data as Member | null) ?? null,
     until: (until.data as string | null) ?? null,
-    role: (role.data as "moderator" | "admin" | null) ?? null,
+    staff: (staff.data as StaffMember | null) ?? null,
   };
-}
+});
 
 /** For the pages only members have. Everybody else is led to where they belong. */
 export async function memberOnly() {

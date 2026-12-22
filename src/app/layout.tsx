@@ -4,7 +4,6 @@ import { AccessTools } from "@/components/AccessTools";
 import { Cookies } from "@/components/Cookies";
 import { Feedback } from "@/components/Feedback";
 import { GlossaryTips } from "@/components/GlossaryTips";
-import { LiveChat } from "@/components/LiveChat";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { ACCESS_BOOT, LOGIN_BOOT } from "@/lib/access";
@@ -38,7 +37,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <GlossaryTips />
         <Feedback />
-        <LiveChat />
         <AccessTools />
         <Cookies />
       </body>

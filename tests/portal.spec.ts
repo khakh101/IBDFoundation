@@ -1,0 +1,78 @@
+import { expect, test } from "@playwright/test";
+import { among, doubles, people, type Account, type Signup } from "../src/lib/audience";
+import { trend } from "../src/lib/bmi";
+import { sayDay, severe, sumMonth, weeks } from "../src/lib/diary";
+import { issueHtml } from "../src/lib/issue";
+
+const signup = (email: string, more: Partial<Signup> = {}): Signup => ({ email, status: "confirmed", since: "2026-12-01", linked_to: null, ...more });
+const ACCOUNTS: Account[] = [
+  { email: "jo.smith@gmail.com", name: "Jo Smith", reason: "ibd", pro: false },
+  { email: "sam@example.com", name: "Sam Lee", reason: "carer", pro: true },
+];
+
+test("one person gets one email, whatever number of addresses they have", () => {
+  const list = people([signup("jo.smith@gmail.com", { status: "pending" }), signup("jo@work.example", { linked_to: "jo.smith@gmail.com" }), signup("sam@example.com"), signup("nobody@example.com")], ACCOUNTS);
+  expect(list).toHaveLength(3);
+  expect(list[0]).toMatchObject({ name: "Jo Smith", kinds: ["ibd"], to: "jo@work.example" });
+  expect(among(list, ["ibd"]).map((p) => p.key)).toEqual(["jo.smith@gmail.com"]);
+  expect(among(list, ["pro"]).map((p) => p.key)).toEqual(["sam@example.com"]);
+  expect(among(list, ["carer", "pro"])).toHaveLength(1);
+  expect(among(list, ["none"]).map((p) => p.key)).toEqual(["nobody@example.com"]);
+  // stopping one address stops the person
+  expect(people([signup("jo.smith@gmail.com"), signup("jo@work.example", { linked_to: "jo.smith@gmail.com", status: "unsubscribed" })], ACCOUNTS)[0].to).toBeNull();
+});
+
+test("likely doubles are suggested, clear strangers are not", () => {
+  const found = (email: string) => doubles([signup(email)], ACCOUNTS).map((d) => d.account.email);
+  expect(found("josmith+news@googlemail.com")).toEqual(["jo.smith@gmail.com"]);
+  expect(found("jo.smith@outlook.example")).toEqual(["jo.smith@gmail.com"]);
+  expect(found("lee.sam@work.example")).toEqual(["sam@example.com"]);
+  expect(found("anna@example.com")).toEqual([]);
+  expect(found("sam@example.com")).toEqual([]);
+});
+
+test("a newsletter shows typed HTML as text and always has the link to stop", () => {
+  const html = issueHtml('## Hello\n\n<script>x</script> [here](https://example.com) [bad](javascript:alert(1))', "https://example.com/stop");
+  expect(html).toContain("Hello</h2>");
+  expect(html).not.toContain("<script>");
+  expect(html).toContain('href="https://example.com"');
+  expect(html).toContain('href="https://example.com/stop"');
+  expect(html).not.toContain('href="javascript:');
+});
+
+test("the diary sums up a day and a month", () => {
+  const visit = { type: 6, blood: true };
+  const bad = { visits: Array(6).fill(visit), pain: 0, tired: 0, note: "" };
+  const calm = { visits: [{ type: 4 }, { type: 4 }], pain: 0, tired: 0, note: "" };
+  expect(sayDay(calm)).toBe("You opened your bowels twice. No blood. Mostly type 4.");
+  expect(sayDay(bad)).toContain("6 times. Blood 6 times.");
+  expect(sayDay({ ...calm, visits: [] })).toBe("You did not open your bowels.");
+  expect([severe(bad), severe(calm)]).toEqual([true, false]);
+  expect(sumMonth([bad, calm])).toEqual({ noted: 2, average: 4, most: 6, blood: 1, type: 6 });
+  // December 2026 starts on a Tuesday
+  expect(weeks(2026, 11)[0].slice(0, 2)).toEqual([null, "2026-12-01"]);
+  expect(weeks(2026, 1).flat().filter(Boolean)).toHaveLength(28);
+});
+
+test("weight change looks back six months, not further", () => {
+  expect(trend({ "2026-12-01": { kg: 70 } })).toBeNull();
+  expect(trend({ "2025-01-01": { kg: 90 }, "2026-08-01": { kg: 80 }, "2026-12-01": { kg: 76 } })).toEqual({ lost: 5, first: "2026-08-01", last: "2026-12-01" });
+});
+
+test("the stool chart shows seven types, and the patient page every benefit", async ({ page }) => {
+  await page.goto("/learn/stool-chart");
+  await expect(page.locator(".stool-chart li")).toHaveCount(7);
+  await page.goto("/membership");
+  for (const b of ["Radar key", "Stool diary", "BMI and weight tracker", "Live chat", "Card on your phone"]) await expect(page.locator(".kit h3", { hasText: b })).toBeVisible();
+});
+
+test("chat, wallet and newsletter links refuse strangers", async ({ page, request }) => {
+  expect((await request.get("/api/chat")).status()).toBe(403);
+  expect((await request.post("/api/chat", { data: { body: "Hello" } })).status()).toBe(403);
+  expect((await request.get("/api/chat/desk")).status()).toBe(403);
+  expect((await request.get("/api/wallet/apple")).status()).toBe(404);
+  expect((await request.get("/api/wallet/google")).status()).toBe(404);
+  expect((await request.post("/api/newsletter/stop?do=stop&who=YUBiLmNv&key=x")).status()).toBe(400);
+  await page.goto("/newsletter?do=stop&who=YUBiLmNv&key=x");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This link did not work");
+});

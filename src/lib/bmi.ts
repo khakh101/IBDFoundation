@@ -10,3 +10,11 @@ export function group(value: number, lower: boolean) {
 
 /** Percentage of the earlier weight lost; negative when weight went up. */
 export const lost = (before: number, now: number) => Math.round(((before - now) / before) * 1000) / 10;
+
+/** The last weight against the first one in the six months before it: percentage lost, or null with fewer than two. */
+export function trend(weights: Record<string, { kg: number }>) {
+  const dates = Object.keys(weights).sort();
+  const last = dates.at(-1);
+  const first = last && dates.find((d) => Date.parse(last) - Date.parse(d) <= 184 * 864e5);
+  return !last || !first || first === last ? null : { lost: lost(weights[first].kg, weights[last].kg), first, last };
+}

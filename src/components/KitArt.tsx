@@ -77,6 +77,68 @@ const ART = {
       <path d="M52 80V44" stroke="#E86A7A" strokeWidth="9" strokeLinecap="round" />
     </>
   ),
+  diary: (
+    <>
+      <rect x="14" y="20" width="92" height="82" rx="10" fill="#fff" stroke={INK} strokeWidth="4" />
+      <path d="M14 42V30A10 10 0 0 1 24 20H96A10 10 0 0 1 106 30V42Z" fill="#E86A7A" stroke={INK} strokeWidth="4" />
+      <path d="M36 12V28M84 12V28" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+      <path d="M32 58H36M50 58H54M68 58H72M86 58H90M32 74H36M50 74H54M86 74H90M32 90H36M50 90H54" stroke={INK} strokeWidth="7" strokeLinecap="round" />
+      <circle cx="70" cy="75" r="9" fill="#E86A7A" stroke={INK} strokeWidth="3" />
+    </>
+  ),
+  weight: (
+    <>
+      <rect x="16" y="14" width="88" height="88" rx="18" fill="#fff" stroke={INK} strokeWidth="4" />
+      <path d="M32 58A28 28 0 0 1 88 58Z" fill="#FDECEF" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M60 56L73 38" stroke="#E86A7A" strokeWidth="6" strokeLinecap="round" />
+      <path d="M44 82H76" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+    </>
+  ),
+  food: (
+    <>
+      <path d="M12 58H108A48 40 0 0 1 12 58Z" fill="#fff" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <circle cx="44" cy="42" r="16" fill="#E86A7A" stroke={INK} strokeWidth="4" />
+      <path d="M44 26Q46 16 54 14M66 57Q66 26 96 24Q98 50 76 57" fill="#FDECEF" stroke={INK} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  ),
+  chat: (
+    <>
+      <path d="M22 16H78A10 10 0 0 1 88 26V54A10 10 0 0 1 78 64H42L24 78V64A10 10 0 0 1 12 54V26A10 10 0 0 1 22 16Z" fill="#fff" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M28 34H70M28 47H56" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+      <path d="M86 102s-20-12-20-26a11 11 0 0 1 20-6 11 11 0 0 1 20 6c0 14-20 26-20 26z" fill="#E86A7A" stroke="#fff" strokeWidth="4" />
+    </>
+  ),
+  phone: (
+    <>
+      <rect x="34" y="8" width="52" height="96" rx="10" fill="#fff" stroke={INK} strokeWidth="4" />
+      <rect x="42" y="30" width="36" height="28" rx="4" fill="#FDECEF" stroke={INK} strokeWidth="3" />
+      <path d="M42 36H78" stroke="#E86A7A" strokeWidth="7" />
+      <path d="M48 48H64M54 92H66" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+    </>
+  ),
+  planner: (
+    <>
+      <rect x="22" y="16" width="76" height="88" rx="8" fill="#fff" stroke={INK} strokeWidth="4" />
+      <rect x="44" y="8" width="32" height="16" rx="5" fill="#E86A7A" stroke={INK} strokeWidth="4" />
+      <path d="M34 44L39 49L48 38M34 66L39 71L48 60" stroke="#E86A7A" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <path d="M58 44H86M58 66H86M36 88H86" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+    </>
+  ),
+  letter: (
+    <>
+      <path d="M24 10H78L98 30V102H24Z" fill="#fff" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M78 10V30H98" fill="#FDECEF" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M36 42H84M36 55H84M36 68H64" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+      <path d="M40 90Q50 76 56 88T80 84" stroke="#E86A7A" strokeWidth="5" strokeLinecap="round" fill="none" />
+    </>
+  ),
+  events: (
+    <>
+      <rect x="12" y="26" width="96" height="66" rx="8" fill="#fff" stroke={INK} strokeWidth="4" />
+      <path d="M14 32L60 66L106 32" stroke={INK} strokeWidth="4" strokeLinejoin="round" fill="#FDECEF" />
+      <circle cx="98" cy="26" r="13" fill="#E86A7A" stroke="#fff" strokeWidth="4" />
+    </>
+  ),
 };
 
 export type ArtName = keyof typeof ART;

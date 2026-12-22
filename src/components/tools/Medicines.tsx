@@ -1,13 +1,16 @@
 "use client";
 import data from "../../../content/medicines.json";
-import { useStored } from "@/lib/use-stored";
+import type { Kept } from "@/lib/keep";
 import { PrintButton } from "../PrintButton";
+import { KeepBar, useKeep } from "./Keep";
 import { Milk } from "./Milk";
 
 const bnfName = (slug: string) => slug.split("-")[0];
 
-export function Medicines() {
-  const [mine, setMine] = useStored<string[]>("ibd-medicines", []);
+export function Medicines({ kept }: { kept: Kept }) {
+  const keep = useKeep(kept);
+  const mine = keep.get<string[]>("medicines")[""] ?? [];
+  const setMine = (list: string[]) => keep.put("medicines", "", list);
   const shown = data.medicines.filter((m) => mine.includes(m.id));
   return (
     <>
@@ -20,7 +23,7 @@ export function Medicines() {
             </button>
           ))}
         </div>
-        <p className="hint">Your choice stays in this browser. It is not sent to us.</p>
+        <KeepBar keep={keep} />
       </section>
 
       <div role="status" className="sr-only">

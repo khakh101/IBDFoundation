@@ -1,8 +1,9 @@
 "use client";
+import Link from "next/link";
 import { useRef } from "react";
 
 /** Behind a button, so that nobody reading over a shoulder learns about the condition. */
-export function MemberCard({ name, until }: { name: string; until: string }) {
+export function MemberCard({ name, until, wallet }: { name: string; until: string | null; wallet: { apple: boolean; google: boolean } }) {
   const ref = useRef<HTMLDialogElement>(null);
   return (
     <>
@@ -30,13 +31,28 @@ export function MemberCard({ name, until }: { name: string; until: string }) {
           </p>
           <p className="card-name">
             <strong>{name}</strong>
-            Member until {until}
+            {until ? `Member until ${until}` : "Member"}
           </p>
         </div>
         <form method="dialog">
           <button className="btn card-close">Close</button>
         </form>
       </dialog>
+      {(wallet.apple || wallet.google) && (
+        <div className="wallets">
+          {wallet.apple && (
+            <Link className="btn" prefetch={false} href="/api/wallet/apple">
+              Add to Apple Wallet
+            </Link>
+          )}
+          {wallet.google && (
+            <Link className="btn" prefetch={false} href="/api/wallet/google">
+              Add to Google Wallet
+            </Link>
+          )}
+          <p>Your name and the date go to Apple or Google with the card.</p>
+        </div>
+      )}
     </>
   );
 }

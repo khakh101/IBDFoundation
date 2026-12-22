@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Article } from "@/components/Article";
 import { LogOut, ProClosed, ProTabs } from "@/components/ProFrame";
-import { day } from "@/lib/members";
+import { day, endless } from "@/lib/members";
 import { renderPage } from "@/lib/pages";
 import { membership } from "@/lib/pro";
 
@@ -42,7 +42,7 @@ export default async function Library({ params }: Props) {
         <h1>Professional library</h1>
         <p className="lead">Every page ends with its references. Nothing you enter in a calculator is stored or sent.</p>
         <p className="page-review">
-          Logged in as {email}. Membership paid until {day(until!)}.
+          Logged in as {email}. {endless(until!) ? "Founder account, without an end." : `Membership paid until ${day(until!)}.`}
         </p>
       </header>
       <ProTabs at="library" />

@@ -6,7 +6,7 @@ import { done, sendForm, type FormResult } from "@/lib/send-form";
 const MESSAGES: Record<FormResult, string> = {
   limited: "That is a lot of signups in a short time. Please try again in an hour.",
   ok: "Thank you. Your address is saved.",
-  mailed: "Thank you. Your address is saved, and we have sent you a confirmation by email.",
+  mailed: "Thank you. Your address is saved, and we have sent you an email. Press the button in it to confirm.",
   not_configured: "Signups are not open yet. Please try again soon.",
   error: "Something went wrong and your address was not saved. Please try again.",
 };
@@ -35,7 +35,7 @@ export function NewsletterForm() {
           <label className="consent">
             <input type="checkbox" name="consent" required />{" "}
             <span>
-              I agree to receive emails from IBD Foundation. <Link href="/privacy">Privacy Policy</Link>
+              I agree to receive emails from IBD Foundation. If I have an account, they fit what I told you there. <Link href="/privacy">Privacy Policy</Link>
             </span>
           </label>
           <div className="hp" aria-hidden="true">

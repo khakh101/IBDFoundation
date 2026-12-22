@@ -8,7 +8,7 @@ export const REASONS: Record<string, string> = {
   unsaid: "I would rather not say",
 };
 /** Change this when the consent text on the join form changes. */
-export const CONSENT = "member-2026-12";
+export const CONSENT = "member-2026-12b";
 
 export type Member = {
   email: string; first_name: string; last_name: string; address: string; postcode: string; reason: string;
@@ -16,5 +16,7 @@ export type Member = {
 };
 
 export const day = (d: string) => new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(d));
+/** Founders have accounts without an end; the database gives them the last day there is. */
+export const endless = (d: string) => d.startsWith("9999");
 export const today = () => new Date().toISOString().slice(0, 10);
 export const daysUntil = (d: string) => Math.round((Date.parse(d) - Date.parse(today())) / 864e5);

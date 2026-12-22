@@ -10,11 +10,7 @@ related:
 
 ## What you get
 
-- **A welcome kit** by post, free
-- **The members' area:** how to take your medicines and what not to mix, foods and vitamins, a symptom diary, a BMI calculator and the booklet
-- **A toilet card** on your phone and in the kit, if you have IBD yourself
-- **Invitations** to talks, question evenings and meet-ups
-- **A letter of support** when you need one. That is open to everyone, member or not
+Everything below is free. The planner, the letters and the events are open to everyone, member or not.
 
 [[welcome-kit]]
 

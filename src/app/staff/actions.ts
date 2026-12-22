@@ -1,10 +1,16 @@
 "use server";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import { z } from "zod";
+import { among, KINDS, people, type Account, type Signup } from "@/lib/audience";
 import { email } from "@/lib/forms";
-import { proClient } from "@/lib/pro";
+import { issueHtml, issueText } from "@/lib/issue";
+import { canMail, sendAll, SITE } from "@/lib/mail";
+import { wishPath } from "@/lib/newsletter-link";
+import { account, proClient } from "@/lib/pro";
+import { can, PARTS } from "@/lib/staff";
 
-// The database refuses each of these unless the signed-in person is on the staff list.
+// The database refuses each of these unless a founder gave the signed-in person that task.
 async function change(table: string, column: string, key: unknown, values: object) {
   const { error } = (await (await proClient())?.from(table).update(values).eq(column, key as string)) ?? { error: null };
   if (error) console.error(`${table} was not changed`, error.code);
@@ -28,4 +34,94 @@ export async function savePro(f: FormData) {
   const found = await db?.from("pro_members").update(row).eq("email", d.data.email).select("email");
   if (found && !found.error && !found.data.length) await db!.from("pro_members").insert({ email: d.data.email, ...row });
   revalidatePath("/staff");
+}
+
+// ── the team: founders only, the database checks ──
+const Person = z.object({ email, name: z.string().trim().min(1).max(80), until: z.union([z.iso.date(), z.literal("")]) });
+export async function saveStaff(f: FormData) {
+  const d = Person.safeParse(Object.fromEntries(f));
+  if (!d.success) return;
+  const access = f.getAll("access").filter((a) => String(a) in PARTS);
+  const { data, error } = (await (await proClient())?.rpc("save_staff", { p_email: d.data.email, p_name: d.data.name, p_founder: f.get("founder") === "on", p_access: access, p_expires: d.data.until || null })) ?? { data: null, error: null };
+  if (error || data !== "ok") console.error("save_staff", error?.code ?? data);
+  redirect("/staff?show=team");
+}
+export async function removeStaff(f: FormData) {
+  await (await proClient())?.rpc("remove_staff", { p_email: email.parse(f.get("email")) });
+  redirect("/staff?show=team");
+}
+
+// ── the newsletter ──
+const Kinds = z.array(z.string().refine((k) => k in KINDS)).min(1);
+export async function linkAddress(address: string, account: string | null) {
+  const { data } = (await (await proClient())?.rpc("link_newsletter", { p_email: address, p_account: account })) ?? { data: false };
+  revalidatePath("/staff");
+  return data === true;
+}
+export async function saveGroup(name: string, kinds: string[]) {
+  const d = z.object({ name: z.string().trim().min(1).max(60), kinds: Kinds }).safeParse({ name, kinds });
+  if (!d.success) return false;
+  const { error } = (await (await proClient())?.from("newsletter_groups").insert(d.data)) ?? { error: true };
+  revalidatePath("/staff");
+  return !error;
+}
+export async function dropGroup(name: string) {
+  await (await proClient())?.from("newsletter_groups").delete().eq("name", name);
+  revalidatePath("/staff");
+}
+
+const Text = z.object({ subject: z.string().trim().min(1).max(150), body: z.string().trim().min(1).max(20000) });
+const mail = (to: string, { subject, body }: z.infer<typeof Text>) => {
+  const stop = SITE + wishPath("stop", to);
+  return { to, subject, text: issueText(body, stop), html: issueHtml(body, stop), headers: { "List-Unsubscribe": `<${SITE}${wishPath("stop", to, "/api/newsletter/stop")}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } };
+};
+const ready = async () => {
+  const me = await account();
+  return me?.staff && can(me.staff, "newsletter") && canMail() && process.env.NEWSLETTER_SECRET ? me : null;
+};
+
+export async function tryIssue(subject: string, body: string) {
+  const d = Text.safeParse({ subject, body });
+  const me = await ready();
+  return !!me && d.success && (await sendAll([mail(me.email, d.data)]))[0];
+}
+
+/** Keeps the issue and gives back its id. It goes out in portions through sendMore. */
+export async function startIssue(subject: string, body: string, kinds: string[]) {
+  const d = Text.extend({ kinds: Kinds }).safeParse({ subject, body, kinds });
+  const me = await ready();
+  if (!me || !d.success) return null;
+  const { data } = await me.db.from("newsletter_issues").insert(d.data).select("id").single();
+  return (data?.id as string | undefined) ?? null;
+}
+
+const PORTION = 15;
+/** Sends the next portion. Each address is noted before its email leaves, so a second click cannot send it twice. */
+export async function sendMore(id: string): Promise<{ sent: number; left: number } | null> {
+  const me = await ready();
+  if (!me) return null;
+  const [issue, list, had] = await Promise.all([
+    me.db.from("newsletter_issues").select("subject,body,kinds,sent,done").eq("id", id).single(),
+    me.db.rpc("newsletter_people"),
+    me.db.from("newsletter_deliveries").select("email").eq("issue_id", id).limit(100000),
+  ]);
+  if (!issue.data || !list.data || !had.data) return null;
+  if (issue.data.done) return { sent: issue.data.sent, left: 0 };
+  const gone = new Set(had.data.map((h) => h.email as string));
+  const { signups, accounts } = list.data as { signups: Signup[]; accounts: Account[] };
+  const left = among(people(signups, accounts), issue.data.kinds).flatMap((p) => (p.to && !gone.has(p.to) ? [p.to] : []));
+  const mine: string[] = [];
+  for (const to of left.slice(0, PORTION)) if (!(await me.db.from("newsletter_deliveries").insert({ issue_id: id, email: to })).error) mine.push(to);
+  const went = await sendAll(mine.map((to) => mail(to, issue.data as { subject: string; body: string })));
+  const failed = mine.filter((_, i) => !went[i]);
+  if (failed.length) await me.db.from("newsletter_deliveries").delete().eq("issue_id", id).in("email", failed);
+  if (mine.length && failed.length === mine.length) return null; // the sender is down: stop, and go on later
+  const rest = left.length - mine.length + failed.length;
+  const sent = gone.size + mine.length - failed.length;
+  await me.db.from("newsletter_issues").update({ sent, done: rest === 0 }).eq("id", id);
+  if (!rest) {
+    await me.db.from("newsletter_deliveries").delete().eq("issue_id", id);
+    revalidatePath("/staff");
+  }
+  return { sent, left: rest };
 }

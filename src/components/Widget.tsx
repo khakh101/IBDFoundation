@@ -6,6 +6,7 @@ import { Events, Faq, Reviews } from "./Lists";
 import { GlossaryList } from "./GlossaryList";
 import { Passage } from "./Passage";
 import { Planner } from "./Planner";
+import { StoolChart } from "./StoolChart";
 import { ProKit, WelcomeKit } from "./WelcomeKit";
 import { JoinForm } from "./JoinForm";
 
@@ -17,6 +18,7 @@ const WIDGETS: Record<string, () => React.ReactNode> = {
   events: () => <Events />,
   reviews: () => <Reviews />,
   "welcome-kit": () => <WelcomeKit />,
+  "stool-chart": () => <StoolChart />,
   "pro-kit": () => <ProKit />,
   "join-form": () => (
     <>

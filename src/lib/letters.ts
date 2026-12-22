@@ -5,7 +5,12 @@ import { MATERIALS, share, type Amounts } from "./materials";
 // and a message may say something about their health.
 const URGENT = "We cannot give medical advice by email. If you feel very unwell, call NHS 111, or 999 in an emergency.";
 
-export const newsletter: Letter = { subject: "Your newsletter signup", lines: ["Thank you for signing up to our newsletter.", "It is free, and you can stop it at any time."] };
+/** `path`: the signed link that proves the address is theirs */
+export const newsletter = (path: string | null): Letter => ({
+  subject: path ? "Please confirm your newsletter signup" : "Your newsletter signup",
+  lines: ["Thank you for signing up to our newsletter.", ...(path ? ["Please confirm that this is your address. We send you nothing before that."] : []), "It is free, and you can stop it at any time."],
+  ...(path && { link: { label: "Confirm my address", path } }),
+});
 
 export const contact = (topic: string): Letter =>
   topic === "professional"
