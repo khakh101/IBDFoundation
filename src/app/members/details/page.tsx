@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { MemberDetails } from "@/components/MemberDetails";
 import { ToolPage } from "@/components/ToolPage";
 import { day } from "@/lib/members";
@@ -13,6 +14,11 @@ export default async function Details() {
     <ToolPage title="My details" lead={`You log in with ${email}.`}>
       {m.kit_sent_on ? <p>Your welcome kit was posted on {day(m.kit_sent_on)}.</p> : m.wants_kit && <p>Your welcome kit is on our list to post.</p>}
       <MemberDetails member={m} />
+      <p>
+        <Link className="btn btn-member" href="/sign-in/password">
+          Change password
+        </Link>
+      </p>
       <details className="leave">
         <summary>Leave the foundation</summary>
         <form action={leave}>

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { sendForm, type FormResult } from "@/lib/send-form";
+import { done, sendForm, type FormResult } from "@/lib/send-form";
 
 /** What the general form offers. A page about one subject never asks: its form is already about it. */
 const TOPICS: Record<string, string> = {
@@ -36,6 +36,7 @@ const SUBJECTS: Record<string, Subject> = {
 
 const MESSAGES: Record<FormResult, string> = {
   ok: "Thank you. Your message has reached us.",
+  mailed: "Thank you. Your message has reached us, and we have sent you a confirmation by email.",
   limited: "That is a lot of messages in a short time. Please try again in an hour.",
   not_configured: "This form is not open yet. Please try again soon.",
   error: "Something went wrong and your message was not sent. Please try again.",
@@ -60,7 +61,7 @@ export function ContactForm({ topic }: { topic: string }) {
   return (
     <form className="contact" onSubmit={submit} aria-labelledby="contact-t">
       <h2 id="contact-t">{subject.title}</h2>
-      {state !== "ok" && (
+      {!done(state) && (
         <>
           <p className="contact-warn">We cannot give medical advice, and nobody watches this inbox around the clock. If you feel very unwell, call NHS 111 or see <Link href="/urgent-help">urgent help</Link>.</p>
           {topic === "general" && (

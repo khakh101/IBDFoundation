@@ -17,6 +17,8 @@ export const settle = async (f: FormData) => {
 };
 export const kitPosted = async (f: FormData) => change("members", "email", email.parse(f.get("email")), { kit_sent_on: new Date().toISOString().slice(0, 10) });
 
+export const moveRequest = async (f: FormData) => change("material_requests", "id", z.uuid().parse(f.get("id")), { status: z.enum(["new", "confirmed", "sent"]).parse(f.get("status")) });
+
 const Pro = z.object({ email, name: z.string().trim().min(1).max(120), until: z.iso.date() });
 export async function savePro(f: FormData) {
   const d = Pro.safeParse(Object.fromEntries(f));

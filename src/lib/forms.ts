@@ -13,8 +13,8 @@ function client(req: Request) {
   return createHmac("sha256", `${process.env.SUPABASE_PUBLISHABLE_KEY}${new Date().toISOString().slice(0, 10)}`).update(ip).digest("hex");
 }
 
-/** Checks a posted form and hands it to one of the database functions that accept them. */
-export async function handleForm<T extends { website?: string | null }>(req: Request, schema: z.ZodType<T>, fn: string, args: (data: T) => Record<string, string | number | boolean | null>) {
+/** Checks a posted form and hands it to one of the database functions that accept them. `reply` writes to the sender afterwards and says whether it could. */
+export async function handleForm<T extends { website?: string | null }>(req: Request, schema: z.ZodType<T>, fn: string, args: (data: T) => Record<string, string | number | boolean | null>, reply?: (data: T) => Promise<boolean>) {
   const parsed = schema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "invalid" }, { status: 400 });
   if (parsed.data.website) return Response.json({ ok: true });
@@ -25,5 +25,6 @@ export async function handleForm<T extends { website?: string | null }>(req: Req
     console.error(`${fn} failed`, error.code);
     return Response.json({ error: "server" }, { status: 500 });
   }
-  return data === "limited" ? Response.json({ error: "limited" }, { status: 429 }) : Response.json({ ok: true });
+  if (data === "limited") return Response.json({ error: "limited" }, { status: 429 });
+  return Response.json({ ok: true, mailed: (await reply?.(parsed.data)) ?? false });
 }

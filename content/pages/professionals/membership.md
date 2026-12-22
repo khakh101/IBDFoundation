@@ -9,6 +9,19 @@ related:
 
 [Log in](/sign-in) if you are already a member.
 
+[[pro-kit]]
+
+## Free packs for your patients
+
+Your membership lets you order materials to hand out in your clinic, at no extra cost:
+
+- **Membership packs,** the same welcome kit our members get
+- **Booklets, lanyards and pins** on their own, in the number you need
+
+Log in, open **Request materials**, and tell us what you need, how many, and who will hand them out. We contact you to confirm before we post anything.
+
+We depend on donations, so an order can take longer when materials or funding run short. If your department has a budget, you can offer to cover a part. You never have to.
+
 ## What is in the library
 
 - **Score calculators** that show their sums: full and partial Mayo, UCEIS, Truelove and Witts, the day 3 Oxford criteria, Harvey-Bradshaw, CDAI, SES-CD, Rutgeerts, PUCAI, PDAI and the Montreal classification
@@ -28,7 +41,7 @@ related:
 
 1. Apply below with your profession, where you work and your registration number
 2. We check the public register and send you the payment details
-3. Once the £25 has arrived, log in with your email address. The library is open for a year
+3. Once the £25 has arrived, choose a password and log in. The library and the material requests are open for a year
 
 ## Reviewers
 

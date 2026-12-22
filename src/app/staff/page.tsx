@@ -3,10 +3,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { MATERIALS, share, type MaterialRequest } from "@/lib/materials";
 import { day, daysUntil, type Member } from "@/lib/members";
 import { account } from "@/lib/pro";
 import { signOut } from "@/app/sign-in/actions";
-import { kitPosted, savePro, settle } from "./actions";
+import { kitPosted, moveRequest, savePro, settle } from "./actions";
 
 export const metadata: Metadata = { title: "Moderation", robots: { index: false } };
 
@@ -23,9 +24,9 @@ export default async function Staff({ searchParams }: { searchParams: Promise<{ 
   if (!me.role) notFound();
   const admin = me.role === "admin";
   const q = await searchParams;
-  const show = admin && ["messages", "members", "professionals"].includes(q.show ?? "") ? q.show! : "feedback";
+  const show = admin && ["messages", "members", "professionals", "materials"].includes(q.show ?? "") ? q.show! : "feedback";
   const done = q.done === "1";
-  const tabs = [["feedback", "Page feedback"], ...(admin ? [["messages", "Messages"], ["members", "Members"], ["professionals", "Professionals"]] : [])];
+  const tabs = [["feedback", "Page feedback"], ...(admin ? [["messages", "Messages"], ["members", "Members"], ["professionals", "Professionals"], ["materials", "Material requests"]] : [])];
 
   return (
     <article className="page">
@@ -52,6 +53,7 @@ export default async function Staff({ searchParams }: { searchParams: Promise<{ 
       {show === "messages" && <MessageList me={me} done={done} />}
       {show === "members" && <MemberList me={me} />}
       {show === "professionals" && <ProList me={me} />}
+      {show === "materials" && <RequestList me={me} />}
       <form action={signOut} className="signout">
         <button className="btn btn-member">Log out</button>
       </form>
@@ -195,4 +197,49 @@ async function ProList({ me }: { me: Me }) {
       </ul>
     </>
   );
+}
+
+const NEXT = { new: ["confirmed", "Confirmed with them"], confirmed: ["sent", "Posted"], sent: ["confirmed", "Not posted after all"] } as const;
+
+async function RequestList({ me }: { me: Me }) {
+  const { data } = await me.db.from("material_requests").select("*").order("created_at", { ascending: false }).limit(300);
+  const list = (data ?? []) as MaterialRequest[];
+  return (["new", "confirmed", "sent"] as const).map((status) => {
+    const rows = list.filter((r) => r.status === status);
+    return (
+      <section key={status}>
+        <h2>{{ new: "To confirm with the professional", confirmed: "To post", sent: "Posted" }[status]}</h2>
+        {!rows.length && <Nothing />}
+        <ul className="desk">
+          {rows.map((r) => (
+            <li key={r.id}>
+              <p>
+                <strong>{MATERIALS.filter((m) => r[m.id]).map((m) => `${r[m.id]} ${m.name.toLowerCase()}`).join(", ")}</strong> <time dateTime={r.created_at}>{day(r.created_at)}</time>
+              </p>
+              <p>
+                <a href={`tel:${r.phone.replace(/[^+\d]/g, "")}`}>{r.phone}</a>, <a href={`mailto:${r.email}`}>{r.email}</a>
+              </p>
+              <address>
+                {r.first_name} {r.last_name}
+                <br />
+                {r.organisation}
+                <br />
+                {r.address}
+                <br />
+                {r.postcode}
+              </address>
+              <p>Handed out by: {r.distributor}</p>
+              <p>Help with the cost: {share(r.contribution)}</p>
+              <form action={moveRequest}>
+                <input type="hidden" name="id" value={r.id} />
+                <button className="btn btn-member" name="status" value={NEXT[status][0]}>
+                  {NEXT[status][1]}
+                </button>
+              </form>
+            </li>
+          ))}
+        </ul>
+      </section>
+    );
+  });
 }

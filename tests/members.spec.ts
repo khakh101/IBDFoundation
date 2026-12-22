@@ -30,7 +30,7 @@ test("reading tools stay on from page to page, and nothing overflows with them",
   await page.keyboard.press("Escape");
   await expect(page.locator("#access-panel")).toHaveCount(0);
   expect(await size()).toBeGreaterThan(before * 1.4);
-  for (const href of ["/", "/membership", "/learn/medications", "/contact", "/sign-in"]) {
+  for (const href of ["/", "/membership", "/learn/medications", "/contact", "/sign-in", "/sign-in/new", "/sign-in/password?key=x", "/professionals/membership"]) {
     await page.goto(href);
     await expect(page.locator("html"), href).toHaveAttribute("data-a-colours", "dark");
     expect(await page.evaluate(() => document.documentElement.scrollWidth), href).toBeLessThanOrEqual(320);
@@ -103,6 +103,8 @@ test("the members' area and the staff page need a login", async ({ page }) => {
     await page.goto(href);
     await expect(page, href).toHaveURL(/\/sign-in/);
   }
+  await page.goto("/sign-in/password");
+  await expect(page).toHaveURL(/\/sign-in\/new/);
   await page.goto("/professionals/sign-in");
   await expect(page).toHaveURL(/\/sign-in/);
 });
@@ -147,4 +149,39 @@ test("BMI and weight loss follow the NHS sums", () => {
   expect([22.9, 23, 27.5].map((v) => group(v, true))).toEqual(["healthy weight", "overweight", "obese"]);
   expect(lost(80, 76)).toBe(5);
   expect(lost(70, 77)).toBe(-10);
+});
+
+test("log-in asks for an email address and a password", async ({ page }) => {
+  await page.goto("/sign-in");
+  const form = page.locator("form.contact");
+  const password = form.getByLabel("Password", { exact: true });
+  await expect(password).toHaveAttribute("type", "password");
+  await form.getByLabel("Show password").check();
+  await expect(password).toHaveAttribute("type", "text");
+  await form.getByRole("link", { name: /First time here/ }).click();
+  await expect(page.getByRole("button", { name: "Send me a link" })).toBeVisible();
+});
+
+test("professionals see what they receive, and materials stay behind the membership", async ({ page }) => {
+  await page.goto("/professionals/membership");
+  await expect(page.locator(".kit li")).toHaveCount(5);
+  await expect(page.locator(".kit")).toContainText("Packs for your patients");
+  await page.goto("/professionals/materials");
+  await expect(page.locator(".locked")).toBeVisible();
+  await expect(page.locator(".ask-for")).toHaveCount(0);
+});
+
+test("a form promises an email only when one was sent", async ({ page }) => {
+  for (const mailed of [true, false]) {
+    await page.route("**/api/contact", (r) => r.fulfill({ json: { ok: true, mailed } }));
+    await page.goto("/contact");
+    const form = page.locator("form.contact");
+    await form.locator("[name=name]").fill("A");
+    await form.locator("[name=email]").fill("a@example.com");
+    await form.locator("[name=message]").fill("Hello");
+    await form.locator("[name=consent]").check();
+    await form.getByRole("button", { name: "Send message" }).click();
+    await expect(form.getByRole("status")).toContainText("has reached us");
+    await expect(form.getByRole("status")).toContainText(mailed ? "confirmation by email" : /reached us\.$/);
+  }
 });

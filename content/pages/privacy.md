@@ -23,7 +23,8 @@ When you log in, we set the cookies that keep you logged in, and one that tells 
 - **Membership:** your name, email address, why you are joining, and your postal address if you want a welcome kit. We use them to run your membership, post your kit and tell you when your membership is about to end. You can change or delete them yourself in the members' area
 - **Contact form:** your name, email address, topic and message. We use them only to answer you or to write a letter you asked for
 - **"Was this page useful?"** Your answers and your comment, without your name or address. Our team reads them to improve the page
-- **Professional members:** your email address, your name, and the date your membership is paid until.
+- **Professional members:** your email address, your name, and the date your membership is paid until. If you request materials: your organisation, phone number, delivery address, who hands them out, and what you asked for. We use these only to confirm and send your order
+- **Your password.** It is stored in a scrambled form that we cannot read
 
 Being a member, being on our list or writing to us may say something about your health. We ask for your agreement first, treat this information as sensitive, show it only to the people here who need it, and do not share it for advertising.
 
@@ -33,7 +34,7 @@ To stop automated messages, our forms count how often they are used. For this we
 
 ## Who processes data for us
 
-- **Supabase** stores memberships, form entries and the professional library, in Ireland, and sends the login emails
+- **Supabase** stores memberships, form entries and the professional library, in Ireland, and sends the email you need to choose a password
 - **Vercel** delivers the website and keeps short-lived technical logs, which can include internet addresses
 
 ## Live chat
