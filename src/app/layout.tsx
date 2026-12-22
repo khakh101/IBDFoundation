@@ -3,6 +3,7 @@ import { Inter, Nunito } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { EMERGENCY_BOOT } from "@/lib/emergency";
+import { SITE_LIVE } from "@/lib/review";
 import "@/styles/site.css";
 
 const inter = Inter({ subsets: ["latin"], weight: ["400", "600", "700"], variable: "--inter" });
@@ -11,8 +12,7 @@ const nunito = Nunito({ subsets: ["latin"], weight: "700", variable: "--nunito" 
 export const metadata: Metadata = {
   title: { default: "IBD Foundation", template: "%s | IBD Foundation" },
   description: "Free, independent education for people living with Crohn's disease and ulcerative colitis, and the people who care for them.",
-  // remove when the site is ready to be found
-  robots: { index: false },
+  robots: { index: SITE_LIVE },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

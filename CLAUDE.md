@@ -5,10 +5,13 @@ Free patient education about Crohn's disease and ulcerative colitis. Next.js on 
 - Next.js here is newer than your training data. Read the relevant guide in `node_modules/next/dist/docs/` before using an API you are unsure of.
 - `docs/PROMPT-HOME.md` is the brief for the home page.
 - `docs/reference/` holds the owner's original header/footer HTML and logo images. `src/styles/site.css` sections 1 to 5 are that file's CSS; add new styles after them.
-- Menu, footer and holding pages all come from `content/navigation.json`. A new page at a real route replaces its holding page.
+- Menu and footer come from `content/navigation.json`. Each link's page is `content/pages/<address>.md`; the build fails if it is missing.
+- The journey is `src/journey/` (no React, so it can move to WordPress) with its HTML in `src/components/Journey.tsx` and text in `content/journey.json`. After changing the model, run `npm run stills`. `npm run build:journey` makes the standalone version.
 - For the WordPress port: text lives in `content/`, styles are plain CSS, no Tailwind.
+- `docs/NEEDS.md` lists what only the foundation can supply; `docs/DECISIONS.md` says why things are as they are.
+- `SITE_LIVE=1` launches the site and refuses to build while medical text is unreviewed.
 - Medical text needs a source and a `status`. Only a human medical reviewer may set `reviewed`. Never invent stories, statistics, people or helplines.
 - `--urgent` red is only for emergencies.
-- An email on the newsletter list can imply a health condition. The public Supabase key may insert and nothing else.
+- An email on the newsletter list can imply a health condition. The public Supabase key may call `join_newsletter` and `send_message` and nothing else.
 
 Check with `npm run lint && npm run typecheck && npm run build && npm run test:e2e`. In a cloud session with Chromium preinstalled, set `PW_CHROMIUM=/opt/pw-browsers/chromium` for the tests.

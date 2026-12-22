@@ -1,0 +1,12 @@
+import { z } from "zod";
+import { common, handleForm } from "@/lib/forms";
+
+const Body = z.object({
+  ...common,
+  topic: z.enum(["general", "membership", "professional", "volunteer", "partner", "donate", "story", "accessibility", "correction", "privacy"]),
+  name: z.string().trim().min(1).max(120),
+  message: z.string().trim().min(1).max(4000),
+});
+
+export const POST = (req: Request) =>
+  handleForm(req, Body, "send_message", (d) => ({ p_topic: d.topic, p_name: d.name, p_email: d.email, p_message: d.message, p_consent_version: "contact-2026-12" }));

@@ -1,0 +1,9 @@
+{
+  "groups": [
+    { "title": "I was just diagnosed", "questions": ["Do I have Crohn's disease or ulcerative colitis, and how sure are we?", "Which parts of my gut are affected, and how severe is it?", "What is the aim of my treatment, and how will we know it is working?", "Who do I contact if things get worse, and how quickly will they answer?"] },
+    { "title": "I am starting or changing a medicine", "questions": ["How does this medicine work, and how long before I notice a difference?", "What side effects should I report straight away?", "What blood tests or checks will I need while I take it?", "What do I do if I miss a dose?", "Do I need any vaccines before I start?"] },
+    { "title": "I think I am flaring", "questions": ["Which of my symptoms should worry us most?", "Should we test for an infection first?", "Can we make a written plan for the next flare?"] },
+    { "title": "I am having a test or an operation", "questions": ["What are you looking for, and what happens after the result?", "How do I prepare, and what will it feel like?", "What are the alternatives, and what happens if I wait?", "How long will recovery take?"] },
+    { "title": "Everyday life", "questions": ["Could I see a dietitian who knows IBD?", "Who can help with the way this affects my mood?", "Which painkillers are safe for me?", "I would like to have children one day. Does that change my treatment?"] }
+  ]
+}

@@ -1,3 +1,5 @@
+> **Built.** This is the original brief, kept for reference. The code and `docs/DECISIONS.md` are up to date where they differ.
+
 # Build the IBD Foundation home page
 
 Build the home page of IBD Foundation in this repository. Its hero is an interactive journey through the human bowel: a 3D anatomical model of the small and large intestine that the visitor travels by scrolling, from the duodenum to the rectum. Below it sits a practical home page that gets people to the right help quickly.

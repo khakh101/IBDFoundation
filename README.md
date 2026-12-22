@@ -10,10 +10,14 @@ npm run dev                  # http://localhost:3000
 
 | Where | What |
 | --- | --- |
-| `content/navigation.json` | Menu, footer and holding pages |
+| `content/navigation.json` | Menu and footer |
+| `content/pages/` | The text of every page, one Markdown file each |
+| `content/home.json`, `content/planner.json` | Home page sections, appointment questions |
 | `content/journey.json` | Draft text for the bowel journey, with sources and review status |
+| `src/journey/` | The 3D journey, free of any framework |
 | `src/styles/site.css` | Brand settings and styles |
 | `supabase/migrations/` | Database schema |
-| `docs/PROMPT-HOME.md` | The brief for building the home page |
+| `docs/PROMPT-HOME.md` | The brief for the home page |
+| `docs/NEEDS.md` | What is missing before launch |
 
-The home page is a placeholder until that brief is built. The site asks search engines not to index it (`src/app/layout.tsx`); remove that at launch.
+The site is a draft until `SITE_LIVE=1` is set. See `docs/NEEDS.md`.

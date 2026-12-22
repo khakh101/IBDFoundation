@@ -66,6 +66,15 @@ export function SiteHeader() {
     return () => document.removeEventListener("keydown", onKey);
   }, [drawer, menu]);
 
+  // --top: the sticky header's height, which the journey and in-page links make room for
+  const top = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = top.current!;
+    const ro = new ResizeObserver(() => document.documentElement.style.setProperty("--top", `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   const leave = () => {
     setMenu(null);
     setDrawer(false);
@@ -73,7 +82,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className={`site-top${compact ? " is-compact" : ""}`}>
+      <div ref={top} className={`site-top${compact ? " is-compact" : ""}`}>
         <div className="urgent-bar" role="region" aria-label="Urgent help">
           <div className="wrap">
             <p>
@@ -142,7 +151,7 @@ export function SiteHeader() {
                     <button className="menu-btn" type="button" aria-expanded={menu === g.id} aria-controls={`m-${g.id}`} onClick={() => setMenu(menu === g.id ? null : g.id)}>
                       {g.label}
                     </button>
-                    <div className="panel" id={`m-${g.id}`} hidden={menu !== g.id}>
+                    <div className={`panel${g.links.length > 8 ? " panel-wide" : ""}`} id={`m-${g.id}`} hidden={menu !== g.id}>
                       {g.links.map((l) => (
                         <Link key={l.href} href={l.href} onClick={leave}>
                           {l.label}

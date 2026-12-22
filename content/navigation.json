@@ -1,48 +1,202 @@
 {
   "menu": [
-    { "id": "learn", "label": "Learn", "links": [
-      { "label": "IBD Basics", "href": "/learn/ibd-basics" },
-      { "label": "Tests & Diagnosis", "href": "/learn/tests-diagnosis" },
-      { "label": "Medications Explained", "href": "/learn/medications" },
-      { "label": "Surgery & Procedures", "href": "/learn/surgery" },
-      { "label": "Flare Warning Signs", "href": "/learn/flare-warning-signs" },
-      { "label": "Living with IBD", "href": "/learn/living-with-ibd" }
-    ] },
-    { "id": "support", "label": "Support", "links": [
-      { "label": "Newly Diagnosed: First 30 Days", "href": "/support/first-30-days" },
-      { "label": "Caregivers & Family", "href": "/support/caregivers-family" },
-      { "label": "Mental Health & Gut", "href": "/support/mental-health" },
-      { "label": "Patient Stories", "href": "/support/patient-stories" },
-      { "label": "Communities", "href": "/support/communities" },
-      { "label": "Help Center & Contact", "href": "/support/help-center" }
-    ] },
-    { "id": "pro", "label": "For Professionals", "links": [
-      { "label": "For My Patient", "href": "/professionals/for-my-patient" },
-      { "label": "Clinical Guidance Summaries", "href": "/professionals/clinical-guidance" },
-      { "label": "Patient Education & Brochures", "href": "/professionals/patient-education" },
-      { "label": "Professional Membership", "href": "/professionals/membership" },
-      { "label": "Meetings & Programs", "href": "/professionals/meetings" }
-    ] },
-    { "id": "involved", "label": "Get Involved", "links": [
-      { "label": "Become a Member", "href": "/membership" },
-      { "label": "Donate", "href": "/donate" },
-      { "label": "Volunteer & Contribute", "href": "/volunteer" },
-      { "label": "Partner With Us", "href": "/partner" }
-    ] },
-    { "id": "about", "label": "About", "links": [
-      { "label": "Who We Are", "href": "/about/who-we-are" },
-      { "label": "Founder", "href": "/team/founder" },
-      { "label": "Medical Reviewers", "href": "/team/medical-reviewers" },
-      { "label": "Contributors", "href": "/team/contributors" },
-      { "label": "Editorial Policy & Independence", "href": "/team/editorial-policy" },
-      { "label": "News & Updates", "href": "/news" }
-    ] }
+    {
+      "id": "learn",
+      "label": "Learn",
+      "links": [
+        {
+          "label": "IBD Basics",
+          "href": "/learn/ibd-basics"
+        },
+        {
+          "label": "Crohn's Disease",
+          "href": "/learn/crohns-disease"
+        },
+        {
+          "label": "Ulcerative Colitis",
+          "href": "/learn/ulcerative-colitis"
+        },
+        {
+          "label": "Tests & Diagnosis",
+          "href": "/learn/tests-diagnosis"
+        },
+        {
+          "label": "Medications Explained",
+          "href": "/learn/medications"
+        },
+        {
+          "label": "Surgery & Procedures",
+          "href": "/learn/surgery"
+        },
+        {
+          "label": "Flare Warning Signs",
+          "href": "/learn/flare-warning-signs"
+        },
+        {
+          "label": "Glossary",
+          "href": "/learn/glossary"
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "label": "Life & Support",
+      "links": [
+        {
+          "label": "Newly Diagnosed: First 30 Days",
+          "href": "/support/first-30-days"
+        },
+        {
+          "label": "Appointment Planner",
+          "href": "/support/appointment-planner"
+        },
+        {
+          "label": "Living with IBD",
+          "href": "/learn/living-with-ibd"
+        },
+        {
+          "label": "Food & Nutrition",
+          "href": "/support/food-nutrition"
+        },
+        {
+          "label": "Work, School & Travel",
+          "href": "/support/work-school-travel"
+        },
+        {
+          "label": "Mental Health & Gut",
+          "href": "/support/mental-health"
+        },
+        {
+          "label": "Fertility & Pregnancy",
+          "href": "/support/fertility-pregnancy"
+        },
+        {
+          "label": "Children & Teens",
+          "href": "/support/children-teens"
+        },
+        {
+          "label": "Staying Well: Vaccines & Checks",
+          "href": "/support/staying-well"
+        },
+        {
+          "label": "Caregivers & Family",
+          "href": "/support/caregivers-family"
+        },
+        {
+          "label": "Patient Stories",
+          "href": "/support/patient-stories"
+        },
+        {
+          "label": "Communities",
+          "href": "/support/communities"
+        },
+        {
+          "label": "Help Center & Contact",
+          "href": "/support/help-center"
+        }
+      ]
+    },
+    {
+      "id": "pro",
+      "label": "Professionals",
+      "links": [
+        {
+          "label": "For My Patient",
+          "href": "/professionals/for-my-patient"
+        },
+        {
+          "label": "Clinical Guidance Summaries",
+          "href": "/professionals/clinical-guidance"
+        },
+        {
+          "label": "Patient Education & Brochures",
+          "href": "/professionals/patient-education"
+        },
+        {
+          "label": "Professional Membership",
+          "href": "/professionals/membership"
+        },
+        {
+          "label": "Meetings & Programs",
+          "href": "/professionals/meetings"
+        }
+      ]
+    },
+    {
+      "id": "involved",
+      "label": "Get Involved",
+      "links": [
+        {
+          "label": "Become a Member",
+          "href": "/membership"
+        },
+        {
+          "label": "Donate",
+          "href": "/donate"
+        },
+        {
+          "label": "Volunteer & Contribute",
+          "href": "/volunteer"
+        },
+        {
+          "label": "Partner With Us",
+          "href": "/partner"
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "links": [
+        {
+          "label": "Who We Are",
+          "href": "/about/who-we-are"
+        },
+        {
+          "label": "Founder",
+          "href": "/team/founder"
+        },
+        {
+          "label": "Medical Reviewers",
+          "href": "/team/medical-reviewers"
+        },
+        {
+          "label": "Contributors",
+          "href": "/team/contributors"
+        },
+        {
+          "label": "Editorial Policy & Independence",
+          "href": "/team/editorial-policy"
+        },
+        {
+          "label": "News & Updates",
+          "href": "/news"
+        }
+      ]
+    }
   ],
   "legal": [
-    { "label": "Contact", "href": "/contact" },
-    { "label": "Privacy", "href": "/privacy" },
-    { "label": "Terms", "href": "/terms" },
-    { "label": "Accessibility", "href": "/accessibility" }
+    {
+      "label": "Contact",
+      "href": "/contact"
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy"
+    },
+    {
+      "label": "Terms",
+      "href": "/terms"
+    },
+    {
+      "label": "Accessibility",
+      "href": "/accessibility"
+    }
   ],
-  "other": [{ "label": "Urgent Help", "href": "/urgent-help" }]
+  "other": [
+    {
+      "label": "Urgent Help",
+      "href": "/urgent-help"
+    }
+  ]
 }

@@ -4,18 +4,25 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/check-review.mjs && node scripts/build-anatomy.mjs --check",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "review": "node scripts/check-review.mjs --list",
+    "build:journey": "node scripts/build-journey.mjs",
+    "stills": "node scripts/build-stills.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "test:e2e": "playwright test --trace off"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.4",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "^0.0.1",
+    "three": "^0.170.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -23,9 +30,14 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.170.0",
+    "esbuild": "^0.28.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "sharp": "^0.35.6",
     "typescript": "^5"
   },
-  "engines": { "node": ">=20.9" }
+  "engines": {
+    "node": ">=20.9"
+  }
 }
