@@ -6,6 +6,11 @@ import { sendForm, type FormResult } from "@/lib/send-form";
 const TOPICS: Record<string, string> = {
   general: "A general question",
   membership: "Becoming a member",
+  gift: "Giving a membership to someone",
+  hardship: "I cannot afford a membership",
+  letter: "A letter of support",
+  event: "An event",
+  review: "A review of the foundation",
   professional: "Professional membership",
   volunteer: "Volunteering or contributing",
   partner: "Partnership",
@@ -42,7 +47,7 @@ export function ContactForm({ topic }: { topic: string }) {
       <h2 id="contact-t">Write to us</h2>
       {state !== "ok" && (
         <>
-          <p className="contact-warn">We cannot give medical advice, and nobody watches this inbox around the clock. If you feel very unwell, <Link href="/urgent-help">get urgent help</Link>.</p>
+          <p className="contact-warn">We cannot give medical advice, and nobody watches this inbox around the clock. If you feel very unwell, call NHS 111 or see <Link href="/urgent-help">urgent help</Link>.</p>
           <label>
             What is it about?
             <select name="topic" defaultValue={topic}>

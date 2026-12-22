@@ -1,6 +1,6 @@
 # IBD Foundation
 
-Free patient education about Crohn's disease and ulcerative colitis. Next.js on Vercel, Supabase behind it. It will later be ported to WordPress.
+Free patient education about Crohn's disease, ulcerative colitis and microscopic colitis, in UK English. Next.js on Vercel, Supabase behind it. It will later be ported to WordPress.
 
 - Next.js here is newer than your training data. Read the relevant guide in `node_modules/next/dist/docs/` before using an API you are unsure of.
 - `docs/PROMPT-HOME.md` is the brief for the home page.
@@ -11,7 +11,9 @@ Free patient education about Crohn's disease and ulcerative colitis. Next.js on 
 - `docs/NEEDS.md` lists what only the foundation can supply; `docs/DECISIONS.md` says why things are as they are.
 - `SITE_LIVE=1` launches the site and refuses to build while medical text is unreviewed.
 - Medical text needs a source and a `status`. Only a human medical reviewer may set `reviewed`. Never invent stories, statistics, people or helplines.
+- This repository is public. The paid professional library lives in the database table `pro_pages`; never put its text here.
+- Public pages show no source lists and link only to official services. Glossary words come from `content/glossary.json`.
 - `--urgent` red is only for emergencies.
-- An email on the newsletter list can imply a health condition. The public Supabase key may call `join_newsletter` and `send_message` and nothing else.
+- An email on the newsletter list can imply a health condition. The public Supabase key may call `join_newsletter` and `send_message` and nothing else; a signed-in professional may also call `pro_paid_until` and read `pro_pages` while their membership is paid.
 
 Check with `npm run lint && npm run typecheck && npm run build && npm run test:e2e`. In a cloud session with Chromium preinstalled, set `PW_CHROMIUM=/opt/pw-browsers/chromium` for the tests.

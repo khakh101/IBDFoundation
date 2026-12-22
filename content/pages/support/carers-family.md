@@ -1,5 +1,5 @@
 ---
-title: "Caregivers & family"
+title: "Carers & family"
 lead: "You cannot fix it, and nobody expects you to. Being steady, curious and kind goes a long way."
 medical: true
 status: needs-review
@@ -39,6 +39,10 @@ Read [Urgent Help](/urgent-help) before you need it. Know which hospital to go t
 ## If you are the partner
 
 IBD can affect sleep, money, sex and plans. Talk about it on a calm day, not during a flare. It is all right to miss how things were.
+
+## Help for carers
+
+If you care for someone for many hours a week, you may be able to get Carer's Allowance, or Carer Support Payment in Scotland. Your council can also offer a carer's assessment. See [benefits and money](/support/benefits).
 
 ## Looking after yourself
 

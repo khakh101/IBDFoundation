@@ -4,7 +4,7 @@ import type { createModel, Look } from "./model";
 import { mountNotebook } from "./notebook";
 import { buildTimeline, colitisStart, sample, settled, type State, type Timeline } from "./timeline";
 
-type Mode = "healthy" | "crohns" | "uc";
+type Mode = "healthy" | "crohns" | "uc" | "mc";
 export type JourneyOptions = {
   /** folder holding the still pictures made by scripts/build-stills.mjs */
   stills?: string;
@@ -110,7 +110,7 @@ export function mountJourney(root: HTMLElement, options: JourneyOptions = {}) {
 
   const picture = () => {
     const id = ids[Math.max(0, shown)];
-    still.src = `${folder}/${id === "compare" ? `compare-${mode}` : id === "home" ? "compare-healthy" : id}.webp`;
+    still.src = `${folder}/${id === "compare" ? `compare-${mode === "mc" ? "healthy" : mode}` : id === "home" ? "compare-healthy" : id}.webp`;
   };
 
   // ── drawing ─────────────────────────────────────────────────────────────────
@@ -206,6 +206,7 @@ export function mountJourney(root: HTMLElement, options: JourneyOptions = {}) {
   }, { signal });
   compare.addEventListener("change", (e) => {
     const t = e.target as HTMLInputElement;
+    if (t.name === "j-type") compare.dataset.type = t.value;
     if (t.name !== "j-mode") return;
     mode = t.value as Mode;
     compare.dataset.mode = mode;

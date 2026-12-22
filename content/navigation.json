@@ -17,6 +17,10 @@
           "href": "/learn/ulcerative-colitis"
         },
         {
+          "label": "Microscopic Colitis",
+          "href": "/learn/microscopic-colitis"
+        },
+        {
           "label": "Tests & Diagnosis",
           "href": "/learn/tests-diagnosis"
         },
@@ -25,11 +29,15 @@
           "href": "/learn/medications"
         },
         {
+          "label": "Side Effects & Safety",
+          "href": "/learn/side-effects"
+        },
+        {
           "label": "Surgery & Procedures",
           "href": "/learn/surgery"
         },
         {
-          "label": "Flare Warning Signs",
+          "label": "Flare Signs & Severity",
           "href": "/learn/flare-warning-signs"
         },
         {
@@ -59,12 +67,32 @@
           "href": "/support/food-nutrition"
         },
         {
+          "label": "Vitamins & Supplements",
+          "href": "/support/supplements"
+        },
+        {
           "label": "Work, School & Travel",
           "href": "/support/work-school-travel"
         },
         {
           "label": "Mental Health & Gut",
           "href": "/support/mental-health"
+        },
+        {
+          "label": "Benefits & Money",
+          "href": "/support/benefits"
+        },
+        {
+          "label": "PIP",
+          "href": "/support/pip"
+        },
+        {
+          "label": "Blue Badge",
+          "href": "/support/blue-badge"
+        },
+        {
+          "label": "Letter of Support",
+          "href": "/support/letter-of-support"
         },
         {
           "label": "Fertility & Pregnancy",
@@ -79,20 +107,38 @@
           "href": "/support/staying-well"
         },
         {
-          "label": "Caregivers & Family",
-          "href": "/support/caregivers-family"
+          "label": "Carers & Family",
+          "href": "/support/carers-family"
+        }
+      ]
+    },
+    {
+      "id": "community",
+      "label": "Community",
+      "links": [
+        {
+          "label": "Events",
+          "href": "/community/events"
+        },
+        {
+          "label": "Finding Other People",
+          "href": "/community/finding-people"
         },
         {
           "label": "Patient Stories",
-          "href": "/support/patient-stories"
+          "href": "/community/stories"
         },
         {
-          "label": "Communities",
-          "href": "/support/communities"
+          "label": "Reviews",
+          "href": "/community/reviews"
         },
         {
-          "label": "Help Center & Contact",
-          "href": "/support/help-center"
+          "label": "Questions & Answers",
+          "href": "/faq"
+        },
+        {
+          "label": "Help Centre & Contact",
+          "href": "/support/help-centre"
         }
       ]
     },
@@ -101,24 +147,16 @@
       "label": "Professionals",
       "links": [
         {
-          "label": "For My Patient",
-          "href": "/professionals/for-my-patient"
-        },
-        {
-          "label": "Clinical Guidance Summaries",
-          "href": "/professionals/clinical-guidance"
-        },
-        {
-          "label": "Patient Education & Brochures",
-          "href": "/professionals/patient-education"
-        },
-        {
           "label": "Professional Membership",
           "href": "/professionals/membership"
         },
         {
-          "label": "Meetings & Programs",
-          "href": "/professionals/meetings"
+          "label": "Members' Library",
+          "href": "/professionals/library"
+        },
+        {
+          "label": "Sign In",
+          "href": "/professionals/sign-in"
         }
       ]
     },

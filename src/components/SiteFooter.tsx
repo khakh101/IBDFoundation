@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div className="foot-cards">
           <section className="emergency-card" aria-labelledby="em-title">
             <h2 id="em-title">Urgent Help</h2>
-            <p>Severe pain, fever, or heavy bleeding? Seek urgent medical care. Call your local emergency number or go to your nearest emergency department.</p>
+            <p>Severe pain, fever or heavy bleeding? In an emergency call 999 or go to A&amp;E. For urgent medical help call NHS 111.</p>
             <Link href="/urgent-help">What to do in an emergency</Link>
             <HideEmergency />
           </section>
@@ -45,7 +45,7 @@ export function SiteFooter() {
             <strong>Medical disclaimer:</strong> All content is general education only and is not a substitute for advice from your own gastroenterologist or healthcare team.
           </p>
           <p>
-            <strong>Independence:</strong> IBD Foundation is an independent, free patient education resource. It is not affiliated with any other organization using a similar name. We do not accept pharmaceutical or medical device industry funding.
+            <strong>Independence:</strong> IBD Foundation is an independent, free patient education resource. It is not affiliated with any other organisation using a similar name. We do not accept pharmaceutical or medical device industry funding.
           </p>
           <p>&copy; 2026 IBD Foundation. All rights reserved.</p>
           <p className="show-emergency">

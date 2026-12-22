@@ -1,0 +1,30 @@
+[
+  { "title": "About IBD", "items": [
+    { "q": "Is there a cure?", "a": "Not yet for Crohn's or ulcerative colitis. Treatment can bring long periods with few or no symptoms. Removing the colon and rectum ends ulcerative colitis itself, but it is a big operation and does not suit everyone. Microscopic colitis often goes quiet with treatment, though it can come back." },
+    { "q": "Did I cause it?", "a": "No. Nobody knows the exact cause. Genes, the immune system, gut bacteria and the environment all play a part. Nothing you ate gave it to you, and neither did stress alone." },
+    { "q": "Is IBD the same as IBS?", "a": "No. IBD inflames the bowel and can damage it. IBS causes real symptoms but no inflammation. [More in IBD basics](/learn/ibd-basics)." },
+    { "q": "My colonoscopy was normal. Can I still have IBD?", "a": "Yes. In microscopic colitis the lining usually looks normal and only biopsies show it. Crohn's can also sit in the small bowel, where the camera does not reach. Ask whether biopsies were taken. [Read about microscopic colitis](/learn/microscopic-colitis)." },
+    { "q": "Will my children get it?", "a": "The chance is higher than average, but most children of a parent with IBD do not develop it." },
+    { "q": "Will I need an operation?", "a": "Some people do, many do not, and it is becoming less common in ulcerative colitis. If it comes up, there is usually time to ask questions. [About surgery](/learn/surgery)." }
+  ] },
+  { "title": "Everyday life", "items": [
+    { "q": "What should I eat?", "a": "As widely as your gut allows. No diet has been shown to cure IBD or to suit everyone. If you have a stricture, ask about eating less fibre. [Food and nutrition](/support/food-nutrition)." },
+    { "q": "Which vitamins do I need?", "a": "It depends on your blood tests. On steroids, calcium and vitamin D are recommended for your bones. [Vitamins and supplements](/support/supplements)." },
+    { "q": "Can I take ibuprofen?", "a": "Best not without asking. Anti-inflammatory painkillers may set off a flare in some people. Paracetamol is usually the first choice." },
+    { "q": "Can I take something to stop the diarrhoea?", "a": "Not in a flare, unless your IBD team agrees. Loperamide can be dangerous when the colon is badly inflamed." },
+    { "q": "Do I have to tell my employer?", "a": "No. But if they know, they have to consider reasonable adjustments. [Work, school and travel](/support/work-school-travel)." },
+    { "q": "Can I get PIP or a Blue Badge?", "a": "Possibly. It depends on how IBD affects your daily life, not on the diagnosis. See [PIP](/support/pip) and [Blue Badge](/support/blue-badge), and ask us for a [letter of support](/support/letter-of-support)." }
+  ] },
+  { "title": "Membership", "items": [
+    { "q": "What does membership cost?", "a": "Joining is free, and so is the welcome kit. After a year we ask you to renew, and that is when you can support the foundation. If money is tight, tell us and you stay a member. [Become a member](/membership)." },
+    { "q": "Can I give a membership to someone else?", "a": "Yes. You can pay for someone you know, or for someone we choose who could not afford it." },
+    { "q": "Does the toilet card give me a legal right?", "a": "No. It asks for help politely and quickly. Many shops and cafés say yes, but they do not have to." },
+    { "q": "Who can use a radar key?", "a": "Anyone who needs accessible toilets because of a disability or health condition, and that includes IBD." }
+  ] },
+  { "title": "About us", "items": [
+    { "q": "Can you look at my results or tell me what to take?", "a": "No. Only a professional who knows you can do that. We can explain words, point you to a page, and help you prepare questions." },
+    { "q": "Who writes your pages?", "a": "Our pages follow UK guidelines. Until a named medical professional has checked a page, it says *Draft* at the top. [How we work](/team/editorial-policy)." },
+    { "q": "Who pays for this?", "a": "Members and donors. We take no money from pharmaceutical or medical device companies." },
+    { "q": "I feel very unwell. Can you help?", "a": "Please do not wait for us. Call **999** in an emergency or **NHS 111** for urgent advice. [Urgent help](/urgent-help)." }
+  ] }
+]

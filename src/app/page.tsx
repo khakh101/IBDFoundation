@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Journey, JourneySources } from "@/components/Journey";
+import { Journey } from "@/components/Journey";
+import { DaysMount } from "@/components/DaysMount";
 import home from "../../content/home.json";
 
-export const metadata: Metadata = { title: { absolute: "IBD Foundation | Understand Crohn’s disease and ulcerative colitis" } };
+export const metadata: Metadata = { title: { absolute: "IBD Foundation | Understand Crohn’s disease and colitis" } };
 
 export default function Home() {
   const { paths, days, learn, trust, pro, involved } = home;
@@ -20,11 +21,6 @@ export default function Home() {
                 <strong>{p.title}</strong>
                 <span>{p.text}</span>
               </Link>
-              {p.urgent && (
-                <p className="h-urgent">
-                  Severe pain, fever or heavy bleeding? <Link href="/urgent-help">Get urgent help</Link>
-                </p>
-              )}
             </li>
           ))}
         </ul>
@@ -39,7 +35,8 @@ export default function Home() {
               {days.link}
             </Link>
           </div>
-          <ol>
+          <ol className="days" data-days="">
+            <DaysMount />
             {days.weeks.map((w) => (
               <li key={w.title}>
                 <h3>{w.title}</h3>
@@ -87,7 +84,7 @@ export default function Home() {
           <h2 id="pro-t">{pro.title}</h2>
           <p>{pro.text}</p>
         </div>
-        <Link className="btn h-pro-btn" href="/professionals/for-my-patient">
+        <Link className="btn h-pro-btn" href="/professionals/membership">
           {pro.link}
         </Link>
       </section>
@@ -99,15 +96,11 @@ export default function Home() {
           <Link className="btn btn-member" href="/membership">
             Become a Member
           </Link>
-          <Link className="btn btn-member" href="/volunteer">
-            Volunteer
+          <Link className="btn btn-member" href="/community/events">
+            Community events
           </Link>
         </div>
       </section>
-
-      <div className="h-sources">
-        <JourneySources />
-      </div>
     </>
   );
 }

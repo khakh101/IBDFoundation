@@ -1,6 +1,6 @@
 # IBD Foundation
 
-Website of IBD Foundation: free, independent education for people living with Crohn's disease and ulcerative colitis.
+Website of IBD Foundation: free, independent education for people living with Crohn's disease, ulcerative colitis and microscopic colitis.
 
 ```bash
 npm install
@@ -13,6 +13,10 @@ npm run dev                  # http://localhost:3000
 | `content/navigation.json` | Menu and footer |
 | `content/pages/` | The text of every page, one Markdown file each |
 | `content/home.json`, `content/planner.json` | Home page sections, appointment questions |
+| `content/glossary.json`, `content/days.json`, `content/faq.json` | Glossary (also the hover explanations), first 30 days, FAQ |
+| `content/events.json`, `content/reviews.json` | Events and reviews, empty until there are real ones |
+| `content/passages.json` | Text of the inside view on the condition pages |
+| Supabase table `pro_pages` | The professional library (not in this repository) |
 | `content/journey.json` | Draft text for the bowel journey, with sources and review status |
 | `src/journey/` | The 3D journey, free of any framework |
 | `src/styles/site.css` | Brand settings and styles |

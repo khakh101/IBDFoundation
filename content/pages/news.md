@@ -6,4 +6,4 @@ related:
   - /volunteer
 ---
 
-To hear from us by email, sign up for the newsletter at the bottom of this page.
+See [events](/community/events) for what is coming up. To hear from us by email, sign up for the newsletter at the bottom of this page.

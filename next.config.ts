@@ -2,6 +2,16 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // addresses that moved
+  async redirects() {
+    return [
+      ["/support/help-center", "/support/help-centre"],
+      ["/support/caregivers-family", "/support/carers-family"],
+      ["/support/communities", "/community/finding-people"],
+      ["/support/patient-stories", "/community/stories"],
+      ...["for-my-patient", "clinical-guidance", "patient-education", "meetings"].map((p) => [`/professionals/${p}`, `/professionals/library/${p}`]),
+    ].map(([source, destination]) => ({ source, destination, permanent: false }));
+  },
   async headers() {
     return [
       {

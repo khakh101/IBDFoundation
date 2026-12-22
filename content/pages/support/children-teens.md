@@ -11,7 +11,7 @@ sources:
   - title: "Structured transition to adult care in IBD (study)"
     url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6642593/
 related:
-  - /support/caregivers-family
+  - /support/carers-family
   - /support/food-nutrition
   - /support/work-school-travel
 ---

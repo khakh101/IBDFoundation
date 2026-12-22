@@ -18,8 +18,9 @@ related:
 
 ## Going out
 
-- Learn where the toilets are. Many apps and some charities offer toilet maps or cards
+- Learn where the toilets are. Toilet map apps help. Our free [welcome kit](/membership) includes a radar key and a card that asks for urgent toilet access
 - Pack a small kit: spare underwear, wipes, a bag, barrier cream
+- If the walk from the car is the problem, see [Blue Badge](/support/blue-badge)
 - An aisle seat, or one near the door, takes a lot of worry away
 
 ## Tiredness

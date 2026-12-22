@@ -39,7 +39,8 @@
 .j-close p{font-size:1.15rem;margin-top:14px;max-width:36ch}
 
 /* comparison */
-.j-compare{width:min(100%,480px)}
+.j-compare{width:min(100%,520px)}
+.j-compare .j-modes:not(.j-types){display:grid;grid-template-columns:repeat(4,1fr)}
 .j-modes{display:flex;gap:6px;margin:16px 0 14px;padding:0;border:0}
 .j-modes label{flex:1;position:relative}
 .j-modes input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
@@ -47,17 +48,24 @@
 .j-modes input:checked+span{background:var(--navy);color:#fff}
 .j-modes input:focus-visible+span{outline:3px solid var(--navy);outline-offset:3px}
 .j-text{display:none}
-[data-mode="healthy"] .j-text-healthy,[data-mode="crohns"] .j-text-crohns,[data-mode="uc"] .j-text-uc{display:block}
+[data-mode="healthy"] .j-text-healthy,[data-mode="crohns"] .j-text-crohns,[data-mode="uc"] .j-text-uc,[data-mode="mc"] .j-text-mc{display:block}
 .j-extent{display:none;margin-top:12px;font-weight:600;color:var(--navy);font-size:.95rem}
 [data-mode="uc"] .j-extent{display:block}
 .j-extent input{width:100%;height:32px;accent-color:var(--navy);display:block}
 .j-extent small{display:flex;justify-content:space-between;font-weight:400;color:#5A5F66}
-.j-wall{margin:14px 0 0}
-.j-wall svg{width:100%;height:auto;display:block;border-radius:12px}
-.j-wall figcaption{font-size:.82rem;color:#5A5F66;margin-top:6px}
-.j-wall g{transition:opacity .4s}
-.w-crohns,.w-uc{opacity:0}
-[data-mode="crohns"] .w-crohns,[data-mode="uc"] .w-uc{opacity:1}
+.j-types{display:none;flex-wrap:wrap;margin:14px 0 0}
+.j-types legend{padding:0;font-weight:600;color:var(--navy);font-size:.95rem;margin-bottom:6px}
+.j-types span{min-height:40px;border-radius:99px;font-size:.88rem}
+[data-mode="crohns"] .j-types{display:flex}
+.j-walls{margin-top:14px}
+.j-walls .wall{display:none}
+[data-mode="healthy"] .wall-healthy,[data-mode="uc"] .wall-uc,[data-mode="mc"] .wall-mc,
+[data-mode="crohns"][data-type="inflamed"] .wall-inflamed,[data-mode="crohns"][data-type="narrowed"] .wall-narrowed,[data-mode="crohns"][data-type="fistula"] .wall-fistula{display:block}
+.j-about{border:0;border-radius:22px;padding:28px;width:min(560px,calc(100vw - 24px));max-height:calc(100svh - 24px);overflow:auto;color:var(--ink);background:#fff;box-shadow:0 20px 60px rgba(27,58,92,.3);line-height:1.6;margin:auto;inset:0;height:fit-content;position:fixed}
+.j-about::backdrop{background:rgba(27,58,92,.45)}
+.j-about h2{font-size:1.5rem}
+.j-about p{margin:12px 0 0}
+.j-about .btn{margin-top:18px;background:var(--navy);color:#fff}
 
 /* the bar: route, distance, notebook, pause, skip */
 .j-hud{position:sticky;top:0;height:0;z-index:3}
@@ -74,7 +82,7 @@
 .j-distance{font-size:.88rem;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums;min-width:12.5em}
 .j-tool,.j-distance{gap:.3em!important}
 .j-tool{background:none;border:0;min-height:44px;padding:0 4px;font:600 .9rem var(--font-body);color:var(--navy);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.j-tool[hidden]{display:none}
+.j-tool[hidden],.j-short{display:none}
 .j-tool:hover{text-decoration:underline;text-underline-offset:3px}
 .j-tool b{background:var(--navy);color:#fff;border-radius:99px;min-width:22px;padding:1px 6px;font-size:.78rem;text-align:center}
 
@@ -124,7 +132,15 @@ dialog.nb::backdrop{background:rgba(27,58,92,.5)}
   .j-tool{min-height:36px;font-size:.82rem;padding:0}
   .j-distance{font-size:.8rem}
   .j-long{display:none}
-  .j-wall figcaption{display:none}
+  .j-walls figcaption{font-size:.82rem;margin-top:4px}
+  .j-walls :is(.wall-healthy,.wall-uc,.wall-mc) figcaption{display:none}
+  .j-compare .j-modes:not(.j-types){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .j-compare .j-modes span{min-height:38px;font-size:.88rem;padding:2px 6px}
+  .j-compare .j-text{font-size:.96rem;line-height:1.45}
+  .j-types{margin-top:8px!important}
+  .j-types legend{margin-bottom:2px}
+  .j-short{display:grid!important;place-items:center;width:22px;height:22px;border:2px solid var(--navy);border-radius:50%;font:700 .85rem/1 var(--font-body)}
   .j-modes{margin:10px 0}
 }
+@media (max-width:359px){.j-distance{display:none}.j-compare .j-modes span{font-size:.8rem;padding:2px 3px}}
 @media print{html.print-notebook body>*:not(main){display:none!important}html.print-notebook main *{visibility:hidden}html.print-notebook .nb,html.print-notebook .nb *{visibility:visible}html.print-notebook .nb{position:absolute;inset:0;max-height:none;box-shadow:none}html.print-notebook .nb :is(button,form,.nb-status){display:none!important}}

@@ -13,6 +13,7 @@ sources:
   - title: "Nutrition in IBD (review)"
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8096188
 related:
+  - /support/supplements
   - /learn/living-with-ibd
   - /support/appointment-planner
   - /support/children-teens
@@ -43,7 +44,7 @@ Keep a simple diary for two or three weeks. Change one thing at a time. If a foo
 
 ## Vitamins and minerals
 
-People with IBD can run low on iron, vitamin B12, vitamin D and folate, among others. Ask for a blood test before you buy supplements.
+People with IBD can run low on iron, vitamin B12, vitamin D and folate, among others. Ask for a blood test before you buy supplements. If you take steroids, you should be offered calcium and vitamin D. [Vitamins and supplements](/support/supplements) explains who needs what.
 
 ## Liquid diets
 

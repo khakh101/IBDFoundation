@@ -1,28 +1,112 @@
 {
-  "paths": { "title": "What brings you here today?", "items": [
-    { "href": "/support/first-30-days", "title": "I was just diagnosed", "text": "What to do first, and what can wait." },
-    { "href": "/learn/flare-warning-signs", "title": "I think I am flaring", "text": "Signs to watch, and when to call.", "urgent": true },
-    { "href": "/learn/living-with-ibd", "title": "I live with IBD", "text": "Food, work, tiredness, travel, relationships." },
-    { "href": "/support/caregivers-family", "title": "I care for someone", "text": "How to help without wearing yourself out." }
-  ] },
-  "days": { "title": "Your first 30 days", "text": "You do not have to understand everything this month. One week at a time is enough.", "link": "See the full guide", "weeks": [
-    { "title": "Catch your breath", "text": "Know the name of your diagnosis, who to call, and the danger signs." },
-    { "title": "Understand your treatment", "text": "What each medicine is for, how to take it, and what to report." },
-    { "title": "Find your rhythm", "text": "A two-line diary, food you tolerate, and who needs to know." },
-    { "title": "Look ahead", "text": "Your questions, your vaccines, and what remission would look like." }
-  ] },
-  "learn": { "title": "Guides worth reading first", "items": [
-    { "href": "/learn/ibd-basics", "title": "IBD basics", "text": "What it is, what it is not, and how Crohn's and colitis differ." },
-    { "href": "/learn/medications", "title": "Medications explained", "text": "The main groups in plain words, and what to ask before you start." },
-    { "href": "/support/food-nutrition", "title": "Food & nutrition", "text": "Eating well when you feel fine, and when you do not." },
-    { "href": "/support/mental-health", "title": "Mental health & gut", "text": "Why feeling low is common with IBD, and what helps." },
-    { "href": "/support/appointment-planner", "title": "Appointment planner", "text": "Go in with your three most important questions written down." }
-  ] },
-  "trust": { "title": "Why you can trust this", "text": "And where you should not yet: many pages are still waiting for a medical reviewer. They say so at the top.", "points": [
-    { "title": "No industry money", "text": "We take nothing from pharmaceutical or medical device companies." },
-    { "title": "Sources on the page", "text": "Medical pages list what they are based on, so you can check." },
-    { "title": "Named reviewers", "text": "A page counts as reviewed only when a named professional has signed it off." }
-  ] },
-  "pro": { "title": "For healthcare professionals", "text": "Clear pages to hand to a patient, sorted by the moment you need them.", "link": "Find a page for my patient" },
-  "involved": { "title": "Help us get this right", "text": "Read a page and tell us where it lost you. Join for free. Translate, review or share what you have learned." }
+  "paths": {
+    "title": "What brings you here today?",
+    "items": [
+      {
+        "href": "/support/first-30-days",
+        "title": "I was just diagnosed",
+        "text": "What to do first, and what can wait."
+      },
+      {
+        "href": "/learn/flare-warning-signs",
+        "title": "I think I am flaring",
+        "text": "Signs to watch, and when to call."
+      },
+      {
+        "href": "/learn/living-with-ibd",
+        "title": "I live with IBD",
+        "text": "Food, work, tiredness, travel, relationships."
+      },
+      {
+        "href": "/support/carers-family",
+        "title": "I care for someone",
+        "text": "How to help without wearing yourself out."
+      }
+    ]
+  },
+  "days": {
+    "title": "Your first 30 days",
+    "text": "You do not have to understand everything this month. One week at a time is enough.",
+    "link": "See the full guide",
+    "weeks": [
+      {
+        "title": "Catch your breath",
+        "text": "Know the name of your diagnosis, who to call, and the danger signs."
+      },
+      {
+        "title": "Understand your treatment",
+        "text": "What each medicine is for, how to take it, and what to report."
+      },
+      {
+        "title": "Find your rhythm",
+        "text": "A two-line diary, food you tolerate, and who needs to know."
+      },
+      {
+        "title": "Look ahead",
+        "text": "Your questions, your vaccines, and what remission would look like."
+      }
+    ]
+  },
+  "learn": {
+    "title": "Guides worth reading first",
+    "items": [
+      {
+        "href": "/learn/ibd-basics",
+        "title": "IBD basics",
+        "text": "What it is, what it is not, and how Crohn's, ulcerative colitis and microscopic colitis differ."
+      },
+      {
+        "href": "/learn/medications",
+        "title": "Medications explained",
+        "text": "The main groups in plain words, and what to ask before you start."
+      },
+      {
+        "href": "/support/food-nutrition",
+        "title": "Food & nutrition",
+        "text": "Eating well when you feel fine, and when you do not."
+      },
+      {
+        "href": "/support/mental-health",
+        "title": "Mental health & gut",
+        "text": "Why feeling low is common with IBD, and what helps."
+      },
+      {
+        "href": "/support/benefits",
+        "title": "Benefits & money",
+        "text": "PIP, the Blue Badge, help at work, and a letter from us to support you."
+      },
+      {
+        "href": "/support/appointment-planner",
+        "title": "Appointment planner",
+        "text": "Go in with your three most important questions written down."
+      }
+    ]
+  },
+  "trust": {
+    "title": "Why you can trust this",
+    "text": "And where you should not yet: many pages are still waiting for a medical reviewer. They say so at the top.",
+    "points": [
+      {
+        "title": "No industry money",
+        "text": "We take nothing from pharmaceutical or medical device companies."
+      },
+      {
+        "title": "Built on UK guidelines",
+        "text": "Our pages on treatment follow the British Society of Gastroenterology."
+      },
+      {
+        "title": "Named reviewers",
+        "text": "A page counts as reviewed only when a named professional has signed it off."
+      }
+    ]
+  },
+  "pro": {
+    "title": "For healthcare professionals",
+    "text": "Guideline summaries, risk figures with their sources, and pages to hand to a patient. For members.",
+    "link": "About professional membership"
+  },
+  "involved": {
+    "title": "Join us",
+    "text": "Membership is free and comes with a welcome kit. You can also give one to someone who needs it."
+  }
 }

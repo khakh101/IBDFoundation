@@ -17,6 +17,8 @@ const js = (await build({
     resolveDir: root, loader: "ts",
     contents: `
       import { createModel } from "./src/journey/model";
+      import { createPassage } from "./src/journey/passage-model";
+      import { PLACES } from "./src/journey/passage-places";
       import { colitisStart, settled } from "./src/journey/timeline";
       const c = document.createElement("canvas");
       const m = createModel(c);
@@ -24,6 +26,15 @@ const js = (await build({
       window.shot = (id, mode, spin = 0) => {
         m.render(settled(id), { crohns: +(mode === "crohns"), uc: +(mode === "uc"), extent: colitisStart(0.45), spin, time: 0, still: true }, { x: 0, y: 0, width: ${W}, height: ${H} });
         return c.toDataURL("image/png");
+      };
+      const p = document.createElement("canvas");
+      window.inside = (condition, pane, step) => {
+        const view = createPassage(p, condition);
+        view.resize(640, 480, 1);
+        const full = { x: 0, y: 0, width: 640, height: 480 }, none = { x: 0, y: 0, width: 1, height: 1 };
+        view.render(PLACES[condition][step], pane ? [none, full] : [full, none], { time: 0, still: true });
+        const url = p.toDataURL("image/png");
+        return url;
       };`,
   },
   bundle: true, write: false, format: "iife", minify: true,
@@ -36,7 +47,7 @@ page.on("console", (m) => m.type() === "error" && console.error("console:", m.te
 await page.setContent("<body></body>");
 await page.addScriptTag({ content: js });
 
-const STOPS = ["duodenum", "jejunum", "inside-jejunum", "ileum", "terminal-ileum", "inside-valve", "caecum", "ascending", "transverse", "descending", "sigmoid", "rectum"];
+const STOPS = ["duodenum", "jejunum", "ileum", "terminal-ileum", "inside-valve", "caecum", "ascending", "transverse", "descending", "sigmoid", "rectum"];
 const shots = [["opening", "opening"], ...STOPS.map((s) => [s, s]), ["compare-healthy", "compare", "healthy"], ["compare-crohns", "compare", "crohns"], ["compare-uc", "compare", "uc"]];
 if (sheet) shots.push(["side", "opening", "", 1.57], ["back", "opening", "", 3.14]);
 const out = [];
@@ -44,6 +55,12 @@ for (const [name, id, mode, spin] of shots) {
   const url = await page.evaluate(([a, b, c]) => window.shot(a, b, c), [id, mode, spin]);
   out.push([name, Buffer.from(url.split(",")[1], "base64")]);
 }
+// inside the gut, for the pages about each condition
+for (const [name, condition, pane] of [["ileum", "crohns", 0], ["crohns", "crohns", 1], ["colon", "uc", 0], ["uc", "uc", 1], ["mc", "mc", 0]])
+  for (let step = 0; step < 4; step++) {
+    const url = await page.evaluate(([a, b, c]) => window.inside(a, b, c), [condition, pane, step]);
+    out.push([`inside-${name}-${step}`, Buffer.from(url.split(",")[1], "base64")]);
+  }
 await browser.close();
 
 if (sheet) {

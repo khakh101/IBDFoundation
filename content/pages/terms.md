@@ -20,6 +20,14 @@ We work carefully, but medicine changes and we make mistakes. Pages marked as dr
 
 You may read, link to and print our pages for personal use, and give printed pages to patients, unchanged and free of charge. For anything else, please ask us first.
 
+## Letters of support and membership cards
+
+A letter of support is general information about IBD. It is not medical evidence and it cannot promise a result. The toilet card is a polite request and gives no legal right.
+
+## Professional library
+
+The library is for the member who paid for it. Please do not share your sign-in or publish its pages. Risk figures describe groups of people and do not replace clinical judgement.
+
 ## Links
 
-We link to other sites because we find them useful. We are not responsible for them, and a link does not mean we are affiliated.
+We link to official UK services where you need them. We are not responsible for their pages.

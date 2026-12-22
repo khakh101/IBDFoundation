@@ -7,4 +7,5 @@ export const MENU: NavGroup[] = data.menu;
 export const LEGAL: NavLink[] = data.legal;
 
 /** Every page the site links to; its text is content/pages/<address>.md. */
-export const PAGES: NavLink[] = [...MENU.flatMap((g) => g.links), ...LEGAL, ...data.other];
+const ROUTES = ["/professionals/library", "/professionals/sign-in"]; // these have code of their own
+export const PAGES: NavLink[] = [...MENU.flatMap((g) => g.links), ...LEGAL, ...data.other].filter((l) => !ROUTES.includes(l.href));

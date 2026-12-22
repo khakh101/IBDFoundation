@@ -1,6 +1,6 @@
 ---
 title: "Who we are"
-lead: "IBD Foundation is an independent source of free education for people living with Crohn's disease and ulcerative colitis."
+lead: "IBD Foundation is an independent source of free education for people living with Crohn's disease, ulcerative colitis and microscopic colitis."
 related:
   - /team/editorial-policy
   - /team/medical-reviewers
@@ -14,10 +14,10 @@ A diagnosis of IBD comes with a flood of information. Much of it is hard to read
 ## What we stand for
 
 - **Plain words.** If a tired person cannot follow it at midnight, we rewrite it
-- **Evidence.** Medical pages name their sources
+- **Evidence.** Our pages on treatment follow UK guidelines
 - **Independence.** We accept no pharmaceutical or medical device industry funding
 - **Honesty.** We say what is not known, and what we have not finished
 
 ## What we are not
 
-We are not a hospital or a helpline, and we do not replace your care team. We are not affiliated with any other organization that uses a similar name.
+We are not a hospital or a helpline, and we do not replace your care team. We are not affiliated with any other organisation that uses a similar name.

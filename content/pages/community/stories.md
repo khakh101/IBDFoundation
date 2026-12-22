@@ -3,7 +3,7 @@ title: "Patient stories"
 lead: "Nobody explains IBD like someone who lives with it. We are collecting the first stories now."
 form: story
 related:
-  - /support/communities
+  - /community/finding-people
   - /support/first-30-days
 ---
 

@@ -40,6 +40,14 @@
     "pubmed-ibd": {
       "title": "Inflammatory Bowel Disease (StatPearls)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/29262182/"
+    },
+    "ueg-mc": {
+      "title": "European guidelines on microscopic colitis (UEG and EMCG, 2021)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33619914/"
+    },
+    "bsg-2025": {
+      "title": "British Society of Gastroenterology guidelines on IBD in adults (2025)",
+      "url": "https://doi.org/10.1136/gutjnl-2024-334395"
     }
   },
   "stops": [
@@ -176,7 +184,7 @@
       "region": "large",
       "metres": 0.25,
       "does": {
-        "text": "By now most of the water is gone, and stool takes its shape.",
+        "text": "By now most of the water is gone, and poo takes its shape.",
         "source": "statpearls-large-physiology",
         "status": "needs-review"
       },
@@ -212,7 +220,7 @@
       "region": "large",
       "metres": 0.15,
       "does": {
-        "text": "Stool waits here until you are ready to go.",
+        "text": "Poo waits here until you are ready to go.",
         "source": "statpearls-large-intestine",
         "status": "needs-review"
       },
@@ -231,7 +239,7 @@
       "status": "needs-review"
     },
     "crohns": {
-      "text": "Crohn's can appear anywhere from mouth to anus. It often comes in patches with healthy bowel between them, and it can reach through the full thickness of the wall.",
+      "text": "Crohn's can appear anywhere from mouth to bottom, in patches with healthy bowel between them. It can reach through the whole wall.",
       "source": "msd-compare",
       "status": "needs-review"
     },
@@ -239,16 +247,29 @@
       "text": "Ulcerative colitis stays in the large bowel. It usually starts in the rectum, spreads upwards without gaps, and affects the inner lining.",
       "source": "pubmed-ibd",
       "status": "needs-review"
+    },
+    "mc": {
+      "text": "Microscopic colitis affects the large bowel, yet the lining usually looks normal to the camera. The inflammation only shows when a tiny sample is put under a microscope.",
+      "source": "ueg-mc",
+      "status": "needs-review"
+    },
+    "crohns-inflamed": {
+      "text": "Inflamed: swollen patches with deep ulcers, and healthy lining between them.",
+      "source": "bsg-2025",
+      "status": "needs-review"
+    },
+    "crohns-narrowed": {
+      "text": "Narrowed (a stricture): swelling and scars make the passage tight, so food can get stuck.",
+      "source": "bsg-2025",
+      "status": "needs-review"
+    },
+    "crohns-fistula": {
+      "text": "Fistulating: an ulcer goes right through the wall and becomes a tunnel to the skin, another loop of bowel or another organ.",
+      "source": "bsg-2025",
+      "status": "needs-review"
     }
   },
   "inside": {
-    "inside-jejunum": {
-      "after": "jejunum",
-      "title": "Inside the jejunum",
-      "text": "These ring-like folds, covered in a velvet of tiny fingers, give food a very large surface to be absorbed through.",
-      "source": "statpearls-small-bowel",
-      "status": "needs-review"
-    },
     "inside-valve": {
       "after": "terminal-ileum",
       "title": "Through the valve",
@@ -259,12 +280,13 @@
   },
   "words": {
     "title": "Understand your gut, one step at a time",
-    "lead": "Free, independent education for people living with Crohn's disease and ulcerative colitis, and the people who care for them.",
+    "lead": "Free, independent education for people living with Crohn's disease, ulcerative colitis and microscopic colitis, and the people who care for them.",
     "start": "Start the journey",
     "find": "Find what I need",
-    "compareTitle": "Two conditions, one gut",
+    "compareTitle": "Three conditions, one gut",
     "closing": "You know the way now.",
     "closing2": "You do not have to travel it alone.",
-    "lengths": "Lengths are typical. Yours may be shorter or longer."
+    "lengths": "Lengths are typical. Yours may be shorter or longer.",
+    "disclaimer": "This journey is for learning. It is simplified, it is not medical advice, and your own bowel will not look exactly like this."
   }
 }

@@ -1,9 +1,9 @@
 // The journey's HTML: a readable article on its own. JourneyMount adds the 3D model and controls.
-import Link from "next/link";
 import data from "../../content/journey.json";
 import { DraftNote } from "./DraftNote";
 import { JourneyMount } from "./JourneyMount";
 import { Notebook } from "./Notebook";
+import { Microscope, Wall } from "./Walls";
 import "@/journey/journey.css";
 
 const W = data.words;
@@ -44,6 +44,10 @@ export function Journey() {
           <button type="button" className="j-tool" data-j-pause="">
             <span>Pause</span>
             <span className="j-long">motion</span>
+          </button>
+          <button type="button" className="j-tool" popoverTarget="j-about" aria-label="Disclaimer and sources">
+            <span className="j-short" aria-hidden="true">i</span>
+            <span className="j-long">Disclaimer</span>
           </button>
           <a className="j-tool" href="#paths" data-j-go="">
             <span>Skip</span>
@@ -114,7 +118,7 @@ export function Journey() {
         })}
 
         <Scene id="compare" h={180}>
-          <div className="j-card j-compare" data-j-compare="" data-mode="crohns">
+          <div className="j-card j-compare" data-j-compare="" data-mode="crohns" data-type="inflamed">
             <h2 id="t-compare">{W.compareTitle}</h2>
             <fieldset className="j-modes">
               <legend className="sr-only">Show on the model</legend>
@@ -122,6 +126,7 @@ export function Journey() {
                 ["healthy", "Healthy"],
                 ["crohns", "Crohn\u2019s disease"],
                 ["uc", "Ulcerative colitis"],
+                ["mc", "Microscopic colitis"],
               ].map(([v, label]) => (
                 <label key={v}>
                   <input type="radio" name="j-mode" value={v} defaultChecked={v === "crohns"} />
@@ -132,6 +137,7 @@ export function Journey() {
             <p className="j-text j-text-healthy">{data.compare.healthy.text}</p>
             <p className="j-text j-text-crohns">{data.compare.crohns.text}</p>
             <p className="j-text j-text-uc">{data.compare.uc.text}</p>
+            <p className="j-text j-text-mc">{data.compare.mc.text}</p>
             <label className="j-extent">
               How far it reaches
               <input type="range" min={0} max={100} defaultValue={45} data-j-extent="" />
@@ -140,7 +146,27 @@ export function Journey() {
                 <span>Whole colon</span>
               </small>
             </label>
-            <Wall />
+            <fieldset className="j-modes j-types">
+              <legend>Crohn&rsquo;s takes different forms</legend>
+              {[
+                ["inflamed", "Inflamed"],
+                ["narrowed", "Narrowed"],
+                ["fistula", "Fistulating"],
+              ].map(([v, label]) => (
+                <label key={v}>
+                  <input type="radio" name="j-type" value={v} defaultChecked={v === "inflamed"} />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </fieldset>
+            <div className="j-walls">
+              <Wall kind="healthy" />
+              <Wall kind="inflamed" caption={data.compare["crohns-inflamed"].text} />
+              <Wall kind="narrowed" caption={data.compare["crohns-narrowed"].text} />
+              <Wall kind="fistula" caption={data.compare["crohns-fistula"].text} />
+              <Wall kind="uc" />
+              <Microscope />
+            </div>
             <DraftNote />
           </div>
         </Scene>
@@ -153,63 +179,27 @@ export function Journey() {
         </Scene>
       </div>
 
+      <Disclaimer />
       <Notebook dialog />
       <JourneyMount />
     </section>
   );
 }
 
-/** A slice of the bowel wall: how deep each condition reaches. */
-function Wall() {
-  const wave = (y: number) => `M0 ${y} Q20 ${y - 9} 40 ${y} T80 ${y} T120 ${y} T160 ${y} T200 ${y} T240 ${y} T280 ${y} T320 ${y} T360 ${y} T400 ${y}`;
+/** What the journey is based on, opened from the journey itself. */
+function Disclaimer() {
   return (
-    <figure className="j-wall">
-      <svg viewBox="0 0 400 112" role="img" aria-label="Cross-section of the bowel wall. Crohn's disease can pass through every layer, in patches. Ulcerative colitis stays in the inner lining, without gaps.">
-        <defs>
-          <pattern id="w-dots" width="12" height="12" patternUnits="userSpaceOnUse">
-            <rect width="12" height="12" fill="#A33460" />
-            <circle cx="6" cy="6" r="2.2" fill="#E59AB2" />
-          </pattern>
-          <pattern id="w-bars" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-            <rect width="9" height="9" fill="#A33460" />
-            <rect width="3" height="9" fill="#D9809D" />
-          </pattern>
-        </defs>
-        <rect width="400" height="112" fill="#FAF7F5" />
-        <path d={`${wave(16)} V112 H0Z`} fill="#F6A3AA" />
-        <path d={`${wave(44)} V112 H0Z`} fill="#F9CDCB" />
-        <rect y="64" width="400" height="32" fill="#E8808E" />
-        <rect y="96" width="400" height="16" fill="#F3C1BE" />
-        <g className="w-crohns" fill="url(#w-dots)">
-          <path d="M52 14 C70 2 118 2 132 14 C124 50 128 80 118 112 H72 C62 80 60 46 52 14Z" />
-          <path d="M208 14 C224 4 258 4 270 14 C262 44 262 66 252 92 C242 100 232 98 226 90 C218 66 216 40 208 14Z" />
-        </g>
-        <g className="w-uc" fill="url(#w-bars)">
-          <path d={`${wave(12)} V41 ${wave(41).slice(1).replace(/^0 41/, "M0 41")} L400 12 L400 41 L0 41Z`} />
-        </g>
-        <g fontSize="11" fontWeight="600" fill="#1B3A5C" textAnchor="end">
-          <text x="392" y="34">Lining</text>
-          <text x="392" y="60">Support layer</text>
-          <text x="392" y="84">Muscle</text>
-          <text x="392" y="108">Outer layer</text>
-        </g>
-      </svg>
-      <figcaption>A slice of the bowel wall, with the inside at the top. Simplified.</figcaption>
-    </figure>
-  );
-}
-
-export function JourneySources() {
-  return (
-    <p>
-      Journey sources:{" "}
-      {Object.values(data.sources).map((s, i) => (
-        <span key={s.url}>
-          {i > 0 && "; "}
-          <Link href={s.url}>{s.title}</Link>
-        </span>
-      ))}
-      . {W.lengths}
-    </p>
+    <div id="j-about" className="j-about" popover="auto" role="dialog" aria-labelledby="j-about-t">
+      <h2 id="j-about-t">About this journey</h2>
+      <p>
+        {W.disclaimer} {W.lengths}
+      </p>
+      <p>
+        Journey sources: {Object.values(data.sources).map((s) => s.title).join("; ")}.
+      </p>
+      <button type="button" className="btn" popoverTarget="j-about" popoverTargetAction="hide">
+        Close
+      </button>
+    </div>
   );
 }

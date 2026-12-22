@@ -54,15 +54,16 @@ test("the newsletter endpoint refuses a bad address and a missing consent", asyn
 test("every page has its own title, text and no sideways overflow on a small phone", async ({ page }) => {
   test.setTimeout(90_000);
   await page.setViewportSize({ width: 320, height: 700 });
-  const hrefs = [...new Set([...nav.menu.flatMap((g) => g.links), ...nav.legal, ...nav.other].map((l) => l.href))];
+  const all = [...new Set([...nav.menu.flatMap((g) => g.links), ...nav.legal, ...nav.other].map((l) => l.href))];
+  const hrefs = all.filter((h) => h !== "/professionals/library");
   const titles = new Set<string>();
   for (const href of hrefs) {
     await page.goto(href);
     titles.add(await page.title());
     await expect(page.locator("h1"), href).toHaveCount(1);
-    expect((await page.locator(".prose").innerText()).length, href).toBeGreaterThan(40);
+    expect((await page.locator("article").innerText()).length, href).toBeGreaterThan(80);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), href).toBeLessThanOrEqual(320);
-    for (const a of await page.locator(".prose a[href^='/']").evaluateAll((x) => x.map((e) => e.getAttribute("href")!))) expect(["/", ...hrefs], `${href} links to ${a}`).toContain(a);
+    for (const a of await page.locator(".prose a[href^='/']").evaluateAll((x) => x.map((e) => e.getAttribute("href")!))) expect(["/", ...all], `${href} links to ${a}`).toContain(a);
   }
   expect(titles.size).toBe(hrefs.length);
 });
@@ -89,4 +90,87 @@ test("the contact form reports the result, and its endpoint refuses bad input", 
   status = 200;
   await page.getByRole("button", { name: "Send message" }).click();
   await expect(page.locator(".contact [role=status]")).toContainText("has reached us");
+});
+
+test("no public page shows a list of sources or American spelling", async ({ request }) => {
+  const hrefs = ["/", ...nav.menu.flatMap((g) => g.links.map((l) => l.href)), ...nav.legal.map((l) => l.href), "/urgent-help"];
+  for (const href of hrefs) {
+    const html = await (await request.get(href)).text();
+    expect(html, href).not.toContain('class="page-sources"');
+    const text = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ");
+    expect(text.match(/\b(help center|programs?|organizations?|diarrhea|anemia|color|behavior|fiber|mesalamine)\b/gi), href).toBeNull();
+  }
+});
+
+test("a glossary word explains itself on hover, by keyboard and by tap", async ({ page }) => {
+  await page.goto("/learn/crohns-disease");
+  const word = page.locator('.gl[data-term="Remission"]').first();
+  const tip = page.locator("#gl-tip");
+  await word.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(200);
+  await word.hover();
+  await expect(tip).toContainText("the disease is quiet");
+  await page.mouse.move(0, 0);
+  await expect(tip).toBeHidden();
+  await word.focus();
+  await page.keyboard.press("Enter");
+  await expect(tip).toBeVisible();
+  await expect(word).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(tip).toBeHidden();
+  // nested or half-marked words would break the page
+  expect(await page.locator(".gl .gl, a .gl").count()).toBe(0);
+});
+
+test("the glossary can be searched", async ({ page }) => {
+  await page.goto("/learn/glossary");
+  await page.getByLabel("Find a word").fill("seton");
+  await expect(page.locator(".gloss dt", { hasText: "Seton" })).toBeVisible();
+  expect(await page.locator(".gloss dl > div").count()).toBeLessThan(6);
+});
+
+test("the inside view moves from step to step on each condition page", async ({ page }) => {
+  test.setTimeout(60_000);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const id of ["crohns-disease", "ulcerative-colitis", "microscopic-colitis"]) {
+    await page.goto(`/learn/${id}`);
+    await page.locator(".passage").scrollIntoViewIfNeeded();
+    await expect(page.locator(".passage")).toHaveAttribute("data-live", "", { timeout: 25_000 });
+    await page.locator("[data-step='2']").click();
+    await expect(page.locator("[data-step='2']")).toHaveAttribute("aria-current", "step");
+    await expect(page.locator(".passage-notes dl:visible")).toHaveCount(1);
+  }
+  expect(errors).toEqual([]);
+});
+
+test("the 30 days light up while scrolling, and are all lit without motion", async ({ page }) => {
+  await page.goto("/support/first-30-days");
+  await expect(page.locator(".days.live > li.on")).toHaveCount(0);
+  await page.locator(".days-kind").last().scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 900);
+  await expect(page.locator(".days > li.on")).toHaveCount(4);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/support/first-30-days");
+  await expect(page.locator(".days > li.on")).toHaveCount(4);
+});
+
+test("urgent help gives the UK numbers", async ({ page }) => {
+  await page.goto("/urgent-help");
+  for (const n of ["999", "111", "116123"]) await expect(page.locator(`.prose a[href="tel:${n}"]`).first()).toBeVisible();
+});
+
+test("the professional library is closed to everyone who is not signed in", async ({ page }) => {
+  for (const p of ["", "/risk-figures", "/clinical-guidance"]) {
+    await page.goto(`/professionals/library${p}`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Members\u2019 library");
+    await expect(page.locator("article")).not.toContainText("hazard");
+    await expect(page.getByRole("link", { name: "See what membership includes" })).toBeVisible();
+  }
+});
+
+test("old addresses still lead somewhere", async ({ request }) => {
+  for (const p of ["/support/help-center", "/support/communities", "/support/caregivers-family", "/support/patient-stories", "/professionals/clinical-guidance"]) expect((await request.get(p)).status(), p).toBe(200);
 });

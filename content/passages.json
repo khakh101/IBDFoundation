@@ -1,0 +1,38 @@
+{
+  "crohns": {
+    "title": "A healthy gut and a gut with Crohn's",
+    "affected": "With Crohn's disease",
+    "source": "bsg-2025",
+    "status": "needs-review",
+    "steps": [
+      { "name": "The way in", "healthy": "Ring-shaped folds give the small bowel a huge surface for taking in food.", "affected": "Here the lining looks the same. Crohn's often leaves whole stretches alone." },
+      { "name": "An inflamed patch", "healthy": "The lining stays soft and even.", "affected": "The folds have gone. Deep ulcers run between swollen islands of lining. Doctors call this cobblestoning." },
+      { "name": "A narrow stretch", "healthy": "Food passes through without effort.", "affected": "Swelling and scars have made the passage tight. This is a stricture. Food can get stuck and cause cramps." },
+      { "name": "A tunnel", "healthy": "The wall is closed all the way round.", "affected": "The dark opening is a fistula: an ulcer that has gone through the wall and become a tunnel." }
+    ]
+  },
+  "uc": {
+    "title": "A healthy colon and a colon with ulcerative colitis",
+    "affected": "With ulcerative colitis",
+    "source": "bsg-2025",
+    "status": "needs-review",
+    "steps": [
+      { "name": "The rectum", "healthy": "The lining is pale and smooth, and fine blood vessels show through it.", "affected": "Colitis starts here. The lining is red and swollen, so the blood vessels can no longer be seen." },
+      { "name": "Going up", "healthy": "Folds divide the colon into soft pouches.", "affected": "There are no healthy gaps. The pouches have flattened, and shallow ulcers are spread over the lining." },
+      { "name": "A sore lining", "healthy": "It takes back water and lets poo slide past.", "affected": "It is fragile and bleeds easily. That is where the blood and mucus come from." },
+      { "name": "Where it ends", "healthy": "The colon goes on in the same way.", "affected": "Further up, the inflammation stops and healthy lining begins. How far it reaches differs from person to person." }
+    ]
+  },
+  "mc": {
+    "title": "A healthy colon and a colon with microscopic colitis",
+    "affected": "With microscopic colitis",
+    "source": "ueg-mc",
+    "status": "needs-review",
+    "steps": [
+      { "name": "The way in", "healthy": "The lining is pale and smooth, with fine blood vessels.", "affected": "It looks just the same. This is not a mistake in the picture." },
+      { "name": "Further along", "healthy": "Folds divide the colon into soft pouches.", "affected": "There are no ulcers and no bleeding, even while the diarrhoea is bad." },
+      { "name": "Taking a sample", "healthy": "Nothing to see.", "affected": "Still nothing to see. So the doctor takes tiny samples, called biopsies, from several places." },
+      { "name": "The answer", "healthy": "Under the microscope, all is calm.", "affected": "Under the microscope, the inflammation finally shows. Look at the three circles below." }
+    ]
+  }
+}

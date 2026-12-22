@@ -10,7 +10,7 @@ related:
 ## How a page is made
 
 1. **Written** in plain language, from guidelines, reviews and trusted public health sources
-2. **Sourced.** The sources are listed at the bottom of the page
+2. **Sourced.** We keep a record of what every medical page is based on. Pages on treatment follow the British Society of Gastroenterology. The full list of sources is in the library for professionals, and we are happy to send you the sources of any page
 3. **Reviewed** by a named medical professional
 4. **Updated** when evidence changes, or when someone points out a mistake
 
@@ -22,7 +22,7 @@ The first drafts of this site were written with the help of AI. No AI can approv
 
 ## Money
 
-We do not accept funding from pharmaceutical or medical device companies. Supporters and partners have no influence on medical content. We do not run advertising.
+We do not accept funding from pharmaceutical or medical device companies. Supporters and partners have no influence on medical content. We do not run advertising. Professional members pay a yearly fee for their library, and that gives them no say in what patients read.
 
 ## Corrections
 

@@ -62,6 +62,27 @@ test("the comparison changes with the choice", async ({ page }) => {
   await expect(page.locator(".j-text-uc")).toBeVisible();
   await expect(page.locator(".j-text-crohns")).toBeHidden();
   await expect(page.locator("[data-j-extent]")).toBeVisible();
+  await expect(page.locator(".j-walls .wall-uc")).toBeVisible();
+  await page.locator('input[name="j-mode"][value="mc"]').check();
+  await expect(page.locator(".j-walls .wall-mc")).toBeVisible();
+  await page.locator('input[name="j-mode"][value="crohns"]').check();
+  for (const type of ["inflamed", "narrowed", "fistula"]) {
+    await page.locator(`input[name="j-type"][value="${type}"]`).check();
+    await expect(page.locator(".j-walls .wall:visible")).toHaveCount(1);
+    await expect(page.locator(`.j-walls .wall-${type}`)).toBeVisible();
+  }
+});
+
+test("the disclaimer opens on the journey and lists its sources without links", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Start the journey" }).click();
+  await page.getByRole("button", { name: "Disclaimer and sources" }).click();
+  await expect(page.locator("#j-about")).toBeVisible();
+  await expect(page.locator("#j-about")).toContainText("Physiology, Small Bowel (StatPearls)");
+  await expect(page.locator("#j-about a")).toHaveCount(0);
+  await page.locator("#j-about").getByRole("button", { name: "Close" }).click();
+  await expect(page.locator("#j-about")).toBeHidden();
 });
 
 test("without WebGL the still pictures take over", async ({ page }) => {

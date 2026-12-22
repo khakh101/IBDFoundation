@@ -15,6 +15,7 @@
     "test:e2e": "playwright test --trace off"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2",
     "gray-matter": "^4.0.3",
     "marked": "^18.4.4",

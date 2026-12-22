@@ -1,19 +1,18 @@
 ---
-title: "Communities"
+title: "Finding other people"
 lead: "Talking to someone who has it too can change a week. Here is how to find people, and how to stay safe while you do."
 related:
+  - /community/events
+  - /community/stories
   - /support/mental-health
-  - /support/patient-stories
 ---
 
 ## Where to look
 
-- **Your national patient association.** The [European Federation of Crohn's & Ulcerative Colitis Associations](https://www.efcca.org) brings together associations from many countries
-- **In the United Kingdom:** [Crohn's & Colitis UK](https://www.crohnsandcolitis.org.uk) has local networks, online meet-ups and a helpline
-- **In the United States:** the [Crohn's & Colitis Foundation](https://www.crohnscolitisfoundation.org) has support groups, peer mentoring and a help center
+- **Our events.** Online and in person, for anyone with IBD and the people close to them. See [what is coming up](/community/events)
 - **Your hospital.** Ask your IBD nurse about local groups
-
-These organizations are independent of us, and we are not affiliated with them.
+- **Your GP surgery.** Many have a social prescriber, who knows what exists nearby
+- **Your university or workplace.** Many have a network for people with long-term conditions
 
 ## Staying safe online
 

@@ -22,19 +22,19 @@ related:
 - **Live vaccines** are usually avoided while you take medicines that strongly suppress the immune system
 - The best time to catch up is **before** you start such a medicine
 
-Ask about flu, COVID-19, pneumococcal disease, hepatitis B, HPV, shingles, and RSV if you are older. Which ones you are offered depends on your age and country.
+Ask about flu, COVID-19, pneumococcal disease, hepatitis B, HPV, shingles, and RSV if you are older. Which ones the NHS offers you depends on your age and your medicines.
 
 ## Bowel cancer checks
 
-If colitis has affected a good part of your colon for about eight years, regular colonoscopies are usually recommended, often every one to three years. If you also have the liver condition PSC, they start earlier. Ask when yours is due.
+If colitis has affected a good part of your colon for about eight years, regular colonoscopies are recommended. How often depends on your own risk. If you also have the liver condition PSC, they start earlier. Ask when yours is due.
 
 ## Bones
 
-Steroids and long-lasting inflammation can thin the bones. Ask whether you need a bone density scan, and about calcium and vitamin D.
+Steroids and long-lasting inflammation can thin the bones. While you take steroids you should be offered [calcium and vitamin D](/support/supplements). Ask whether you need a bone density scan.
 
 ## Skin
 
-Some IBD medicines raise the risk of skin cancer. Use sun protection and ask about skin checks.
+Some IBD medicines, above all azathioprine and mercaptopurine, raise the risk of skin cancer. Wear sunscreen, a hat and sleeves, avoid sunbeds, and show your doctor any spot that is new, changing or does not heal.
 
 ## Cervical screening
 

@@ -4,7 +4,7 @@ lead: "You do not need to be a doctor to help. You need to care about getting it
 form: volunteer
 related:
   - /team/medical-reviewers
-  - /support/patient-stories
+  - /community/stories
 ---
 
 ## Ways to help
@@ -14,6 +14,6 @@ related:
 - **Translate** pages into your language
 - **Write or draw** with us
 - **Test the site,** especially if you use a screen reader or other assistive technology
-- **Share your story.** See [Patient Stories](/support/patient-stories)
+- **Share your story.** See [Patient Stories](/community/stories)
 
 Tell us what you would like to do and how much time you have. An hour is useful.

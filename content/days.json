@@ -1,0 +1,52 @@
+{
+  "weeks": [
+    {
+      "when": "Days 1 to 7",
+      "title": "Catch your breath",
+      "text": "You have a name for it now. That is enough for one week.",
+      "steps": [
+        { "title": "Write down the exact name.", "text": "Crohn's disease, ulcerative colitis or microscopic colitis, and which part of the bowel is affected." },
+        { "title": "Save one phone number.", "text": "Ask for the IBD nurse or advice line, and when somebody answers it." },
+        { "title": "Learn the danger signs.", "text": "Severe pain, heavy bleeding, or bloody diarrhoea with a fever are reasons to call 999 or go to A&E. For urgent advice, call NHS 111." },
+        { "title": "Tell one person you trust.", "text": "You do not have to explain it well. \"I have a bowel condition and I am still finding out\" will do." }
+      ],
+      "kind": "Shock, relief, anger and fear are all normal, sometimes on the same day."
+    },
+    {
+      "when": "Days 8 to 14",
+      "title": "Understand your treatment",
+      "text": "Know what you take, what it is for, and what to look out for.",
+      "steps": [
+        { "title": "Make a list of your medicines.", "text": "For each one: does it stop the flare, or keep you well afterwards?" },
+        { "title": "Ask how long it takes.", "text": "Steroids often help within two weeks. Others need two or three months." },
+        { "title": "On steroids?", "text": "Ask about calcium and vitamin D for your bones, and never stop them suddenly." },
+        { "title": "Set a daily reminder.", "text": "Check with your team or pharmacist before you take ibuprofen, herbal products or anything new." }
+      ],
+      "kind": "Feeling worse before you feel better can happen. If it worries you, call."
+    },
+    {
+      "when": "Days 15 to 21",
+      "title": "Find your rhythm",
+      "text": "Small habits now save a lot of guessing later.",
+      "steps": [
+        { "title": "Keep a two-line diary.", "text": "How often you went, and anything unusual. That is all your team needs." },
+        { "title": "Eat what you tolerate.", "text": "Please do not cut out whole food groups without a dietitian." },
+        { "title": "Decide what work or school should know.", "text": "You can ask for changes, such as a desk near the toilet." },
+        { "title": "Move a little.", "text": "A short walk counts. So does a rest." }
+      ],
+      "kind": "A bad day is not a setback. Look at the week, not the day."
+    },
+    {
+      "when": "Days 22 to 30",
+      "title": "Look ahead",
+      "text": "You know more than you did a month ago. Now use it.",
+      "steps": [
+        { "title": "Write down three questions.", "text": "For example: what would remission look like for me, and how will we check it?" },
+        { "title": "Ask about vaccines.", "text": "Some have to be given before a strong medicine starts." },
+        { "title": "Check what you are entitled to.", "text": "Prescription costs, sick pay, PIP or a Blue Badge. Look before you need it." },
+        { "title": "Find other people with IBD,", "text": "when you feel ready. There is no hurry." }
+      ],
+      "kind": "You have done the hardest month. It does get more ordinary from here."
+    }
+  ]
+}

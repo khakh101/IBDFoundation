@@ -1,0 +1,5 @@
+{
+  "glossary.json": { "source": "bsg-2025, nhs", "status": "needs-review" },
+  "days.json": { "source": "cc-uk booklets, bsg-2025", "status": "needs-review" },
+  "faq.json": { "source": "bsg-2025, nhs", "status": "needs-review" }
+}

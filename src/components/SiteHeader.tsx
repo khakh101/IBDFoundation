@@ -86,7 +86,7 @@ export function SiteHeader() {
         <div className="urgent-bar" role="region" aria-label="Urgent help">
           <div className="wrap">
             <p>
-              <strong>Urgent Help:</strong> Severe pain, fever, or heavy bleeding? <Link href="/urgent-help">Seek urgent medical care.</Link>
+              <strong>Urgent Help:</strong> Severe pain, fever or heavy bleeding? <Link href="/urgent-help">Seek urgent medical care.</Link>
             </p>
             <button
               className="banner-close em-dismiss"
@@ -129,7 +129,7 @@ export function SiteHeader() {
               <div className="drawer-emergency">
                 <Link className="drawer-urgent" href="/urgent-help" onClick={leave}>
                   <span>
-                    <strong>Urgent Help:</strong> Severe pain, fever, or heavy bleeding? Seek urgent medical care.
+                    <strong>Urgent Help:</strong> Severe pain, fever or heavy bleeding? Seek urgent medical care.
                   </span>
                 </Link>
                 <button
@@ -151,7 +151,7 @@ export function SiteHeader() {
                     <button className="menu-btn" type="button" aria-expanded={menu === g.id} aria-controls={`m-${g.id}`} onClick={() => setMenu(menu === g.id ? null : g.id)}>
                       {g.label}
                     </button>
-                    <div className={`panel${g.links.length > 8 ? " panel-wide" : ""}`} id={`m-${g.id}`} hidden={menu !== g.id}>
+                    <div className={`panel${g.links.length > 12 ? " panel-wide panel-three" : g.links.length > 7 ? " panel-wide" : ""}`} id={`m-${g.id}`} hidden={menu !== g.id}>
                       {g.links.map((l) => (
                         <Link key={l.href} href={l.href} onClick={leave}>
                           {l.label}
