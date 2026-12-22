@@ -1,8 +1,6 @@
 ---
 title: "For parents"
 lead: "You are learning a new condition and looking after a child at the same time. Here is what to sort out, what you can ask for, and where the UK rules are written down."
-medical: true
-status: needs-review
 sources:
   - title: "Supporting pupils at school with medical conditions (Department for Education)"
     url: https://www.gov.uk/government/publications/supporting-pupils-at-school-with-medical-conditions--3
@@ -42,8 +40,7 @@ related:
 
 - Let your child choose what they can: which drink, which chair, which film during the injection
 - Tie medicines to something that happens every day, such as brushing teeth
-- Do not crush, open or skip a medicine without asking. Some stop working
-- If your child is sick after a dose, ask the nurse or a pharmacist before you give more
+- Ask the nurse or a pharmacist before you crush, open, skip or repeat a dose
 - Tell the team if you are missing doses. They have heard it before, and there may be an easier way
 
 ## School
@@ -114,7 +111,7 @@ These are the rules for England, Scotland and Wales. Check [time off for dependa
 ## Feelings, and the rest of the family
 
 - **Your child** may be angry, embarrassed or very quiet. Ask open questions while doing something else, such as driving
-- **Ask the IBD team about a psychologist** if your child avoids school, food or friends, or seems low for more than two weeks
+- **Ask the IBD team about a psychologist** if your child avoids school, food or friends, or seems low
 - **Brothers and sisters** can feel left out or worried that they will get it too. Tell them the truth in simple words, and keep some time that is only theirs
 - **You** may need help as well. Your GP is there for you too, and you can ask the council for a carer's assessment
 

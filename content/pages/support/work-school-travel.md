@@ -1,8 +1,6 @@
 ---
 title: "Work, school & travel"
 lead: "With a little planning, IBD does not have to decide where you work, study or go."
-medical: true
-status: needs-review
 sources:
   - title: "All about Crohn's and Colitis (Crohn's & Colitis UK)"
     url: https://www.crohnsandcolitis.org.uk/media/jppjhz3h/all-about-crohns-and-colitis-ed-8a-2024_final.pdf
@@ -35,7 +33,7 @@ Ask for a meeting before there is a problem. Useful agreements include leaving c
 
 ## Travelling
 
-- **Talk to your team early,** especially before long trips. Some travel vaccines are live and may not be safe with your medicines
+- **Talk to your team early,** especially before long trips. Ask which [vaccines](/support/staying-well) are right for you
 - **Carry medicines in hand luggage,** in their packaging, with a copy of the prescription. Take more than you need
 - **Ask how to keep injections cool** and tell the airline if you carry them
 - **Take your GHIC card** if you go to a country in the EU. It covers necessary state care, but it does not replace insurance

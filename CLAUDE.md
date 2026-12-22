@@ -10,7 +10,7 @@ Free patient education about Crohn's disease, ulcerative colitis and microscopic
 - For the WordPress port: text lives in `content/`, styles are plain CSS, no Tailwind.
 - `docs/NEEDS.md` lists what only the foundation can supply; `docs/DECISIONS.md` says why things are as they are.
 - `SITE_LIVE=1` launches the site and refuses to build while medical text is unreviewed.
-- Medical text needs a source and a `status`. Only a human medical reviewer may set `reviewed`. Never invent stories, statistics, people or helplines.
+- Medical text needs a source and a `status`. Only a human medical reviewer may set `reviewed`. Pages without clinical information (work, money, carers, parents) leave out `medical` and `status`, so they show no review note; keep clinical claims off them and link to a reviewed page instead. Never invent stories, statistics, people or helplines.
 - This repository is public. The paid professional library lives in the database table `pro_pages`; never put its text here.
 - Public pages show no source lists and link only to official services. Glossary words come from `content/glossary.json`.
 - `--urgent` red is only for emergencies.
