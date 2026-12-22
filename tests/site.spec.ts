@@ -165,7 +165,7 @@ test("urgent help gives the UK numbers", async ({ page }) => {
 test("the professional library is closed to everyone who is not signed in", async ({ page }) => {
   for (const p of ["", "/risk-figures", "/scores-uc"]) {
     await page.goto(`/professionals/library${p}`);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Members\u2019 library");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Professional library");
     await expect(page.locator("article")).not.toContainText("hazard");
     await expect(page.getByRole("link", { name: "See what membership includes" })).toBeVisible();
   }

@@ -7,7 +7,7 @@ import { GlossaryTips } from "@/components/GlossaryTips";
 import { LiveChat } from "@/components/LiveChat";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
-import { ACCESS_BOOT } from "@/lib/access";
+import { ACCESS_BOOT, LOGIN_BOOT } from "@/lib/access";
 import { EMERGENCY_BOOT } from "@/lib/emergency";
 import { SITE_LIVE } from "@/lib/review";
 import "@/styles/site.css";
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-GB" dir="ltr" className={`${inter.variable} ${nunito.variable} ${easy.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: EMERGENCY_BOOT + ";" + ACCESS_BOOT }} />
+        <script dangerouslySetInnerHTML={{ __html: EMERGENCY_BOOT + ";" + ACCESS_BOOT + ";" + LOGIN_BOOT }} />
       </head>
       <body>
         <a className="skip" href="#main">

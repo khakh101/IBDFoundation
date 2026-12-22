@@ -13,7 +13,11 @@
 - **Severity scores are calculated** at the owner's request, for paid professionals only. They add up published scores and give no advice; nothing is stored or sent. A page holds a score as a ```` ```score ```` block of JSON, added up by `src/lib/score.ts`.
 - **Membership is free** and lasts a year. Joining an address that is already a member changes nothing, and the form does not say so, so nobody can find out who is a member.
 - **Accessibility tools and cookie choice are our own**, not a plug-in from another company, which would see every visitor. The only optional cookie is live chat.
-- **Page feedback** is anonymous and asks once per page and visit, near the end of the text.
+- **Page feedback** is anonymous. It asks after five minutes on a page, once per visit, and never on the home page.
+- **Accounts come in three kinds.** Members (patients, carers, supporters) have `/members`, professionals have `/professionals/library`, the team has `/staff`. "My account" leads each to their own.
+- **The toilet card** is only for members who say they have IBD. It opens on a tap, so nobody sees it by accident.
+- **Medicines, foods, diary and BMI** are in the members' area. The texts are `content/medicines.json` and `content/nutrients.json`. What a member enters there stays in their browser.
+- **BNF links** in the members' medicines page are at the owner's request.
 - **The journey ends** with the bowel itself drawing the logo's colon, instead of a fade between two pictures.
 - **Numbers on risk** are for professionals. Patient pages say what to look for and what to do.
 - **The inside view** of a healthy and an affected bowel is on the three condition pages. It is a drawn model, not a photograph.

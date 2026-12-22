@@ -16,6 +16,11 @@ for (const [k, v] of [...Object.entries(j.inside), ...Object.entries(j.compare)]
 for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync("content/passages.json", "utf8")))) need(`inside the gut / ${k}`, v);
 for (const [f, v] of Object.entries(JSON.parse(fs.readFileSync("content/review.json", "utf8")))) need(`content/${f}`, v);
 
+for (const f of ["medicines", "nutrients"]) {
+  const { sources, status } = JSON.parse(fs.readFileSync(`content/${f}.json`, "utf8"));
+  need(`members / ${f}`, { source: sources?.length, status });
+}
+
 for (const f of fs.readdirSync("content/pages", { recursive: true }).filter((f) => f.endsWith(".md"))) {
   const { data } = matter(fs.readFileSync(`content/pages/${f}`, "utf8"));
   if (!data.title || !data.lead) throw new Error(`${f}: needs a title and a lead`);

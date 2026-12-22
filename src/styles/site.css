@@ -468,11 +468,6 @@ html{scroll-padding-top:calc(var(--top,121px) + 16px)}
 .join-address{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
 .linklike{background:none;border:0;padding:0;min-height:44px;font:inherit;color:var(--navy);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .contact .linklike{justify-self:start}
-.mcard{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;max-width:430px;background:#fff;border:2px solid var(--navy);border-radius:20px;padding:20px}
-.mcard img{grid-row:span 2}
-.mcard p{margin:0;font-size:.92rem}
-.mcard .mcard-ask{font:700 1.15rem/1.35 var(--font-head);color:var(--navy)}
-.mcard strong{display:block}
 .hint{font-size:.92rem;margin:10px 0 28px}
 .renew{background:var(--blush);border-radius:20px;padding:22px 26px;margin-bottom:28px}
 .renew h2{margin:0 0 6px;font-size:1.3rem}
@@ -605,7 +600,6 @@ html[data-a-colours="dark"]{filter:invert(.93) hue-rotate(180deg);background:#ff
 .page-sources li{scroll-margin-top:calc(var(--top,121px) + 16px)}
 .page-sources li:target{background:var(--blush)}
 @media (max-width:599px){.score{padding:18px}.score-item{grid-template-columns:1fr}}
-.mcard{margin-top:24px}.tabs{margin-top:24px}
 /* long words must not push a narrow screen wide, above all with larger text */
 body{overflow-wrap:break-word}
 :is([data-a-text="2"],[data-a-text="3"]) :is(h1,h2,h3){hyphens:auto}
@@ -613,3 +607,98 @@ body{overflow-wrap:break-word}
 .contact :is(input:not([type=checkbox],[type=radio]),textarea,select){min-width:0;max-width:100%}
 .contact,.contact label:not(.consent){grid-template-columns:minmax(0,1fr)}
 .contact .btn{white-space:normal}
+
+/* ── who sees what in menus ── */
+html:not([data-in]) .when-in,html[data-in] .when-out{display:none!important}
+
+/* ── members' tools ── */
+.tabs{margin-top:24px}
+.page>h2{margin:32px 0 0}
+.card-open{display:flex;align-items:center;gap:18px;width:min(100%,430px);margin:24px 0 8px;padding:16px 22px;background:var(--navy);color:#fff;border:0;border-radius:20px;font:400 1rem/1.4 var(--font-body);text-align:start;cursor:pointer;transition:transform .2s}
+.card-open:hover{transform:translateY(-2px)}
+.card-open svg{flex:none;color:var(--navy)}
+.card-open strong{display:block;font:700 1.25rem/1.3 var(--font-head)}
+.card-pop{width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;background:none;overflow:visible;color:var(--ink)}
+.card-pop::backdrop{background:rgba(16,34,54,.72)}
+.card-pop[open]{animation:card-in .5s cubic-bezier(.2,.9,.3,1.15)}
+.card-pop[open]::backdrop{animation:card-dim .3s}
+@keyframes card-in{from{opacity:0;transform:perspective(900px) translateY(60px) rotateX(-28deg) scale(.86)}}
+@keyframes card-dim{from{opacity:0}}
+.card-face{overflow:hidden;background:#fff;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.card-top{display:flex;align-items:center;gap:14px;padding:14px 24px;background:var(--blush);border-bottom:4px solid var(--coral);font:700 1.2rem var(--font-head);color:var(--navy)}
+.card-ask{margin:0;padding:28px 24px 20px;font:700 clamp(1.5rem,6.4vw,1.9rem)/1.3 var(--font-head);color:var(--navy)}
+.card-name{margin:0;padding:0 24px 24px}
+.card-name strong{display:block;font-size:1.1rem}
+.card-close{display:flex;margin:18px auto 0;background:#fff;color:var(--navy);min-width:140px;justify-content:center}
+.card-close:focus-visible{outline-color:#fff}
+@media (prefers-reduced-motion:reduce){.card-pop[open],.card-pop[open]::backdrop{animation:none}.card-open{transition:none}}
+
+.pick h2,.med h2,.everyday h2{margin:0 0 12px}
+.pick .chips button{text-align:start;border-radius:22px;padding-block:8px}
+.med{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 28px;margin-bottom:22px}
+.med h3{margin:20px 0 6px;font:700 1.08rem/1.3 var(--font-head);color:var(--navy)}
+.med ul{margin:0;padding-inline-start:20px}
+.med li+li{margin-top:6px}
+.med p{margin:0}
+.med .med-also{margin:-6px 0 12px}
+.med .med-main{background:var(--navy);color:#fff;border-radius:14px;padding:14px 18px;font:700 1.15rem/1.4 var(--font-head)}
+.med-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px}
+.med-avoid{background:var(--blush);border-radius:16px;padding:2px 20px 16px;margin-top:20px}
+.med-avoid h3{margin-top:14px}
+.med dl,.everyday dl{margin:0}
+.med dt,.everyday dt{font-weight:700;color:var(--navy)}
+.med dd,.everyday dd{margin:0 0 12px}
+.med .med-bnf{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:.95rem}
+.med-bnf a{color:var(--navy);font-weight:600;text-transform:capitalize;display:inline-block;padding-block:4px}
+.everyday{margin-top:36px}
+.everyday dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 36px;margin-bottom:12px}
+.everyday>p{max-width:720px}
+.milk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 28px;align-items:center;margin-top:18px}
+.milk label{display:grid;gap:4px;font-weight:600;color:var(--navy)}
+.milk input,.food-pick select{min-height:48px;padding:0 12px;border:2px solid var(--navy);border-radius:var(--radius);background:#fff;color:var(--ink);font:600 1.1rem var(--font-body)}
+.milk ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;border-radius:14px;overflow:hidden}
+.milk ol li{margin:0;padding:10px 14px;background:#F1EBE8;font-size:.92rem;line-height:1.35}
+.milk ol .milk-now{background:var(--blush);box-shadow:inset 0 4px 0 var(--coral)}
+.milk ol strong{display:block;font:700 1.25rem var(--font-head);color:var(--navy)}
+
+.tool{max-width:760px}
+.tool:has(.foods){max-width:none}
+.tool-out{margin:24px 0;padding:20px 24px;background:#fff;border:1px solid var(--line);border-radius:20px}
+.tool-out p{margin:0 0 12px}
+.tool-out>:last-child{margin-bottom:0}
+.tool-big strong{font:700 2.6rem/1.1 var(--font-head);color:var(--navy);margin-inline-end:8px}
+.tool .tool-note{background:var(--blush);border-radius:14px;padding:14px 18px;margin:14px 0}
+.tool-note a{color:var(--navy);font-weight:600}
+/* 14 to 40, with the edges at 18.5 and 25 */
+.bmi-bar{position:relative;height:12px;margin:10px 0 20px;border-radius:99px;background:linear-gradient(90deg,#F3C3C9 17.3%,#A9CDB9 17.3% 42.3%,#F1DFC4 42.3%)}
+.bmi-bar span{position:absolute;top:-5px;width:8px;height:22px;margin-inline-start:-4px;border-radius:4px;background:var(--navy);transition:inset-inline-start .4s}
+.food-pick{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;margin-bottom:22px}
+.food-pick label{display:grid;gap:6px;font-weight:600;color:var(--navy)}
+.foods{list-style:none;margin:0;padding:0;columns:3 320px;column-gap:18px}
+.foods>li{break-inside:avoid;margin-bottom:18px;padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:20px}
+.foods h2{margin:0;font-size:1.35rem}
+.foods p{margin:2px 0 12px}
+.food-list{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.food-list li{padding:4px 12px;border-radius:99px;background:var(--blush);color:var(--navy);font-weight:600;font-size:.92rem}
+.foods dl{margin:0;font-size:.95rem}
+.foods dt{font-weight:700;color:var(--navy)}
+.foods dd{margin:0 0 8px}
+.diary-scroll{overflow-x:auto;margin:14px 0 20px}
+.diary-scroll table{width:100%;min-width:560px;border-collapse:collapse;background:#fff}
+.diary-scroll :is(th,td){padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+.diary-scroll th{color:var(--navy);white-space:nowrap}
+@media (max-width:760px){
+  .med{padding:20px 18px}
+  .med-cols,.milk{grid-template-columns:minmax(0,1fr)}
+  .milk ol{grid-template-columns:minmax(0,1fr)}
+  .milk ol li{display:flex;gap:12px;align-items:baseline}
+}
+@media print{.everyday,.pro-back,.signout{display:none}.med{break-inside:avoid;border:0;padding:0}.med .med-main{background:none;color:#000;padding:0}.med-cols{grid-template-columns:1fr 1fr}}
+.page-head+:is(.pick,.tool,.contact,p){margin-top:28px}
+.join-in .when-in::before{display:none}
+.milk,.milk>*{min-width:0}
+.page p.join{padding:24px 28px}
+.join a{color:var(--navy);font-weight:600}
+.tool .btn,.med+.btn{white-space:normal}
+.tool .home-actions{display:flex;flex-wrap:wrap;gap:10px}
+.tool .home-actions .btn{flex:0 1 auto;min-width:0}

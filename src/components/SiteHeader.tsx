@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { setEmergencyOff } from "@/lib/emergency";
-import { MENU } from "@/lib/navigation";
+import { MENU, outsideOnly } from "@/lib/navigation";
 
 const DESKTOP = "(min-width:1200px)"; // keep in step with the 1199px media query in site.css
 
@@ -77,10 +77,10 @@ export function SiteHeader() {
   }, []);
 
   // the menu is the same file for everybody, so who is logged in is only known in the browser
-  const [inside, setInside] = useState(false);
   const page = usePathname();
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => setInside(document.cookie.includes("ibd-in=1")), [page]);
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-in", document.cookie.includes("ibd-in=1"));
+  }, [page]);
 
   const leave = () => {
     setMenu(null);
@@ -160,7 +160,7 @@ export function SiteHeader() {
                     </button>
                     <div className={`panel${g.links.length > 12 ? " panel-wide panel-three" : g.links.length > 7 ? " panel-wide" : ""}`} id={`m-${g.id}`} hidden={menu !== g.id}>
                       {g.links.map((l) => (
-                        <Link key={l.href} href={l.href} onClick={leave}>
+                        <Link key={l.href} className={outsideOnly(l)} href={l.href} onClick={leave}>
                           {l.label}
                         </Link>
                       ))}
@@ -171,11 +171,14 @@ export function SiteHeader() {
 
               <div className="actions">
                 <div className="join-in">
-                  <Link href="/membership" onClick={leave}>
+                  <Link className="when-out" href="/membership" onClick={leave}>
                     Become a member
                   </Link>
-                  <Link href={inside ? "/members" : "/sign-in"} prefetch={false} onClick={leave}>
-                    {inside ? "My account" : "Log in"}
+                  <Link className="when-out" href="/sign-in" prefetch={false} onClick={leave}>
+                    Log in
+                  </Link>
+                  <Link className="when-in" href="/members" prefetch={false} onClick={leave}>
+                    My account
                   </Link>
                 </div>
                 <Link className="btn btn-donate" href="/donate" onClick={leave}>

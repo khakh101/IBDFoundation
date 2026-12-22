@@ -1,7 +1,7 @@
 "use client";
 import { useActionState } from "react";
 import { saveDetails, type Saved } from "@/app/members/actions";
-import type { Member } from "@/lib/members";
+import { REASONS, type Member } from "@/lib/members";
 
 const MESSAGES: Record<Saved, string> = {
   idle: "",
@@ -34,6 +34,17 @@ export function MemberDetails({ member: m }: { member: Member }) {
           <input name="postcode" defaultValue={m.postcode} autoComplete="postal-code" maxLength={12} />
         </label>
       </div>
+      <label>
+        Why are you a member?
+        <select name="reason" defaultValue={m.reason} aria-describedby="why-hint">
+          {Object.entries(REASONS).map(([v, l]) => (
+            <option key={v} value={v}>
+              {l}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p id="why-hint" className="contact-hint">Members who have IBD get a card for urgent toilet access in their account.</p>
       <label className="consent">
         <input type="checkbox" name="kit" defaultChecked={m.wants_kit} />
         <span>Send me the welcome kit</span>

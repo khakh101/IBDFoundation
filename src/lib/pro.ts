@@ -1,6 +1,7 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import type { Member } from "./members";
 
 /** Tells the menu to say "My account". It opens nothing: the real sign-in is in cookies scripts cannot read. */
@@ -40,6 +41,13 @@ export async function account() {
     until: (until.data as string | null) ?? null,
     role: (role.data as "moderator" | "admin" | null) ?? null,
   };
+}
+
+/** For the pages only members have. Everybody else is led to where they belong. */
+export async function memberOnly() {
+  const me = await account();
+  if (!me?.member) redirect("/members");
+  return { ...me, member: me.member };
 }
 
 /** Who is signed in, and whether their yearly membership is paid. The database checks this again. */

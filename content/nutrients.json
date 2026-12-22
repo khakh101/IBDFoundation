@@ -1,0 +1,89 @@
+{
+  "status": "needs-review",
+  "sources": [
+    { "title": "Vitamins and minerals (NHS)", "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/" },
+    { "title": "ESPEN guideline on Clinical Nutrition in inflammatory bowel disease, 2023", "url": "https://pubmed.ncbi.nlm.nih.gov/36739756/" }
+  ],
+  "nutrients": [
+    {
+      "id": "iron", "name": "Iron", "does": "Carries oxygen. Too little makes you tired and breathless.",
+      "need": "14.8 mg a day for women aged 19 to 49. 8.7 mg for men, and for women from 50",
+      "ibd": "Often low after bleeding. In a flare the bowel takes up iron badly, so food alone may not be enough.",
+      "tip": "Vitamin C in the same meal helps. Keep tea and coffee for later.",
+      "foods": [["Red meat", "g"], ["Beans and chickpeas", "vp"], ["Dried apricots", "vp"], ["Nuts", "vp"], ["Fortified breakfast cereal", "v"], ["Soya flour", "vp"]],
+      "care": "Above 20 mg a day, supplements can cause constipation, sickness and pain. Ask for a blood test first."
+    },
+    {
+      "id": "b12", "name": "Vitamin B12", "does": "Keeps nerves and blood healthy.",
+      "need": "About 1.5 micrograms a day",
+      "ibd": "Taken up at the end of the small bowel. If that part is inflamed or has been removed, you may need injections, whatever you eat.",
+      "tip": "Vegans need fortified foods or a supplement.",
+      "foods": [["Fish", "gp"], ["Meat", "gp"], ["Eggs", "gvp"], ["Milk", "gvd"], ["Cheese", "gvd"], ["Fortified breakfast cereal", "v"]],
+      "care": "Up to 2 mg a day in supplements is unlikely to harm."
+    },
+    {
+      "id": "folate", "name": "Folate (folic acid)", "does": "Builds red blood cells, and protects a baby early in pregnancy.",
+      "need": "200 micrograms a day. More before and in early pregnancy",
+      "ibd": "Methotrexate and sulfasalazine get in its way. Your team may prescribe folic acid.",
+      "tip": "Steam or microwave greens. Boiling washes folate out.",
+      "foods": [["Broccoli", "v"], ["Brussels sprouts", "v"], ["Kale, cabbage and spring greens", "v"], ["Peas", "v"], ["Chickpeas and kidney beans", "vp"], ["Fortified breakfast cereal", "v"]],
+      "care": "More than 1 mg a day can hide a lack of vitamin B12. Do not go above that unless a doctor tells you to."
+    },
+    {
+      "id": "d", "name": "Vitamin D", "does": "Helps your body use calcium for bones, teeth and muscles.",
+      "need": "10 micrograms (400 IU) a day",
+      "ibd": "Often low in people with IBD. Matters more while you take steroids.",
+      "tip": "Food gives you little. In autumn and winter, the NHS says everyone should think about a daily supplement.",
+      "foods": [["Salmon, sardines, mackerel", "gp"], ["Egg yolks", "gvp"], ["Red meat", "g"], ["Fortified spread", "gv"], ["Fortified breakfast cereal", "v"]],
+      "care": "Do not take more than 100 micrograms (4,000 IU) a day unless a doctor tells you to."
+    },
+    {
+      "id": "calcium", "name": "Calcium", "does": "Builds bones and keeps muscles working.",
+      "need": "700 mg a day. Your team may aim higher while you take steroids",
+      "ibd": "Steroids thin the bones. If you avoid milk, plan where your calcium comes from.",
+      "tip": "Spinach does not count: your body cannot use the calcium in it.",
+      "foods": [["Milk, yoghurt and cheese", "gvdp"], ["Soya drink with added calcium", "gvp"], ["Sardines and pilchards with bones", "gp"], ["Kale and okra", "v"], ["White bread, made with fortified flour", "gv"]],
+      "care": "More than 1,500 mg a day in supplements can cause tummy pain and diarrhoea."
+    },
+    {
+      "id": "zinc", "name": "Zinc", "does": "Helps wounds heal.",
+      "need": "9.5 mg a day for men, 7 mg for women",
+      "ibd": "Can run low with long-lasting diarrhoea, a fistula or a stoma that empties a lot.",
+      "tip": "Ask for a test before you buy it.",
+      "foods": [["Meat", "gp"], ["Shellfish", "gp"], ["Cheese", "gvd"], ["Bread", "gv"], ["Wheatgerm", "v"]],
+      "care": "Not more than 25 mg a day in supplements unless a doctor tells you to. Too much blocks copper."
+    },
+    {
+      "id": "magnesium", "name": "Magnesium", "does": "Turns food into energy.",
+      "need": "300 mg a day for men, 270 mg for women",
+      "ibd": "Lost with diarrhoea or a stoma that empties a lot. Cramps can be a sign.",
+      "tip": "Tablets can make diarrhoea worse. Ask your team which kind suits you.",
+      "foods": [["Spinach", "v"], ["Nuts, or smooth nut butter", "vp"], ["Wholemeal bread", "v"]],
+      "care": "More than 400 mg a day in supplements can cause diarrhoea."
+    },
+    {
+      "id": "potassium", "name": "Potassium", "does": "Balances fluid and keeps the heart beating well.",
+      "need": "3,500 mg a day",
+      "ibd": "Lost with severe diarrhoea.",
+      "tip": "On ciclosporin, or with kidney trouble? Then ask before you eat more of it.",
+      "foods": [["Bananas", "gv"], ["Parsnips and broccoli", "v"], ["Beans and lentils", "vp"], ["Nuts and seeds", "vp"], ["Fish", "gp"], ["Chicken and turkey", "gp"]],
+      "care": "Do not buy potassium tablets on your own. Too much can harm the heart."
+    },
+    {
+      "id": "c", "name": "Vitamin C", "does": "Helps wounds heal, and helps you take up iron.",
+      "need": "40 mg a day",
+      "ibd": "Can run low if you have given up fruit and vegetables.",
+      "tip": "Juice without bits, or peeled potatoes, are easier on a sore bowel.",
+      "foods": [["Oranges and orange juice", "v"], ["Peppers", "v"], ["Strawberries", "v"], ["Broccoli", "v"], ["Peeled potatoes", "gv"]],
+      "care": "More than 1,000 mg a day can cause diarrhoea and pain."
+    },
+    {
+      "id": "protein", "name": "Protein", "does": "Keeps muscles and helps you recover.",
+      "need": "Your need goes up in a flare. A dietitian can work out how much",
+      "ibd": "Inflammation and steroids both cost you muscle.",
+      "tip": "A little with every meal is easier than a lot at once.",
+      "foods": [["Eggs", "gvp"], ["Chicken and turkey", "gp"], ["Fish", "gp"], ["Tofu", "gvp"], ["Milk and yoghurt", "gvdp"], ["Lentils and beans", "vp"], ["Smooth nut butter", "gvp"]],
+      "care": "Kidney disease? Ask before you add protein powders."
+    }
+  ]
+}

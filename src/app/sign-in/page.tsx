@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ForgetLogin } from "@/components/ForgetLogin";
 import { SignInForm } from "@/components/SignInForm";
 import { account } from "@/lib/pro";
 
@@ -19,6 +20,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
           <p role="alert">That link did not work. It may be too old, or it was opened in another browser. Please ask for a new one.</p>
         </div>
       )}
+      <ForgetLogin />
       <SignInForm />
       <div className="prose">
         <h2>Not a member yet?</h2>

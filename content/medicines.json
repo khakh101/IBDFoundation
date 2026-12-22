@@ -1,0 +1,259 @@
+{
+  "status": "needs-review",
+  "sources": [
+    { "title": "NHS medicines A to Z: azathioprine, mesalazine, sulfasalazine, prednisolone, methotrexate, adalimumab, loperamide, allopurinol, ferrous sulfate", "url": "https://www.nhs.uk/medicines/" },
+    { "title": "Mercaptopurine 50 mg tablets, product information (emc)", "url": "https://www.medicines.org.uk/emc/product/4655/smpc" },
+    { "title": "Budenofalk 3 mg capsules, product information (emc)", "url": "https://www.medicines.org.uk/emc/product/138/smpc" },
+    { "title": "Neoral capsules, product information (emc)", "url": "https://www.medicines.org.uk/emc/product/1034/smpc" },
+    { "title": "Rinvoq 15 mg tablets, product information (emc)", "url": "https://www.medicines.org.uk/emc/product/10972/smpc" },
+    { "title": "Xeljanz 5 mg tablets, product information (emc)", "url": "https://www.medicines.org.uk/emc/product/2500/smpc" },
+    { "title": "Jyseleca 200 mg tablets, product information (emc)", "url": "https://www.medicines.org.uk/emc/product/11810/smpc" },
+    { "title": "Zeposia 0.92 mg capsules, product information (emc)", "url": "https://www.medicines.org.uk/emc/product/11908/smpc" },
+    { "title": "Velsipity 2 mg tablets, product information (emc)", "url": "https://www.medicines.org.uk/emc/product/15602/smpc" },
+    { "title": "Colestyramine 4 g powder, product information (emc)", "url": "https://www.medicines.org.uk/emc/product/15799/smpc" },
+    { "title": "Methotrexate once-weekly: new measures to reduce the risk of overdose (MHRA)", "url": "https://www.gov.uk/drug-safety-update/methotrexate-once-weekly-for-autoimmune-diseases-new-measures-to-reduce-risk-of-fatal-overdose-due-to-inadvertent-daily-instead-of-weekly-dosing" }
+  ],
+  "medicines": [
+    {
+      "id": "thiopurines",
+      "name": "Azathioprine and mercaptopurine",
+      "main": "Keep it away from milk. Take it at least 1 hour before or 2 hours after milk, cheese, yoghurt or butter.",
+      "milk": true,
+      "take": [
+        "Swallow the tablets whole with water. With or without food is fine, as long as the food has no dairy in it",
+        "Pick one time of day and one way of taking it, and keep to it",
+        "Milk contains an enzyme that breaks this medicine down, so less of it reaches you. That is why the gap matters",
+        "Use a high sun cream and cover up. Your skin burns more easily"
+      ],
+      "avoid": [
+        { "what": "Allopurinol or febuxostat, for gout", "why": "They stop your body clearing this medicine. It can build up and shut down your bone marrow. Specialists sometimes use allopurinol on purpose, with a much smaller dose. Never combine them without your IBD team." },
+        { "what": "Trimethoprim or co-trimoxazole, for infections", "why": "Together they can lower your blood cells. Tell whoever prescribes an antibiotic." },
+        { "what": "Live vaccines", "why": "They can cause the infection they should prevent. Say that you take this medicine before any vaccine." }
+      ],
+      "check": ["Warfarin", "Mesalazine or sulfasalazine. Often used together, with blood tests", "Blood pressure medicines such as ramipril"],
+      "missed": "Skip it and take the next one at the usual time. Never take two. If you took an extra dose, call NHS 111.",
+      "bnf": ["azathioprine", "mercaptopurine"]
+    },
+    {
+      "id": "mesalazine",
+      "name": "Mesalazine",
+      "main": "Leave 2 hours between mesalazine and any indigestion remedy.",
+      "take": [
+        "Swallow tablets whole. The coating carries the medicine to the right place, so do not break, chew or crush them",
+        "Tip granules onto your tongue and wash them down with water or squash. Do not chew them",
+        "Some brands go with food and some do not. Check your leaflet, and tell your team if the pharmacy gives you another brand",
+        "Suppositories and enemas work best at bedtime, after you have been to the toilet. Try to keep them in for at least an hour",
+        "Drink plenty through the day, to look after your kidneys"
+      ],
+      "avoid": [
+        { "what": "Indigestion remedies at the same time", "why": "They can dissolve the coating too early. Keep a 2-hour gap before and after." }
+      ],
+      "check": ["Ibuprofen and aspirin. Both can strain the kidneys", "Lactulose and other laxatives", "Warfarin", "Azathioprine or mercaptopurine. Often used together, with blood tests"],
+      "missed": "Take it when you remember, unless the next dose is almost due. Then skip it. Never take two together.",
+      "bnf": ["mesalazine"]
+    },
+    {
+      "id": "sulfasalazine",
+      "name": "Sulfasalazine",
+      "main": "Spread the doses over the day, with no more than 8 hours between the bedtime and the morning dose.",
+      "take": [
+        "Swallow tablets whole with water, with or without food. Take the liquid with food",
+        "Drink plenty through the day, to look after your kidneys",
+        "It can stop your body taking up folic acid. If you are planning a pregnancy, ask which dose of folic acid you need"
+      ],
+      "avoid": [],
+      "check": ["Digoxin", "Diabetes tablets such as metformin", "Methenamine, for urinary infections", "Azathioprine, mercaptopurine or methotrexate"],
+      "missed": "Take it when you remember, unless the next dose is almost due. Then skip it. Never take two together.",
+      "bnf": ["sulfasalazine"]
+    },
+    {
+      "id": "prednisolone",
+      "name": "Prednisolone",
+      "main": "Never stop suddenly. Your body needs time to make its own steroid again.",
+      "take": [
+        "Usually once a day, in the morning after breakfast. Later in the day it can keep you awake",
+        "Follow the plan for stepping down. If you lost it, call your team before the tablets run out",
+        "If you were given a steroid card, carry it with you",
+        "Ask your team what to do if you are being sick and cannot keep the tablets down",
+        "Ask about calcium and vitamin D for your bones"
+      ],
+      "avoid": [
+        { "what": "Real liquorice", "why": "It can raise the amount of steroid in your body, and the side effects with it." },
+        { "what": "Ibuprofen, aspirin and similar painkillers", "why": "Together with steroids they can make the stomach bleed. Ask a pharmacist for something else." },
+        { "what": "Live vaccines", "why": "At higher doses they can make you ill. Say that you take steroids before any vaccine." }
+      ],
+      "check": ["Diabetes medicines. Steroids raise blood sugar", "Warfarin", "Erythromycin and rifampicin"],
+      "missed": "Take it when you remember, unless the next dose is almost due. Then skip it. Never take two.",
+      "bnf": ["prednisolone"]
+    },
+    {
+      "id": "budesonide",
+      "name": "Budesonide capsules, granules or tablets",
+      "main": "Leave out grapefruit and grapefruit juice. They can double the amount in your blood.",
+      "take": [
+        "In the morning, about half an hour before breakfast. Brands differ, so check your leaflet",
+        "Swallow capsules and tablets whole. They only work if they open in the right part of the bowel",
+        "Do not stop on your own. Your team will tell you how to come off it"
+      ],
+      "avoid": [
+        { "what": "Grapefruit", "why": "It blocks the way your body clears budesonide. Orange and apple juice are fine." },
+        { "what": "Ketoconazole and itraconazole, for fungal infections", "why": "They can raise the level several times over." }
+      ],
+      "check": ["Clarithromycin and erythromycin", "Medicines for HIV that contain ritonavir or cobicistat", "Colestyramine. Leave a gap, see below"],
+      "missed": "Skip it and take the next one at the usual time. Never take two.",
+      "bnf": ["budesonide"]
+    },
+    {
+      "id": "methotrexate",
+      "name": "Methotrexate",
+      "main": "Once a WEEK, always on the same day. Taking it every day can kill.",
+      "take": [
+        "Write your day on the box and on the patient card. Say it out loud whenever you collect a new prescription",
+        "Take folic acid on a different day, as your team told you",
+        "Swallow tablets whole with water, sitting or standing. Wash your hands afterwards",
+        "Drink plenty, and go easy on coffee and energy drinks",
+        "Use sun cream and cover up. Your skin burns more easily",
+        "It harms unborn babies. If you could become pregnant, use contraception while you take it and for at least 6 months after. If your partner could, ask your team: you may be advised to use it too, and for at least 3 months after"
+      ],
+      "avoid": [
+        { "what": "Trimethoprim or co-trimoxazole, for infections", "why": "Together they can shut down your bone marrow. Tell anyone who prescribes an antibiotic." },
+        { "what": "Alcohol", "why": "Both strain the liver. The NHS advice is not to drink while you take it." },
+        { "what": "Live vaccines", "why": "They can cause the infection they should prevent." }
+      ],
+      "check": ["Ibuprofen, aspirin and similar painkillers", "Omeprazole and lansoprazole", "Penicillins and ciprofloxacin", "Water tablets", "Diabetes medicines"],
+      "missed": "Less than 2 days late: take it, then carry on with your usual day. 2 days or more: call your team. If you took too much, call NHS 111 straight away, even if you feel well.",
+      "bnf": ["methotrexate"]
+    },
+    {
+      "id": "ciclosporin",
+      "name": "Ciclosporin",
+      "main": "No grapefruit, and no St John's wort.",
+      "take": [
+        "Twice a day, at the same times. Swallow capsules whole",
+        "Stay on the same brand. If the pharmacy gives you another one, call your team before you take it",
+        "On the day of a blood test, ask whether to take your morning dose before or after"
+      ],
+      "avoid": [
+        { "what": "Grapefruit", "why": "It raises the level in your blood, and that can harm your kidneys." },
+        { "what": "St John's wort", "why": "It lowers the level so far that the medicine can stop working." },
+        { "what": "Simvastatin and rosuvastatin, for cholesterol", "why": "They can build up and damage your muscles." },
+        { "what": "Live vaccines", "why": "They can cause the infection they should prevent." }
+      ],
+      "check": ["Clarithromycin and erythromycin", "Tablets for fungal infections", "Ibuprofen and similar painkillers", "Blood pressure medicines such as ramipril or losartan", "Potassium supplements and low-salt substitutes"],
+      "missed": "Take it when you remember, unless the next dose is almost due. Then skip it. Never take two.",
+      "bnf": ["ciclosporin"]
+    },
+    {
+      "id": "jak",
+      "name": "Tofacitinib, upadacitinib and filgotinib",
+      "main": "Check every antibiotic and antifungal with your team or pharmacist. Some push the level up.",
+      "take": [
+        "With or without food, at the same time each day",
+        "Swallow whole. Do not crush, split or chew",
+        "With upadacitinib, leave out grapefruit",
+        "Not in pregnancy. If you could become pregnant, use contraception and ask how long to carry on after you stop"
+      ],
+      "avoid": [
+        { "what": "Ketoconazole, itraconazole, fluconazole and clarithromycin", "why": "They can raise the level of tofacitinib or upadacitinib. Your dose may have to change." },
+        { "what": "Rifampicin and St John's wort", "why": "They can lower the level until the medicine no longer works." },
+        { "what": "Live vaccines", "why": "They can cause the infection they should prevent. Ask about the shingles vaccine before you start." }
+      ],
+      "check": ["Azathioprine, mercaptopurine and ciclosporin", "Pills or HRT with oestrogen, or a blood clot in the past. Some of these medicines raise the risk of clots"],
+      "missed": "Tofacitinib: leave it and take the next one as usual. Upadacitinib and filgotinib: take it when you remember, but if a whole day has gone by, skip it. Never take two.",
+      "bnf": ["tofacitinib", "upadacitinib", "filgotinib"]
+    },
+    {
+      "id": "s1p",
+      "name": "Ozanimod and etrasimod",
+      "main": "The first days matter most. Follow the starter plan exactly, because the medicine can slow your heart at first.",
+      "take": [
+        "Ozanimod: the dose goes up step by step in the first week. With or without food",
+        "Etrasimod: take it with food for the first 3 days. After that, with or without",
+        "Not in pregnancy. If you could become pregnant, use contraception and ask how long to carry on after you stop"
+      ],
+      "avoid": [
+        { "what": "Phenelzine, selegiline and other MAO inhibitors, with ozanimod", "why": "Not recommended together. They are used for depression and Parkinson's." },
+        { "what": "Rifampicin", "why": "It lowers the level, so the medicine may not work." },
+        { "what": "Live vaccines", "why": "Not while you take it, and not for some time after. For ozanimod that is 3 months." }
+      ],
+      "check": ["Beta blockers and other medicines that slow the heart", "Gemfibrozil or clopidogrel, with ozanimod", "Fluconazole, with etrasimod"],
+      "missed": "Ozanimod: if you miss any dose in the first 14 days, call your team, because you may have to start again. Later on: take it when you remember, but if a whole day has gone by, skip it. Etrasimod: take the next one as usual. If you stopped for 7 days or more, call your team. Never take two.",
+      "bnf": ["ozanimod", "etrasimod"]
+    },
+    {
+      "id": "biologics",
+      "name": "Injections and drips (biologics)",
+      "also": "Adalimumab, golimumab, infliximab, vedolizumab, ustekinumab, risankizumab, mirikizumab, guselkumab",
+      "main": "Tell your team about any infection before your next dose.",
+      "take": [
+        "Food and drink make no difference",
+        "Keep pens and syringes in the fridge, never in the freezer. Let them warm up as long as your leaflet says before you inject",
+        "Change the spot each time, and put used ones in the sharps bin",
+        "Travelling? Ask your team for a letter and a cool bag"
+      ],
+      "avoid": [
+        { "what": "Live vaccines", "why": "They can cause the infection they should prevent. Flu jabs by injection and COVID-19 vaccines are not live." }
+      ],
+      "check": ["A new course of antibiotics. Your team may want to delay your dose", "A baby who was exposed in the womb. Tell the midwife and GP, because some of the baby's vaccines may have to wait"],
+      "missed": "Injection: do it when you remember, then call your team to ask when the next one is due. Drip: call the unit for a new date. Never take two.",
+      "bnf": ["adalimumab", "golimumab", "infliximab", "vedolizumab", "ustekinumab", "risankizumab", "mirikizumab", "guselkumab"]
+    },
+    {
+      "id": "colestyramine",
+      "name": "Colestyramine",
+      "main": "Take your other medicines at least 1 hour before, or 4 to 6 hours after.",
+      "take": [
+        "Stir the powder into water or juice. Never swallow it dry",
+        "Plan the day around it: it holds on to almost everything you take at the same time",
+        "If you take it for a long time, ask about blood tests for vitamins A, D and K"
+      ],
+      "avoid": [
+        { "what": "Any other tablet at the same time", "why": "It sticks to the powder and leaves your body unused. This matters most for warfarin, levothyroxine, digoxin and the contraceptive pill." }
+      ],
+      "check": ["All your regular medicines. Ask your pharmacist to draw up a timetable"],
+      "missed": "Skip it and take the next one at the usual time. Never take two.",
+      "bnf": ["colestyramine"]
+    },
+    {
+      "id": "loperamide",
+      "name": "Loperamide",
+      "main": "Not during a flare, unless your IBD team told you to.",
+      "take": [
+        "With or without food",
+        "Keep to the dose on the packet or on your prescription. Too much can upset the rhythm of your heart",
+        "If you bought it yourself, do not take it for more than 48 hours without advice",
+        "Stop and get help if your tummy swells, you get a fever, or you see blood"
+      ],
+      "avoid": [
+        { "what": "More than the dose on the packet", "why": "High doses have caused dangerous heart rhythms. Call NHS 111 if you took too much." }
+      ],
+      "check": ["Itraconazole and ritonavir", "Desmopressin", "Other medicines for diarrhoea"],
+      "missed": "Skip it. Never take two doses to catch up.",
+      "bnf": ["loperamide-hydrochloride"]
+    },
+    {
+      "id": "iron",
+      "name": "Iron tablets",
+      "main": "Not with tea, coffee, milk, other dairy or eggs. They stop the iron getting in.",
+      "take": [
+        "Best on an empty stomach. If that upsets you, take it with or after food",
+        "Black poo is normal and harmless. Red blood, or black and sticky like tar, is not: get help",
+        "Keep the tablets where children cannot reach them. An overdose can kill a child"
+      ],
+      "avoid": [
+        { "what": "Indigestion remedies at the same time", "why": "They stop the iron getting in. Ask your pharmacist how big the gap should be." }
+      ],
+      "check": ["Some antibiotics, such as ciprofloxacin and doxycycline", "Levothyroxine"],
+      "missed": "Take it when you remember, unless the next dose is almost due. Then skip it. Never take two.",
+      "bnf": ["ferrous-sulfate"]
+    }
+  ],
+  "everyday": [
+    { "what": "Ibuprofen, naproxen, aspirin for pain", "say": "They can set off a flare in some people. Ask about paracetamol first." },
+    { "what": "Antibiotics", "say": "Say which IBD medicines you take, every time. Trimethoprim is a problem with azathioprine, mercaptopurine and methotrexate." },
+    { "what": "St John's wort and other herbal products", "say": "St John's wort switches off several IBD medicines. Ask a pharmacist before you try anything herbal." },
+    { "what": "Indigestion remedies", "say": "Keep them 2 hours away from mesalazine, and apart from iron." },
+    { "what": "Vaccines", "say": "Most are fine and recommended. Live ones are not, if your medicine lowers your immune system." },
+    { "what": "Grapefruit", "say": "Leave it out with budesonide, ciclosporin and upadacitinib." }
+  ]
+}

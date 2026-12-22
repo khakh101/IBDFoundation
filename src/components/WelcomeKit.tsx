@@ -14,8 +14,8 @@ const ITEMS = [
     ),
   },
   {
-    name: "Membership card",
-    text: "On the back it asks staff to let you use a toilet urgently. Shops and cafés do not have to agree, but many do.",
+    name: "Toilet card, if you have IBD",
+    text: "It asks staff to let you use a toilet urgently. Shops and cafés do not have to agree, but many do.",
     art: (
       <>
         <rect x="14" y="26" width="92" height="60" rx="8" fill="#fff" stroke={INK} strokeWidth="4" />
@@ -38,7 +38,7 @@ const ITEMS = [
   },
   {
     name: "Lanyard",
-    text: "Keeps the card to hand when there is no time to look for it.",
+    text: "Keeps your card or key to hand when there is no time to look for it.",
     art: (
       <>
         <path d="M36 12L58 62M84 12L62 62" stroke="#E86A7A" strokeWidth="9" strokeLinecap="round" />

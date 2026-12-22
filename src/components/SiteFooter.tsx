@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LEGAL, MENU } from "@/lib/navigation";
+import { LEGAL, MENU, outsideOnly } from "@/lib/navigation";
 import { HideEmergency, ShowEmergency } from "./EmergencyControls";
 import { CookieSettings } from "./Cookies";
 import { NewsletterForm } from "./NewsletterForm";
@@ -32,7 +32,7 @@ export function SiteFooter() {
               </h2>
               <ul>
                 {(g.id === "about" ? [...g.links, ...LEGAL] : g.links).map((l) => (
-                  <li key={l.href}>
+                  <li key={l.href} className={outsideOnly(l)}>
                     <Link href={l.href}>{l.label}</Link>
                   </li>
                 ))}
