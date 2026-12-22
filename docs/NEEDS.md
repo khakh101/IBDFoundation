@@ -17,7 +17,7 @@ The site runs without these, and says honestly on the page that they are missing
 10. **How long messages are kept.** The privacy page should give a number.
 11. **The independence promise.** "No pharmaceutical or medical device money" comes from the supplied footer and is repeated on several pages. Check that it holds.
 12. **A domain.**
-13. **The professional library.** All of it is a draft: doses, figures and the treatment steps need a gastroenterologist and a pharmacist. Only the abstract of the ECCO ulcerative colitis guideline of 2026 could be read. The calculators may count as a medical device in the UK: ask the MHRA or a regulatory adviser before launch.
+13. **The professional library.** All of it is a draft: doses, figures and the treatment steps need a gastroenterologist and a pharmacist. Only the abstract of the ECCO ulcerative colitis guideline of 2026 could be read. **Calculators:** MHRA guidance ([Appendix 2](https://assets.publishing.service.gov.uk/media/64a7d23c7a4c230013bba33e/Appendix_2_-_clinical_calculators.pdf)) says simple scores that only add whole numbers and are easy to verify are unlikely to be medical devices. That fits Mayo, UCEIS, SCCAI, Harvey-Bradshaw, SES-CD, PDAI and PUCAI. The CDAI (weighted sums), the Oxford day 3 criteria (prognosis) and Truelove and Witts (names a diagnosis) are less clear. Ask the MHRA or a regulatory adviser about those three, or take them out, before launch.
 14. **Delete the demo account** from `staff`, `pro_members`, `members` and Authentication.
 
 ## When available
