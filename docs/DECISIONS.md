@@ -5,7 +5,7 @@
 - **The model is generated**, not scanned: `scripts/build-anatomy.mjs` lays the small bowel inside the frame of the colon and checks that nothing overlaps. It is simplified, and a clinician should look at it too.
 - **The conditions on the model** use pattern as well as colour. Colitis starts at the rectum and has no gaps.
 - **No WebGL, data saver or reduced motion:** still pictures or still views, with the same text.
-- **Forms** go through four database functions. The public key can call those and read nothing. Rate limits use a daily-changing hash of the address.
+- **Forms** go through five database functions. The public key can call those and read nothing. Rate limits use a daily-changing hash of the address.
 - **Diary, weights, medicines and questions** stay in the browser until the member agrees to save them to the account (`src/components/tools/Keep.tsx`, table `member_saves`). No policy or function lets the team read them.
 - **No source lists on public pages**, by the owner's wish. Sources stay in each page's header in the repository, and are shown only in the professional library. The journey's sources are in `content/journey.json`.
 - **Outside links** go only to official services people must use (NHS, NICE, GOV.UK, gov.scot, mygov.scot, gov.wales, nidirect, education-ni.gov.uk, Yellow Card). Other organisations are not linked.
