@@ -1,5 +1,7 @@
 # IBD Foundation
 
+**Before you change anything, read [AGENTS.md](AGENTS.md).** It has the rules, how the site is built and how a change goes live. It is for people and AI agents alike.
+
 Website of IBD Foundation: free, independent education for people living with Crohn's disease, ulcerative colitis and microscopic colitis.
 
 ```bash

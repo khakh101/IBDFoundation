@@ -27,7 +27,7 @@ The site runs without these, and says honestly on the page that they are missing
 
 15. **Materials for professionals.** Requests appear at `/staff` under Material requests, with a phone number to confirm them. Nobody is notified yet. Decide who calls, who posts, and how an offer to cover part of the cost is paid. The most per item and request is 500 (`src/lib/materials.ts` and the table's checks).
 
-16. **The founders' own accounts.** The shared mailbox is a founder for now. Log in with it, open Team, add each founder with their own address and tick Founder. Then take the shared mailbox off: whoever can read it can reset its password. Founders never expire.
+16. **The founders' own accounts.** Open Team on the team desk, add each founder with their own address and tick Founder. Founders never expire.
 17. **Volunteers for the live chat.** Give each one an account under Team with only "Answer the live chat". They need to know what to do when somebody is unwell or in distress (NHS 111, 999), when to pass a chat to a founder, and that they may not give medical advice. Nobody is notified of a new message yet: somebody has to have the page open.
 18. **A data protection assessment (DPIA).** Members can now save health notes and chat with volunteers. UK law asks for one before launch.
 19. **Phone wallets.** *Apple:* a paid Apple Developer account, a Pass Type ID with its certificate, and Apple's WWDR certificate. *Google:* a Google Wallet issuer account approved for publishing, and a service account. The names for Vercel are in `.env.example`. The buttons appear once they are set. Swap in the official "Add to Apple Wallet" and "Add to Google Wallet" badges then, as both companies ask. An Apple certificate runs out after about a year.
