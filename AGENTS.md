@@ -146,6 +146,7 @@ Text, with [links to our own pages](/learn/ibd-basics).
 
 - Form confirmations are in `src/lib/letters.ts` and are sent by `src/lib/mail.ts`. If sending fails, the form has still worked and simply does not promise an email.
 - Login emails are sent by Supabase. Their texts are in `docs/emails/`; a change there must also be made in Supabase. "Confirm email" stays on: without it anyone could claim a member's address.
+- The live chat sends two kinds of email (`src/lib/chat-calls.ts`): to the team when nobody is at the desk, and to a member who has left when there is an answer. They never say who wrote or what.
 - The newsletter goes out only to people who confirmed, and every issue has a link to stop.
 - Resend's free plan sends 100 emails a day and 3,000 a month, for everything together. Check before a large newsletter.
 - Test with `delivered@resend.dev`, never with made-up addresses: emails that bounce harm our name as a sender.
@@ -156,7 +157,7 @@ Text, with [links to our own pages](/learn/ibd-basics).
 
 - A changed setting works only after a new release.
 - `SMTP_*` and `MAIL_FROM` are set for the live site only, so previews send no emails. Previews **do** use the live database.
-- Changing `NEWSLETTER_SECRET` breaks the links in newsletters already sent. Its hash in the database must change with it.
+- `NEWSLETTER_SECRET` also lets the website ask the database whom to email about a chat. Changing it breaks the links in newsletters already sent. Its hash in the database must change with it.
 - `SITE_LIVE=1` launches the site: search engines may list it and draft notes disappear. The build then refuses while medical text is unreviewed. Only the owner decides this. `npm run review` lists what is waiting.
 
 ## 10. Before you say that you are finished

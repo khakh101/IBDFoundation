@@ -39,4 +39,4 @@ The chart does not show inflammation. Only tests can do that.
 
 ## Keep a diary
 
-Members can note each visit with its time and type, and see the month in a calendar. [Membership is free](/membership).
+Members can note each visit with its time and type, and see the month in a calendar. [Membership is free](/join).

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ask, merge, type Line } from "@/lib/chat";
 import { ChatBox, ChatLines } from "./ChatLines";
 
-type News = { status: "open" | "team" | "closed" | null; online: boolean; lines: Line[] };
+type News = { status: "open" | "team" | "closed" | null; online: boolean; told: boolean; lines: Line[] };
 
 export function MemberChat() {
   const [lines, setLines] = useState<Line[]>([]);
@@ -28,8 +28,8 @@ export function MemberChat() {
     let timer: ReturnType<typeof setTimeout>;
     const round = async () => {
       if (!document.hidden) await look();
-      // every 4 seconds while something happens, every 20 once it has been quiet for five minutes
-      timer = setTimeout(round, quiet.current++ < 75 ? 4000 : 20000);
+      // every 2.5 seconds while something happens, every 15 once it has been quiet for five minutes
+      timer = setTimeout(round, quiet.current++ < 120 ? 2500 : 15000);
     };
     void round();
     return () => clearTimeout(timer);
@@ -51,7 +51,7 @@ export function MemberChat() {
   return (
     <div className="chat">
       <p className="chat-now" role="status" data-on={news?.online || undefined}>
-        {lost ? "We cannot reach the chat right now. Trying again." : !news ? "Opening the chat." : news.online ? "A volunteer is here now." : "Nobody is at the desk right now. Write anyway: your message waits here, and so will the answer."}
+        {lost ? "We cannot reach the chat right now. Trying again." : !news ? "Opening the chat." : news.online ? "Somebody from our team is here now." : news.told ? "Nobody is here right now. We have emailed our team, and we email you when there is an answer." : "Nobody is here right now. Write anyway: your message waits for us, and the answer will wait for you here."}
       </p>
       <p className="chat-care">
         Our volunteers cannot give medical advice. If you feel very unwell, call NHS 111, or 999 in an emergency. <Link href="/urgent-help">Urgent help</Link>

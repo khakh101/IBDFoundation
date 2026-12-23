@@ -6,7 +6,7 @@
 - **The conditions on the model** use pattern as well as colour. Colitis starts at the rectum and has no gaps.
 - **No WebGL, data saver or reduced motion:** still pictures or still views, with the same text.
 - **Forms** go through five database functions. The public key can call those and read nothing. Rate limits use a daily-changing hash of the address.
-- **Diary, weights, medicines and questions** stay in the browser until the member agrees to save them to the account (`src/components/tools/Keep.tsx`, table `member_saves`). No policy or function lets the team read them.
+- **Diary, weights, medicines and questions** stay in the browser until the member agrees to save them to the account. We ask on the account page and on every tool, and never switch it on by ourselves: UK law wants a clear yes for health details (`src/components/tools/Keep.tsx`, table `member_saves`). No policy or function lets the team read them.
 - **No source lists on public pages**, by the owner's wish. Sources stay in each page's header in the repository, and are shown only in the professional library. The journey's sources are in `content/journey.json`.
 - **Outside links** go only to official services people must use (NHS, NICE, GOV.UK, gov.scot, mygov.scot, gov.wales, nidirect, education-ni.gov.uk, Yellow Card). Other organisations are not linked.
 - **The professional library is in the database** (`pro_pages`), because this repository is public. Edit it in Supabase. The database itself refuses anyone without a paid membership, whatever the website does.
@@ -18,11 +18,12 @@
 - **The toilet card** is only for members who say they have IBD. It opens on a tap, so nobody sees it by accident.
 - **Medicines, foods, diary and BMI** are in the members' area. The texts are `content/medicines.json` and `content/nutrients.json`.
 - **BNF links** in the members' medicines page are at the owner's request.
+- **The journey's questions come with a short answer** from our own pages, and can go on a list for the doctor or IBD nurse. The list prints with lines to write on. The model starts healthy, and the comparison has a heading only for screen readers, by the owner's wish.
 - **The journey ends** with the bowel itself drawing the logo's colon, instead of a fade between two pictures.
 - **Numbers on risk** are for professionals. Patient pages say what to look for and what to do.
 - **The inside view** of a healthy and an affected bowel is on the three condition pages. It is a drawn model, not a photograph.
 - **Glossary words** are marked once per page, at their first use. Mark an entry `quiet` to keep it out of the text.
-- **Live chat is our own,** for members, answered by volunteers at `/staff`. The page asks for news every few seconds, because the login cookies are closed to scripts and so to Supabase's live connection. Volunteers see a first name and an initial.
+- **Live chat is our own,** for members, answered by volunteers at `/staff`. It opens at the side of every page once a member is logged in. If nobody is at the desk, the team gets an email (at most one in 15 minutes for all chats), and a member who has left gets one when there is an answer. Neither says who wrote or what. A desk left alone for ten minutes counts as nobody there. The page asks for news every few seconds, because the login cookies are closed to scripts and so to Supabase's live connection. Volunteers see a first name and an initial.
 - **The team has permissions, not ranks.** A founder gives each person single tasks and, if wished, an end date. Founders can do everything and never expire. The database enforces it.
 - **The newsletter tool** groups equal addresses by itself and only suggests the others: a person decides. One stopped address stops the whole person. Audiences come from the account, and somebody without one is "Newsletter only".
 - **The numbers** are counts from our own database. There is no visitor tracking.

@@ -5,7 +5,7 @@ widget: events
 form: event
 related:
   - /community/finding-people
-  - /membership
+  - /join
   - /volunteer
 ---
 

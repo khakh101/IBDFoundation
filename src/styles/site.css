@@ -502,7 +502,7 @@ html{scroll-padding-top:calc(var(--top,121px) + 16px)}
 .ask-yes [aria-pressed="true"]{background:var(--navy);color:#fff}
 .ask-close{position:absolute;top:6px;right:6px;width:44px;height:44px;background:none;border:0;font-size:1.6rem;line-height:1;color:var(--navy);cursor:pointer}
 /* the chat button makes room */
-body:has(.ask) .chat-btn{visibility:hidden}
+body:has(.ask) .chat-btn,body:has(.chat-pop) .ask{visibility:hidden}
 @media (max-width:599px){
   .ask{left:0;right:0;bottom:0;width:auto;border-radius:20px 20px 0 0;border-width:1px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
   .ask[data-step="ask"]{padding-block:12px calc(12px + env(safe-area-inset-bottom))}
@@ -515,7 +515,7 @@ body:has(.ask) .chat-btn{visibility:hidden}
 .cookies p{margin:0}
 .cookies-actions{flex:none;display:grid;gap:8px;justify-items:stretch}
 .cookies-actions .btn{min-height:44px}
-body:has(.cookies) :is(.ask,.chat-btn){visibility:hidden}
+body:has(.cookies) :is(.ask,.chat-btn,.chat-pop){visibility:hidden}
 body:has(.cookies) .access{bottom:auto;top:calc(var(--top,121px) + 12px)}
 @media (max-width:799px){.cookies{display:block;inset:auto 0 0;border-radius:20px 20px 0 0;font-size:.9rem;padding:16px 18px}.cookies-actions{grid-template-columns:1fr 1fr;margin-top:12px}.cookies-actions .btn{padding:0 8px}.cookies-actions .linklike{grid-column:1/-1}}
 
@@ -725,6 +725,22 @@ html:not([data-in]) .when-in,html[data-in] .when-out{display:none!important}
    ===================================================================== */
 .chat-btn{position:fixed;inset-inline-end:16px;bottom:16px;z-index:55;display:inline-flex;align-items:center;gap:10px}
 .chat-count{background:#fff;color:var(--navy);border-radius:99px;padding:1px 10px;font-size:.85rem}
+.chat-btn[hidden]{display:none}
+.chat-pop{position:fixed;inset-inline-end:16px;bottom:16px;z-index:57;display:flex;flex-direction:column;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100dvh - var(--top,121px) - 32px));background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px rgba(27,58,92,.28);overflow:hidden}
+.chat-pop header{display:flex;align-items:center;gap:14px;padding:6px 6px 6px 20px;background:var(--navy);color:#fff}
+.chat-pop h2{flex:1;margin:0;font-size:1.15rem;color:#fff}
+.chat-pop header button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+.chat-pop header :focus-visible{outline-color:#fff;outline-offset:-3px}
+.chat-pop .chat{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:14px 16px;overflow-y:auto}
+.chat-pop .chat>*{margin:0;flex:none}
+.chat-pop .chat-now{font-size:.95rem}
+.chat-pop .chat-care{padding:10px 14px;font-size:.88rem;line-height:1.45}
+.chat-pop .chat-lines{flex:1 1 auto;min-height:130px;max-height:none;padding:12px}
+.chat-pop .chat-box{margin-top:auto}
+/* on the way through the journey its bar needs the room */
+body:has(.journey[data-at]:not([data-at="opening"],[data-at="home"])) .chat-word{display:none}
+@media(max-width:899px){body:has(.chat-btn) .journey[data-at]:not([data-at="opening"],[data-at="home"]){& .j-stick{padding-bottom:74px}& .j-card{max-height:calc(100svh - var(--top,121px) - 178px)}}}
+@media print{.chat-pop{display:none}}
 .chat{max-width:760px}
 .chat-now{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--navy)}
 .chat-now::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--navy)}
@@ -759,10 +775,11 @@ html:not([data-in]) .when-in,html[data-in] .when-out{display:none!important}
 .keep[data-on]{border:1px solid var(--line)}
 .keep>p{flex:1 1 260px;margin:0}
 .keep strong{color:var(--navy)}
+.keep-ask{display:block;margin-top:24px;border-style:solid;padding:22px 24px}
+.keep-ask h2{margin:0 0 6px;font-size:1.35rem}
+.keep-ask :is(p,ul){margin:0 0 10px}
+.keep-ask>p:empty{display:none}
 .keep .keep-stray{flex-basis:100%;padding-top:10px;border-top:1px solid var(--line)}
-.ask-pop{width:min(520px,calc(100vw - 32px));margin:auto;padding:26px 28px;border:0;border-radius:24px;color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.ask-pop::backdrop{background:rgba(16,34,54,.6)}
-.ask-pop h2{margin:0 0 10px}
 .tool:is(.diary,.weigh){max-width:1080px}
 
 .stool-art{display:block;width:98px;height:46px}
@@ -860,8 +877,6 @@ html:not([data-in]) .when-in,html[data-in] .when-out{display:none!important}
 .track-list li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;border-top:1px solid var(--line)}
 @media(max-width:700px){.track{grid-template-columns:minmax(0,1fr)}}
 
-.my-questions li{padding:4px 0}
-.my-questions .linklike{margin-inline-start:12px}
 .wallets{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
 .wallets .btn{background:#000;color:#fff}
 .wallets p{flex-basis:100%;margin:0;font-size:.9rem}

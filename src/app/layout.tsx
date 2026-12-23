@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Atkinson_Hyperlegible, Inter, Nunito } from "next/font/google";
 import { AccessTools } from "@/components/AccessTools";
+import { ChatPop } from "@/components/ChatPop";
 import { Cookies } from "@/components/Cookies";
 import { Feedback } from "@/components/Feedback";
 import { GlossaryTips } from "@/components/GlossaryTips";
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <GlossaryTips />
         <Feedback />
+        <ChatPop />
         <AccessTools />
         <Cookies />
       </body>

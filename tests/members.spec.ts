@@ -28,7 +28,7 @@ test("reading tools stay on from page to page, and nothing overflows with them",
   await page.keyboard.press("Escape");
   await expect(page.locator("#access-panel")).toHaveCount(0);
   expect(await size()).toBeGreaterThan(before * 1.4);
-  for (const href of ["/", "/membership", "/learn/medications", "/learn/stool-chart", "/contact", "/sign-in", "/sign-in/new", "/sign-in/password?key=x", "/professionals/membership"]) {
+  for (const href of ["/", "/join", "/learn/medications", "/learn/stool-chart", "/contact", "/sign-in", "/sign-in/new", "/sign-in/password?key=x", "/professionals/membership"]) {
     await page.goto(href);
     await expect(page.locator("html"), href).toHaveAttribute("data-a-colours", "dark");
     expect(await page.evaluate(() => document.documentElement.scrollWidth), href).toBeLessThanOrEqual(320);
@@ -71,7 +71,7 @@ test("joining asks for an address only with the kit, and the endpoints refuse ba
 
   let sent: Record<string, unknown> = {};
   await page.route("**/api/join", (r) => ((sent = r.request().postDataJSON()), r.fulfill({ json: {} })));
-  await page.goto("/membership");
+  await page.goto("/join");
   const form = page.locator("#join");
   await form.getByLabel("Name", { exact: true }).fill("A");
   await form.getByLabel("Surname").fill("B");
@@ -125,15 +125,15 @@ test("scores add up, and an unanswered item is never taken as normal", () => {
 });
 
 test("a logged-in reader is offered the account, not joining or logging in", async ({ page, context }) => {
-  await page.goto("/membership");
+  await page.goto("/join");
   const nav = page.locator("#primary-nav .join-in");
   await expect(nav.getByRole("link", { name: "Become a member" })).toBeVisible();
   await expect(nav.getByRole("link", { name: "My account" })).toBeHidden();
   await context.addCookies([{ name: "ibd-in", value: "1", url: page.url() }]);
-  for (const href of ["/", "/membership"]) {
+  for (const href of ["/", "/join"]) {
     await page.goto(href);
     await expect(nav.getByRole("link", { name: "My account" }), href).toBeVisible();
-    await expect(page.locator('a[href="/membership"]:visible, a[href="/sign-in"]:visible'), href).toHaveCount(0);
+    await expect(page.locator('a[href="/join"]:visible, a[href="/sign-in"]:visible'), href).toHaveCount(0);
   }
   await expect(page.locator("form.join")).toBeHidden();
   // the mark is only a hint: whoever sees the log-in page is not logged in

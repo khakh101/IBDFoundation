@@ -20,7 +20,7 @@ export default async function SignInPage() {
       <div className="prose">
         <h2>Not a member yet?</h2>
         <p>
-          <Link href="/membership">Membership is free</Link> for people with IBD and those close to them. Doctors, nurses and other professionals can join as <Link href="/professionals/membership">professional members</Link>.
+          <Link href="/join">Membership is free</Link> for people with IBD and those close to them. Doctors, nurses and other professionals can join as <Link href="/professionals/membership">professional members</Link>.
         </p>
       </div>
     </article>

@@ -3,6 +3,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ask, merge, type Line, type Talk } from "@/lib/chat";
 import { ChatBox, ChatLines } from "./ChatLines";
 
+/** a forgotten tab is nobody at the desk: members would wait for it, and no email would go out */
+const AWAY = 10 * 60_000;
 const STATUS = { open: "Open", team: "For a founder", closed: "Closed" };
 
 export function ChatDesk() {
@@ -11,11 +13,15 @@ export function ChatDesk() {
   const [id, setId] = useState<string | null>(null);
   const [lost, setLost] = useState(false);
   const [old, setOld] = useState(false);
+  const [away, setAway] = useState(false);
+  const active = useRef(0);
   const at = useRef({ id: null as string | null, last: 0 });
 
   const look = useCallback(async () => {
     const { id, last } = at.current;
-    const n = await ask<{ list: Talk[]; lines: Line[] }>(`/api/chat/desk?${id ? `id=${id}&after=${last}` : ""}`);
+    const here = Date.now() - active.current < AWAY;
+    setAway(!here);
+    const n = await ask<{ list: Talk[]; lines: Line[] }>(`/api/chat/desk?here=${+here}${id ? `&id=${id}&after=${last}` : ""}`);
     setLost(!n);
     if (!n) return;
     setList(n.list);
@@ -28,13 +34,20 @@ export function ChatDesk() {
   }, []);
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
-    // it goes on in a hidden tab too, so that members see that somebody is here
+    const moved = () => (active.current = Date.now());
+    moved();
+    const signs = ["pointermove", "pointerdown", "keydown", "scroll"];
+    signs.forEach((s) => window.addEventListener(s, moved, { passive: true }));
+    // it goes on in a hidden tab too, so that the title shows who is waiting
     const round = async () => {
       await look();
-      timer = setTimeout(round, document.hidden ? 30000 : 5000);
+      timer = setTimeout(round, document.hidden ? 20000 : 3000);
     };
     void round();
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      signs.forEach((s) => window.removeEventListener(s, moved));
+    };
   }, [look]);
 
   const open = (to: string) => {
@@ -53,7 +66,7 @@ export function ChatDesk() {
 
   return (
     <>
-      <p role="status">{lost ? "No connection to the chat. Trying again." : list ? `${list.filter((t) => t.waiting).length} waiting for an answer. While this page is open, members see that a volunteer is here.` : "Opening."}</p>
+      <p role="status">{lost ? "No connection to the chat. Trying again." : list ? `${list.filter((t) => t.waiting).length} waiting for an answer. ${away ? "You have been away for ten minutes, so members are told that nobody is here." : "While you are on this page, members see that somebody is here."}` : "Opening."}</p>
       <div className="desk-chat">
         <div>
           <ul className="talks">

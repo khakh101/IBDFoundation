@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { LONGEST, type Line } from "@/lib/chat";
 
 const when = (at: string) => {
@@ -34,6 +34,7 @@ export function ChatLines({ lines, own, them }: { lines: Line[]; own: "member" |
 
 /** Enter sends, Shift and Enter starts a new line. */
 export function ChatBox({ label, send }: { label: string; send: (body: string) => Promise<string | null> }) {
+  const id = useId();
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [said, setSaid] = useState("");
@@ -48,10 +49,10 @@ export function ChatBox({ label, send }: { label: string; send: (body: string) =
   }
   return (
     <form className="chat-box" onSubmit={submit}>
-      <label className="sr-only" htmlFor="chat-say">
+      <label className="sr-only" htmlFor={id}>
         {label}
       </label>
-      <textarea id="chat-say" rows={2} maxLength={LONGEST} placeholder={label} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && (e.preventDefault(), void submit())} />
+      <textarea id={id} rows={2} maxLength={LONGEST} placeholder={label} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && (e.preventDefault(), void submit())} />
       <button className="btn j-go" disabled={busy || !text.trim()}>
         Send
       </button>

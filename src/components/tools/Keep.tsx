@@ -2,13 +2,14 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { keepMine, saveMine } from "@/app/members/keep";
+import { join, KEY as QUESTIONS, parse } from "@/journey/questions";
 import { items, withItem, type Item, type Kept, type Kind, type Rows } from "@/lib/keep";
 
 const KEY = "ibd-kept";
 const some = (r: Rows) => items(r).length > 0;
 
-/** The appointment planner's own list, which works without an account. */
-const QUESTIONS = "ibdQuestions";
+/** They have seen the question and want to decide later. */
+const LATER = "ibd-keep-later";
 type OldDay = { on: string; stools: number; blood: boolean; pain: number; tired: number; note: string };
 
 function readLocal(): Rows {
@@ -107,6 +108,7 @@ export function useKeep(account: Kept) {
         const fresh = items(local).flatMap((i) => {
           const has = now.current[i.kind]?.[i.key];
           // lists are joined; for the rest, what the account has stays
+          if (i.kind === "questions" && has !== undefined) return [{ ...i, data: join(parse(has), parse(i.data)) }];
           return has === undefined ? [i] : Array.isArray(has) && Array.isArray(i.data) ? [{ ...i, data: [...new Set([...has, ...i.data])].slice(0, 50) }] : [];
         });
         if (!(await send(fresh))) return;
@@ -119,25 +121,66 @@ export function useKeep(account: Kept) {
 }
 export type Keep = ReturnType<typeof useKeep>;
 
-export function KeepBar({ keep }: { keep: Keep }) {
-  const ask = useRef<HTMLDialogElement>(null);
+export function KeepBar({ keep, onlyAsk = false }: { keep: Keep; /** nothing to say once it is on */ onlyAsk?: boolean }) {
+  const [later, setLater] = useState(false);
   const { on, state } = keep;
+  useEffect(() => {
+    // only this browser knows
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setLater(!!localStorage.getItem(LATER));
+  }, []);
+  const decide = (wait: boolean) => {
+    setLater(wait);
+    try {
+      if (wait) localStorage.setItem(LATER, "1");
+      else localStorage.removeItem(LATER);
+    } catch {
+      /* it asks again next time */
+    }
+  };
+  if (onlyAsk && on && !keep.stray) return null;
+
+  if (!on && !later)
+    return (
+      <section className="keep keep-ask no-print" aria-labelledby="keep-t">
+        <h2 id="keep-t">Save your history to your account?</h2>
+        <p>Then you find it again whenever you log in, on any phone or computer. It covers your stool diary, weights, medicines and questions.</p>
+        <ul>
+          <li>Only you can see it on this site. Our team and volunteers cannot open it</li>
+          <li>These are details about your health, so we save them only if you agree</li>
+          <li>
+            You can take them out again at any time. More in our <Link href="/privacy">Privacy Policy</Link>
+          </li>
+        </ul>
+        <div className="home-actions">
+          <button type="button" className="btn j-go" disabled={state === "busy"} onClick={() => void keep.turnOn()}>
+            Yes, save my history
+          </button>
+          <button type="button" className="btn btn-member" onClick={() => decide(true)}>
+            Not now
+          </button>
+        </div>
+        <p role="status">{state === "failed" ? "That did not work. Nothing is lost: please try again." : state === "busy" ? "Saving…" : ""}</p>
+      </section>
+    );
   return (
     <div className="keep no-print" data-on={on || undefined}>
       <p role="status">
         {state === "failed" ? <strong>That did not reach your account. </strong> : on ? <strong>{state === "busy" ? "Saving… " : "Saved to your account. "}</strong> : <strong>Only in this browser so far. </strong>}
-        {on ? "You have it on every device you log in on." : "Save it to your account and you will not lose it."}
+        {on ? "You have it on every device you log in on, and only you can see it here." : "You will not find it on another device."}
       </p>
       {state === "failed" && on ? (
         <button type="button" className="btn j-go" onClick={keep.again}>
           Try again
         </button>
       ) : on ? (
-        <button type="button" className="linklike" onClick={() => window.confirm("Take your diary, weights and medicines out of your account? They stay in this browser only.") && void keep.turnOff()}>
-          Remove from my account
-        </button>
+        !onlyAsk && (
+          <button type="button" className="linklike" onClick={() => window.confirm("Take your diary, weights, medicines and questions out of your account? They stay in this browser only.") && void keep.turnOff()}>
+            Remove from my account
+          </button>
+        )
       ) : (
-        <button type="button" className="btn j-go" onClick={() => ask.current?.showModal()}>
+        <button type="button" className="btn j-go" onClick={() => decide(false)}>
           Save to my account
         </button>
       )}
@@ -152,24 +195,11 @@ export function KeepBar({ keep }: { keep: Keep }) {
           </button>
         </p>
       )}
-      <dialog ref={ask} className="ask-pop" aria-labelledby="keep-t">
-        <h2 id="keep-t">Save to my account</h2>
-        <p>This covers your stool diary, weights, medicines and questions. They are details about your health, so we ask first.</p>
-        <ul>
-          <li>We keep them only to show them to you</li>
-          <li>Our team and volunteers cannot open them on this site</li>
-          <li>You can remove them at any time</li>
-        </ul>
-        <p>
-          <Link href="/privacy">Privacy Policy</Link>
-        </p>
-        <form method="dialog" className="home-actions">
-          <button className="btn j-go" onClick={() => void keep.turnOn()}>
-            I agree, save them
-          </button>
-          <button className="btn btn-member">Not now</button>
-        </form>
-      </dialog>
     </div>
   );
+}
+
+/** The same question on the account page, before anything has been noted. */
+export function KeepHistory({ kept }: { kept: Kept }) {
+  return <KeepBar keep={useKeep(kept)} onlyAsk />;
 }

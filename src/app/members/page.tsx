@@ -8,7 +8,9 @@ import { MemberCard } from "@/components/MemberCard";
 import { day, daysUntil, endless } from "@/lib/members";
 import { account } from "@/lib/pro";
 import { wallets } from "@/lib/wallet";
+import { KeepHistory } from "@/components/tools/Keep";
 import { renew } from "./actions";
+import { mySaves } from "./keep";
 
 export const metadata: Metadata = { title: "My account", robots: { index: false } };
 
@@ -18,6 +20,7 @@ export default async function Members() {
   const { member: m, until, staff } = me;
   if (!m && staff) redirect("/staff");
   if (!m && until) redirect("/professionals/library");
+  const kept = m && (await mySaves());
   const left = m ? daysUntil(m.renews_on) : 0;
 
   return (
@@ -48,6 +51,8 @@ export default async function Members() {
 
           {m.reason === "ibd" && left >= 0 && <MemberCard name={`${m.first_name} ${m.last_name}`} until={endless(m.renews_on) ? null : day(m.renews_on)} wallet={wallets()} />}
 
+          {kept && <KeepHistory kept={kept} />}
+
           <h2>Tools</h2>
           <ul className="pro-list">
             <Tile href="/members/medicines" title="How to take my medicines" text="Milk, meals, missed doses, and what not to mix." />
@@ -55,7 +60,7 @@ export default async function Members() {
             <Tile href="/members/diary" title="Stool diary" text="A calendar of your days: how often, which type, blood, pain." />
             <Tile href="/members/bmi" title="BMI and weight tracker" text="See how your weight changes, and when to tell your team." />
             <Tile href="/members/chat" title="Live chat" text="Write to our volunteers." />
-            <Tile href="/members/questions" title="My questions" text="Your list for the next appointment." />
+            <Tile href="/members/questions" title="My questions" text="What you want to ask your doctor or IBD nurse, and what they said." />
             <Tile href="/learn/stool-chart" title="Stool chart" text="The seven types, drawn." />
             <Tile href="/support/appointment-planner" title="Appointment planner" text="Ideas for what to ask, by situation." />
             <Tile href="/support/letter-of-support" title="Letter of support" text="For a Blue Badge, PIP, work or school." />

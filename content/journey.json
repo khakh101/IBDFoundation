@@ -1,5 +1,5 @@
 {
-  "_note": "DRAFT, not medically reviewed. status: 'needs-review' until a named medical reviewer signs off, then 'reviewed'. source: null means no source has been found yet. Lengths are typical figures and vary a lot between people and between textbooks.",
+  "_note": "DRAFT, not medically reviewed. status: 'needs-review' until a named medical reviewer signs off, then 'reviewed'. source: null means no source has been found yet. Lengths are typical figures and vary a lot between people and between textbooks. An answer's source is one of our own pages, whose header lists the sources.",
   "sources": {
     "statpearls-small-bowel": {
       "title": "Physiology, Small Bowel (StatPearls)",
@@ -67,7 +67,14 @@
         "source": "statpearls-crohns",
         "status": "needs-review"
       },
-      "question": "Which parts of my gut are affected?"
+      "question": "Which parts of my gut are affected?",
+      "answer": {
+        "text": "Your colonoscopy and scan reports name the parts. Crohn's can appear anywhere from mouth to bottom. Ulcerative colitis and microscopic colitis stay in the large bowel.",
+        "href": "/learn/tests-diagnosis",
+        "label": "Tests & diagnosis",
+        "source": "/learn/tests-diagnosis",
+        "status": "needs-review"
+      }
     },
     {
       "id": "jejunum",
@@ -85,7 +92,14 @@
         "source": null,
         "status": "needs-review"
       },
-      "question": "Should my vitamin and iron levels be checked?"
+      "question": "Should my vitamin and iron levels be checked?",
+      "answer": {
+        "text": "It is worth asking. People with IBD can run low on iron, vitamin B12, vitamin D and folate. Have a blood test before you buy supplements.",
+        "href": "/support/supplements",
+        "label": "Vitamins and supplements",
+        "source": "/support/supplements",
+        "status": "needs-review"
+      }
     },
     {
       "id": "ileum",
@@ -103,7 +117,14 @@
         "source": "msd-compare",
         "status": "needs-review"
       },
-      "question": "How will we check my small bowel?"
+      "question": "How will we check my small bowel?",
+      "answer": {
+        "text": "Often with an MRI or ultrasound scan, which show parts the colonoscopy camera cannot reach. Neither uses X-rays. Sometimes you swallow a camera in a capsule, but not if you may have a narrowing.",
+        "href": "/learn/tests-diagnosis",
+        "label": "Tests & diagnosis",
+        "source": "/learn/tests-diagnosis",
+        "status": "needs-review"
+      }
     },
     {
       "id": "terminal-ileum",
@@ -121,7 +142,14 @@
         "source": "statpearls-crohns",
         "status": "needs-review"
       },
-      "question": "Do I need my vitamin B12 checked?"
+      "question": "Do I need my vitamin B12 checked?",
+      "answer": {
+        "text": "Ask for a check if this part is inflamed or has been removed, because B12 is absorbed here. Pins and needles, a sore tongue and forgetfulness can be signs that it is low.",
+        "href": "/support/supplements",
+        "label": "Vitamins and supplements",
+        "source": "/support/supplements",
+        "status": "needs-review"
+      }
     },
     {
       "id": "caecum",
@@ -139,7 +167,14 @@
         "source": null,
         "status": "needs-review"
       },
-      "question": "What will my colonoscopy look at?"
+      "question": "What will my colonoscopy look at?",
+      "answer": {
+        "text": "All of the colon, and often the last part of the small bowel too. Before it you follow a special diet and drink a strong laxative. You can ask for sedation.",
+        "href": "/learn/tests-diagnosis",
+        "label": "Tests & diagnosis",
+        "source": "/learn/tests-diagnosis",
+        "status": "needs-review"
+      }
     },
     {
       "id": "ascending",
@@ -157,7 +192,14 @@
         "source": null,
         "status": "needs-review"
       },
-      "question": "How do I stay hydrated during a flare?"
+      "question": "How do I stay hydrated during a flare?",
+      "answer": {
+        "text": "Drink through the day. During bad diarrhoea, rehydration sachets from a pharmacy are better than plain water. Dizziness, very little pee or confusion can mean dehydration: call NHS 111.",
+        "href": "/support/food-nutrition",
+        "label": "Food & nutrition",
+        "source": "/support/food-nutrition",
+        "status": "needs-review"
+      }
     },
     {
       "id": "transverse",
@@ -175,7 +217,14 @@
         "source": null,
         "status": "needs-review"
       },
-      "question": "Is there anything I should change in my diet?"
+      "question": "Is there anything I should change in my diet?",
+      "answer": {
+        "text": "No food has been shown to cause or cure IBD. Eat as varied a diet as you can. If your list of safe foods keeps getting shorter, or you have a narrowing, ask for a dietitian.",
+        "href": "/support/food-nutrition",
+        "label": "Food & nutrition",
+        "source": "/support/food-nutrition",
+        "status": "needs-review"
+      }
     },
     {
       "id": "descending",
@@ -193,7 +242,14 @@
         "source": null,
         "status": "needs-review"
       },
-      "question": "How far does my colitis extend?"
+      "question": "How far does my colitis extend?",
+      "answer": {
+        "text": "Your report may say proctitis, which is the rectum only, or left-sided colitis, up to the bend near the spleen. It can also reach further. Treatment depends partly on this.",
+        "href": "/learn/ulcerative-colitis",
+        "label": "Ulcerative colitis",
+        "source": "/learn/ulcerative-colitis",
+        "status": "needs-review"
+      }
     },
     {
       "id": "sigmoid",
@@ -211,7 +267,14 @@
         "source": null,
         "status": "needs-review"
       },
-      "question": "Which symptoms mean I should call you straight away?"
+      "question": "Which symptoms mean I should call you straight away?",
+      "answer": {
+        "text": "Do not wait with six or more bloody poos a day and a fever or racing heart, with heavy bleeding, severe pain, or a hard, swollen tummy. Call 999 in an emergency, or NHS 111 for urgent advice.",
+        "href": "/urgent-help",
+        "label": "Urgent help",
+        "source": "/urgent-help",
+        "status": "needs-review"
+      }
     },
     {
       "id": "rectum",
@@ -229,7 +292,14 @@
         "source": "ccf-uc",
         "status": "needs-review"
       },
-      "question": "What are my options for easing urgency?"
+      "question": "What are my options for easing urgency?",
+      "answer": {
+        "text": "Treating the inflammation. For colitis low down, a suppository or enema works better than tablets alone. A radar key and a toilet card can make going out easier meanwhile.",
+        "href": "/learn/medications",
+        "label": "Medications explained",
+        "source": "/learn/medications",
+        "status": "needs-review"
+      }
     }
   ],
   "compare": {
@@ -279,13 +349,13 @@
     }
   },
   "words": {
-    "title": "Understand your gut, one step at a time",
+    "title": "See your gut from the inside",
     "lead": "Free, independent education for people living with Crohn's disease, ulcerative colitis and microscopic colitis, and the people who care for them.",
     "start": "Start the journey",
     "find": "Find what I need",
-    "compareTitle": "Three conditions, one gut",
+    "compareTitle": "A healthy bowel, and what IBD changes",
     "closing": "You know the way now.",
-    "closing2": "You do not have to travel it alone.",
+    "closing2": "You do not have to travel it alone. Take your questions to your next appointment.",
     "lengths": "Lengths are typical. Yours may be shorter or longer.",
     "disclaimer": "This journey is for learning. It is simplified, it is not medical advice, and your own bowel will not look exactly like this."
   }

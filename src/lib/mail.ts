@@ -4,13 +4,12 @@ import nodemailer from "nodemailer";
 /** Links in emails go to the public site, whatever address the request came in on. */
 export const SITE = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "localhost:3000"}`;
 
-export type Letter = { subject: string; lines: string[]; link?: { label: string; path: string } };
+export type Letter = { subject: string; lines: string[]; link?: { label: string; path: string }; /** why they get it, where it is not a form */ end?: string };
 
 const escape = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** The same letter as plain text and as a simple page. */
-export function write({ lines, link }: Letter) {
-  const end = "You get this email because this address was entered on our website. If that was not you, please tell us on our contact page.";
+export function write({ lines, link, end = "You get this email because this address was entered on our website. If that was not you, please tell us on our contact page." }: Letter) {
   const url = link && SITE + link.path;
   return {
     text: [...lines, ...(link ? [`${link.label}: ${url}`] : []), "IBD Foundation", `${end} ${SITE}/contact`].join("\n\n"),

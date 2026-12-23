@@ -44,10 +44,23 @@ test("saved questions survive a reload, reach the planner, and can be cleared an
   await expect(page.locator(".j-bar [data-nb-count]")).toHaveText("1");
   await page.goto("/support/appointment-planner");
   await expect(page.locator("[data-nb-undo]")).toBeHidden();
-  await expect(page.locator("[data-nb-list] li")).toHaveText([new RegExp(q.slice(0, 20).replace(/[?.]/g, "."))]);
+  await expect(page.locator("[data-nb-list] li strong")).toHaveText([q]);
+  await page.locator("[data-nb-list] summary").click();
+  await expect(page.locator("[data-nb-list] details")).toContainText(data.stops[0].answer.text);
   await page.getByRole("textbox", { name: "Write your own question" }).fill("My own <b>question</b>");
+  await page.getByLabel("Who for").selectOption("nurse");
   await page.getByRole("button", { name: "Add", exact: true }).click();
-  await expect(page.locator("[data-nb-list] li span").last()).toHaveText("My own <b>question</b>");
+  await expect(page.locator("[data-nb-list] li strong").last()).toHaveText("My own <b>question</b>");
+  await expect(page.locator("[data-nb-list] li small")).toHaveText("For: IBD nurse");
+  await page.locator("[data-nb-list] textarea").last().fill("Call the helpline");
+  await page.locator("[data-nb-list] textarea").last().blur();
+  await page.reload();
+  await expect(page.locator("[data-nb-list] textarea").last()).toHaveValue("Call the helpline");
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator("[data-nb-list] .nb-lines").last()).toBeVisible();
+  await expect(page.locator("[data-nb-list] .nb-lines").last()).toHaveText("Call the helpline");
+  await expect(page.locator(".nb form")).toBeHidden();
+  await page.emulateMedia({ media: "screen" });
   await page.getByRole("button", { name: "Clear all" }).click();
   await expect(page.locator("[data-nb-list] li")).toHaveCount(0);
   expect(await page.evaluate(() => localStorage.getItem("ibdQuestions"))).toBeNull();
@@ -55,9 +68,26 @@ test("saved questions survive a reload, reach the planner, and can be cleared an
   await expect(page.locator("[data-nb-list] li")).toHaveCount(2);
 });
 
+test("every question on the journey has an answer, and an old list still opens", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.addInitScript(() => localStorage.setItem("ibdQuestions", JSON.stringify(["An old question"])));
+  await page.goto("/");
+  await page.locator('.j-rail a[data-to="rectum"]').evaluate((a: HTMLElement) => a.click());
+  await page.locator("#stop-rectum .j-ask summary").click();
+  await expect(page.locator("#stop-rectum .j-ask")).toContainText(data.stops[9].answer.text);
+  await page.getByRole("button", { name: /^My questions/ }).first().click();
+  await expect(page.locator("dialog [data-nb-list] strong")).toHaveText(["An old question"]);
+  // on paper it is one page, not the whole journey
+  await page.evaluate(() => document.documentElement.classList.add("print-notebook"));
+  const pdf = (await page.pdf({ format: "A4" })).toString("latin1");
+  expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(1);
+});
+
 test("the comparison changes with the choice", async ({ page }) => {
   await page.goto("/");
   await page.locator("#stop-compare").scrollIntoViewIfNeeded();
+  await expect(page.locator('input[name="j-mode"][value="healthy"]')).toBeChecked();
+  await expect(page.locator(".j-text-healthy")).toBeVisible();
   await page.locator('input[name="j-mode"][value="uc"]').check();
   await expect(page.locator(".j-text-uc")).toBeVisible();
   await expect(page.locator(".j-text-crohns")).toBeHidden();

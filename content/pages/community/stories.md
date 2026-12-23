@@ -4,7 +4,7 @@ lead: "Most people have never heard anyone talk about IBD out loud. You could be
 form: story
 related:
   - /community/events
-  - /membership
+  - /join
   - /community/finding-people
 ---
 

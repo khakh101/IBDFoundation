@@ -62,7 +62,7 @@ test("weight change looks back six months, not further", () => {
 test("the stool chart shows seven types, and the patient page every benefit", async ({ page }) => {
   await page.goto("/learn/stool-chart");
   await expect(page.locator(".stool-chart li")).toHaveCount(7);
-  await page.goto("/membership");
+  await page.goto("/join");
   for (const b of ["Radar key", "Stool diary", "BMI and weight tracker", "Live chat", "Card on your phone"]) await expect(page.locator(".kit h3", { hasText: b })).toBeVisible();
 });
 
@@ -75,4 +75,36 @@ test("chat, wallet and newsletter links refuse strangers", async ({ page, reques
   expect((await request.post("/api/newsletter/stop?do=stop&who=YUBiLmNv&key=x")).status()).toBe(400);
   await page.goto("/newsletter?do=stop&who=YUBiLmNv&key=x");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("This link did not work");
+});
+
+test("the chat at the side opens for members, tells them when nobody is there, and leaves others alone", async ({ page, context }) => {
+  let peek: object = { member: true, unread: 2, talking: true, waiting: null };
+  let told = false;
+  const lines: object[] = [];
+  await page.route("**/api/chat?*", (r) => r.fulfill({ json: r.request().url().includes("peek") ? peek : { status: "open", online: false, told, lines } }));
+  await page.route("**/api/chat", (r) => {
+    told = true;
+    lines.push({ id: 1, mine: true, name: "", body: r.request().postDataJSON().body, at: new Date().toISOString() });
+    return r.fulfill({ json: { said: "ok", told } });
+  });
+  await page.goto("/learn/surgery");
+  await expect(page.locator(".access-btn")).toBeVisible();
+  await expect(page.locator(".chat-btn")).toHaveCount(0);
+  await context.addCookies([{ name: "ibd-in", value: "1", url: new URL("/", page.url()).href }]);
+  await page.reload();
+  await expect(page.locator(".chat-btn")).toContainText("2 new");
+  await page.locator(".chat-btn").click();
+  const pop = page.getByRole("region", { name: "Live chat" });
+  await expect(pop).toContainText("Nobody is here right now");
+  await pop.getByRole("textbox").fill("Hello");
+  await page.keyboard.press("Enter");
+  await expect(pop.locator(".chat-lines")).toContainText("Hello");
+  await expect(pop).toContainText("We have emailed our team");
+  await page.keyboard.press("Escape");
+  await expect(pop).toHaveCount(0);
+  await expect(page.locator(".chat-btn")).toBeFocused();
+  peek = { member: false, unread: 0, talking: false, waiting: 3 };
+  await page.goto("/");
+  await expect(page.locator(".chat-btn")).toHaveAttribute("href", "/staff?show=chat");
+  await expect(page.locator(".chat-btn")).toContainText("3 waiting");
 });

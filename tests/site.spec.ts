@@ -176,6 +176,6 @@ test("the professional library is closed to everyone who is not signed in", asyn
 });
 
 test("old addresses still lead somewhere", async ({ request }) => {
-  for (const p of ["/support/help-center", "/support/communities", "/support/caregivers-family", "/support/patient-stories", "/professionals/clinical-guidance"]) expect((await request.get(p)).status(), p).toBe(200);
+  for (const p of ["/membership", "/support/help-center", "/support/communities", "/support/caregivers-family", "/support/patient-stories", "/professionals/clinical-guidance"]) expect((await request.get(p)).status(), p).toBe(200);
   expect((await request.get("/no/such/page")).status()).toBe(404);
 });

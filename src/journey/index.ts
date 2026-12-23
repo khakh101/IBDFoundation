@@ -2,7 +2,7 @@
 // work in the Next.js app and in a WordPress theme (npm run build:journey bundles it).
 import type { createModel, Look } from "./model";
 import { calmMotion } from "./motion";
-import { mountNotebook } from "./notebook";
+import { mountNotebook, type Account } from "./notebook";
 import { buildTimeline, colitisStart, sample, settled, type State, type Timeline } from "./timeline";
 
 type Mode = "healthy" | "crohns" | "uc" | "mc";
@@ -14,6 +14,8 @@ export type JourneyOptions = {
   stills?: string;
   /** use the still pictures even where 3D would work */
   noWebGL?: boolean;
+  /** opens the question list of a logged-in member */
+  account?: () => Promise<Account | null>;
 };
 
 export function mountJourney(root: HTMLElement, options: JourneyOptions = {}) {
@@ -40,14 +42,14 @@ export function mountJourney(root: HTMLElement, options: JourneyOptions = {}) {
   const low = (nav.hardwareConcurrency ?? 8) <= 4 || (nav.deviceMemory ?? 8) <= 3;
   const flat = options.noWebGL || nav.connection?.saveData || !canTry3D();
 
-  const notebook = mountNotebook(root);
+  const notebook = mountNotebook(root, options.account);
   let model: ReturnType<typeof createModel> | null = null;
   let tl: Timeline;
   let state: State;
   let frame = { x: 0, y: 0, width: 1, height: 1 };
   let mark = frame;
-  let mode: Mode = "crohns";
-  const look: Look = { crohns: 1, uc: 0, extent: colitisStart(0.45), spin: 0, time: 0, still: motion.matches };
+  let mode: Mode = "healthy";
+  const look: Look = { crohns: 0, uc: 0, extent: colitisStart(0.45), spin: 0, time: 0, still: motion.matches };
   let paused = false;
   let dirty = true;
   let visible = false;

@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
   // addresses that moved
   async redirects() {
     return [
+      ["/membership", "/join"],
       ["/support/help-center", "/support/help-centre"],
       ["/support/caregivers-family", "/support/carers-family"],
       ["/support/communities", "/community/finding-people"],

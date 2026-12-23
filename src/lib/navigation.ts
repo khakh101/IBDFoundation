@@ -7,7 +7,7 @@ export const MENU: NavGroup[] = data.menu;
 export const LEGAL: NavLink[] = data.legal;
 
 /** Links that make no sense once somebody is logged in. */
-export const outsideOnly = (l: NavLink) => (["/membership", "/sign-in"].includes(l.href) ? "when-out" : undefined);
+export const outsideOnly = (l: NavLink) => (["/join", "/sign-in"].includes(l.href) ? "when-out" : undefined);
 
 /** Every page the site links to; its text is content/pages/<address>.md. */
 const ROUTES = ["/professionals/library", "/professionals/sign-in"]; // these have code of their own

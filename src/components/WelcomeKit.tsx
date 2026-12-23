@@ -35,7 +35,7 @@ const ONLINE: Item[] = [
   { name: "Stool diary", text: "Tap a day in the calendar and note each visit. See your month at a glance, and print it.", art: "diary" },
   { name: "BMI and weight tracker", text: "Save your weight and see how much you have lost or gained, and when to tell your team.", art: "weight" },
   { name: "Foods and vitamins", text: "Iron, B12, vitamin D and more: where to find them.", art: "food" },
-  { name: "Live chat", text: "Write to our volunteers. If nobody is there, your message waits for them.", art: "chat" },
+  { name: "Live chat", text: "Write to our volunteers. If nobody is there, we email you when there is an answer.", art: "chat" },
   { name: "Card on your phone", text: "Your toilet card in one tap, if you have IBD.", art: "phone" },
   { name: "Appointment planner", text: "Your questions in one list, ready for the day.", art: "planner" },
   { name: "Letter of support", text: "For a Blue Badge, PIP, work or school.", art: "letter" },

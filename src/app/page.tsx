@@ -93,7 +93,7 @@ export default function Home() {
         <h2 id="inv-t">{involved.title}</h2>
         <p>{involved.text}</p>
         <div className="home-actions">
-          <Link className="btn btn-member when-out" href="/membership">
+          <Link className="btn btn-member when-out" href="/join">
             Become a Member
           </Link>
           <Link className="btn btn-member" href="/community/events">

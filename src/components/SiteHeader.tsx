@@ -171,7 +171,7 @@ export function SiteHeader() {
 
               <div className="actions">
                 <div className="join-in">
-                  <Link className="when-out" href="/membership" onClick={leave}>
+                  <Link className="when-out" href="/join" onClick={leave}>
                     Become a member
                   </Link>
                   <Link className="when-out" href="/sign-in" prefetch={false} onClick={leave}>

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { accountQuestions } from "@/lib/my-questions";
 
 export function JourneyMount() {
   const ref = useRef<HTMLSpanElement>(null);
@@ -8,7 +9,7 @@ export function JourneyMount() {
     let gone = false;
     const root = ref.current!.closest<HTMLElement>(".journey")!;
     import("@/journey").then(({ mountJourney }) => {
-      if (!gone) handle = mountJourney(root);
+      if (!gone) handle = mountJourney(root, { account: accountQuestions });
     });
     return () => {
       gone = true;

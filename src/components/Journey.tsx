@@ -1,4 +1,5 @@
 // The journey's HTML: a readable article on its own. JourneyMount adds the 3D model and controls.
+import Link from "next/link";
 import data from "../../content/journey.json";
 import { DraftNote } from "./DraftNote";
 import { JourneyMount } from "./JourneyMount";
@@ -93,16 +94,20 @@ export function Journey() {
                 <h2 id={`t-${s.id}`}>{s.name}</h2>
                 <p className="j-plain">{s.plain}</p>
                 <p className="j-does">{s.does.text}</p>
-                <details>
+                <details name={`more-${s.id}`}>
                   <summary>What IBD can do here</summary>
                   <p>{s.ibd.text}</p>
                 </details>
-                <div className="j-ask">
-                  <p>&ldquo;{s.question}&rdquo;</p>
-                  <button type="button" className="j-save" data-ask={s.question}>
-                    Save this question
-                  </button>
-                </div>
+                <details name={`more-${s.id}`} className="j-ask">
+                  <summary>{s.question}</summary>
+                  <p>{s.answer.text}</p>
+                  <p>
+                    <Link href={s.answer.href}>Read more: {s.answer.label}</Link>
+                  </p>
+                </details>
+                <button type="button" className="j-save" data-ask={s.question}>
+                  Add to my questions
+                </button>
                 <DraftNote />
               </article>
             </Scene>,
@@ -118,8 +123,10 @@ export function Journey() {
         })}
 
         <Scene id="compare" h={180}>
-          <div className="j-card j-compare" data-j-compare="" data-mode="crohns" data-type="inflamed">
-            <h2 id="t-compare">{W.compareTitle}</h2>
+          <div className="j-card j-compare" data-j-compare="" data-mode="healthy" data-type="inflamed">
+            <h2 id="t-compare" className="sr-only">
+              {W.compareTitle}
+            </h2>
             <fieldset className="j-modes">
               <legend className="sr-only">Show on the model</legend>
               {[
@@ -129,7 +136,7 @@ export function Journey() {
                 ["mc", "Microscopic colitis"],
               ].map(([v, label]) => (
                 <label key={v}>
-                  <input type="radio" name="j-mode" value={v} defaultChecked={v === "crohns"} />
+                  <input type="radio" name="j-mode" value={v} defaultChecked={v === "healthy"} />
                   <span>{label}</span>
                 </label>
               ))}
@@ -175,6 +182,14 @@ export function Journey() {
           <div className="j-open j-close">
             <h2 id="t-home">{W.closing}</h2>
             <p>{W.closing2}</p>
+            <div className="home-actions">
+              <button type="button" className="btn j-go" data-nb-open="">
+                My questions
+              </button>
+              <Link className="btn btn-member" href="/support/appointment-planner">
+                Ideas for questions
+              </Link>
+            </div>
           </div>
         </Scene>
       </div>
