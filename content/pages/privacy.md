@@ -36,7 +36,8 @@ To stop automated messages, our forms count how often they are used. For this we
 
 ## Who processes data for us
 
-- **Supabase** stores memberships, form entries and the professional library, in Ireland, and sends the email you need to choose a password
+- **Supabase** stores memberships, form entries and the professional library, in Ireland, and runs the login
+- **Resend** delivers our emails: the link to choose a password, confirmations that a form reached us, and the newsletter. It receives your email address and the text of the email. Resend stores this in the United States. Your health notes and chats are never sent by email
 - **Vercel** delivers the website and keeps short-lived technical logs, which can include internet addresses
 
 Our live chat is our own. No other company runs it.
