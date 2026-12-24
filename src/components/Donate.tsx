@@ -130,12 +130,9 @@ export function Donate({ preview, giftAidOn }: { preview: boolean; giftAidOn: bo
           {data.bigger.map((b) => {
             const g: Gift = { ...NONE, ...b.give };
             return (
-              <span key={b.label} className="gv-big">
-                <button type="button" onClick={() => change(g)}>
-                  {b.label} <b>{pounds(total(g))}</b>
-                </button>
-                {g.kit > 0 && <InKit />}
-              </span>
+              <button key={b.label} type="button" onClick={() => change(g)}>
+                {b.label} <b>{pounds(total(g))}</b>
+              </button>
             );
           })}
         </div>

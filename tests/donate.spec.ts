@@ -36,8 +36,9 @@ test("a gift can be put together, and the live page neither takes money nor prom
 test("the i beside a kit says what is in it, by mouse, by key and by tap", async ({ page, browser }) => {
   await page.goto("/donate");
   const icons = page.getByRole("button", { name: "What is in an IBD kit" });
-  await expect(icons).toHaveCount(2);
-  for (const n of [0, 1]) {
+  await expect(icons).toHaveCount(1);
+  {
+    const n = 0;
     const list = page.locator(".gv-in").nth(n);
     await expect(list).toBeHidden();
     await icons.nth(n).hover();
@@ -59,7 +60,8 @@ test("the i beside a kit says what is in it, by mouse, by key and by tap", async
 
   const phone = await (await browser.newContext({ viewport: { width: 320, height: 640 }, hasTouch: true, isMobile: true, baseURL: "http://localhost:3200", storageState: { cookies: [], origins: [{ origin: "http://localhost:3200", localStorage: [{ name: "ibd-cookies", value: "{\"at\":9999999999999}" }] }] } })).newPage();
   await phone.goto("/donate");
-  for (const n of [0, 1]) {
+  {
+    const n = 0;
     await phone.locator(".gv-info button").nth(n).tap();
     const box = (await phone.locator(".gv-in").nth(n).boundingBox())!;
     expect(box.x).toBeGreaterThanOrEqual(0);

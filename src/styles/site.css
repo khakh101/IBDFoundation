@@ -981,9 +981,8 @@ body:has(.journey[data-at]:not([data-at="opening"],[data-at="home"])) .chat-word
 .gv-count [aria-disabled="true"]{opacity:.35;cursor:default}
 .gv-count output{font:700 1.4rem var(--font-head);color:var(--navy)}
 .gv-bigger{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.gv-big{position:relative;display:inline-flex;align-items:center}
-.gv-big>button{min-height:46px;padding:6px 18px;border:2px solid var(--navy);border-radius:99px;background:#fff;color:var(--navy);font:600 .98rem var(--font-body);cursor:pointer}
-.gv-big>button:hover{background:var(--navy);color:#fff}
+.gv-bigger button{min-height:46px;padding:6px 18px;border:2px solid var(--navy);border-radius:99px;background:#fff;color:var(--navy);font:600 .98rem var(--font-body);cursor:pointer}
+.gv-bigger button:hover{background:var(--navy);color:#fff}
 .gv-info>button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
 .gv-info i{display:grid;place-items:center;width:24px;height:24px;border:2px solid var(--navy);border-radius:50%;background:#fff;color:var(--navy);font:700 .95rem/1 var(--font-head)}
 .gv-info>button:is(:hover,[aria-expanded="true"]) i{background:var(--navy);color:#fff}
@@ -994,7 +993,6 @@ body:has(.journey[data-at]:not([data-at="opening"],[data-at="home"])) .chat-word
 .gv-in span::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:7px;height:7px;border-radius:50%;background:var(--coral)}
 .gv-in[data-up]{top:auto;bottom:100%}
 .gv-name .gv-in{inset-inline-start:-10px;width:300px}
-.gv-big .gv-in{inset-inline-start:0;width:min(320px,calc(100vw - 40px))}
 .gv-own{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:4px 20px;align-items:center;padding:20px 24px;background:#fff;border:2px dashed var(--coral);border-radius:22px}
 .gv-own label{font:700 1.25rem/1.25 var(--font-head);color:var(--navy);align-self:end}
 .gv-own>p{grid-column:1;font-size:.93rem;align-self:start}
