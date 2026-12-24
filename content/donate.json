@@ -4,11 +4,21 @@
   "charity": "IBD Foundation",
   "items": {
     "key": { "art": "key", "price": 5, "title": "Sponsor a key", "one": "radar key", "many": "radar keys", "text": "Opens locked accessible toilets across the UK, so that somebody can leave the house without fear." },
-    "kit": { "art": "packs", "price": 15, "title": "Sponsor a kit", "one": "welcome kit", "many": "welcome kits", "text": "The parcel a new member gets by post, with a booklet, a radar key, a lanyard and a pin." },
+    "kit": { "art": "packs", "price": 15, "title": "Sponsor a kit", "one": "IBD kit", "many": "IBD kits", "text": "The parcel a new member gets by post, to make days out and appointments easier." },
     "server": { "art": "server", "price": 20, "title": "Sponsor our servers", "one": "month of our servers", "many": "months of our servers", "text": "Keeps our pages, the members' area and the live chat running for a month, free for everyone." }
   },
+  "kit": {
+    "title": "What is in an IBD kit",
+    "list": [
+      "A booklet with the essentials: the condition, medicines, danger signs and who to call",
+      "A toilet card, for members who have IBD",
+      "A radar key for locked accessible toilets",
+      "A lanyard for the card or key",
+      "A pin"
+    ]
+  },
   "bigger": [
-    { "label": "Ten welcome kits", "give": { "kit": 10 } },
+    { "label": "Ten IBD kits", "give": { "kit": 10 } },
     { "label": "A year of our servers", "give": { "server": 12 } }
   ]
 }

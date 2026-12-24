@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import data from "../../content/donate.json";
 import { aYear, giftAid, inWords, ITEMS, MOST, NONE, pounds, share, THINGS, total, type Gift, type Often, type Thing } from "@/lib/giving";
 import { Art, type ArtName } from "./KitArt";
@@ -106,7 +106,10 @@ export function Donate({ preview, giftAidOn }: { preview: boolean; giftAidOn: bo
             return (
               <li key={t} data-on={gift[t] > 0 || undefined}>
                 <Art name={i.art as ArtName} />
-                <h3>{i.title}</h3>
+                <div className="gv-name">
+                  <h3>{i.title}</h3>
+                  {t === "kit" && <InKit />}
+                </div>
                 <p className="gv-price">{pounds(i.price)}</p>
                 <p>{i.text}</p>
                 <div className="gv-count" role="group" aria-label={i.title}>
@@ -127,9 +130,12 @@ export function Donate({ preview, giftAidOn }: { preview: boolean; giftAidOn: bo
           {data.bigger.map((b) => {
             const g: Gift = { ...NONE, ...b.give };
             return (
-              <button key={b.label} type="button" onClick={() => change(g)}>
-                {b.label} <b>{pounds(total(g))}</b>
-              </button>
+              <span key={b.label} className="gv-big">
+                <button type="button" onClick={() => change(g)}>
+                  {b.label} <b>{pounds(total(g))}</b>
+                </button>
+                {g.kit > 0 && <InKit />}
+              </span>
             );
           })}
         </div>
@@ -186,6 +192,54 @@ export function Donate({ preview, giftAidOn }: { preview: boolean; giftAidOn: bo
         )}
       </div>
     </form>
+  );
+}
+
+/** The i beside a kit. It opens under a mouse, and by a tap or a key for everyone else. */
+function InKit() {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const box = useRef<HTMLSpanElement>(null);
+  const later = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => {
+    if (!open) return;
+    // upwards when the list would leave the screen below and there is room above
+    const list = box.current!.querySelector<HTMLElement>(".gv-in")!;
+    list.removeAttribute("data-up");
+    const at = box.current!.getBoundingClientRect();
+    if (at.bottom + list.offsetHeight > innerHeight && at.top - list.offsetHeight > document.querySelector(".site-top")!.getBoundingClientRect().bottom) list.setAttribute("data-up", "");
+    const out = (e: Event) => !box.current?.contains(e.target as Node) && setOpen(false);
+    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", out);
+    document.addEventListener("focusin", out);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", out);
+      document.removeEventListener("focusin", out);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [open]);
+  useEffect(() => () => clearTimeout(later.current), []);
+  const hover = (on: boolean) => (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    clearTimeout(later.current);
+    // a moment to reach the list with the mouse
+    if (on) setOpen(true);
+    else later.current = setTimeout(() => setOpen(false), 200);
+  };
+  return (
+    <span ref={box} className="gv-info" onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
+      {/* a mouse has opened it already, so its click must not close it; detail is 0 for a key */}
+      <button type="button" aria-label={data.kit.title} aria-expanded={open} aria-controls={id} onClick={(e) => setOpen((o) => !o || (e.detail > 0 && matchMedia("(hover: hover)").matches))}>
+        <i aria-hidden="true">i</i>
+      </button>
+      <span id={id} className="gv-in" role="group" aria-label={data.kit.title} hidden={!open}>
+        <strong>{data.kit.title}</strong>
+        {data.kit.list.map((x) => (
+          <span key={x}>{x}</span>
+        ))}
+      </span>
+    </span>
   );
 }
 
