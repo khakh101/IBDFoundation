@@ -37,7 +37,11 @@ The site runs without these, and says honestly on the page that they are missing
 - The founder's own words and a photo (`/team/founder`)
 - Contributors and reviewers, with their consent to be named
 - Patient stories, with written consent
-- A payment provider, before `/donate` can take money
+- **Online donations.** The page is built; previews show all of it, the live site no payment and no Gift Aid. To open it:
+  1. *Owner:* confirm the prices in `content/donate.json`. The registered name of the charity, and HMRC's recognition for Gift Aid. Only then set `giftAid` to true and put the name in `charity`
+  2. *Owner:* a PayPal Business account in the charity's name, then PayPal's charity rate, and its approval for card payments, Apple Pay and Google Pay. Apple also wants the domain registered through PayPal
+  3. *To build then, and to test in PayPal's sandbox:* payment and repeated payment, PayPal's messages to us for every later payment, and a table for gifts and Gift Aid declarations that only a founder's permission can read. HMRC wants a clear link between each gift and its declaration. PayPal's script may load only once somebody chooses to pay
+  4. *Privacy page:* PayPal, HMRC and how long the declarations are kept. The wording of the declaration should be compared with HMRC's model form
 - Terms of professional membership
 - Someone to help patients film and edit their story, and a consent form for video
 - Events, in `content/events.json`, and reviews with written consent, in `content/reviews.json`. Both are empty and the pages say so

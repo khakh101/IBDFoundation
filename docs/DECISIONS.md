@@ -33,3 +33,6 @@
 - **Materials for professionals** are asked for, not bought. The slider notes how much somebody could cover. Nothing is charged, and it starts at nothing.
 - **Confirmation emails** never repeat what was typed into a public form, because anyone can enter someone else's address.
 - **Children have three pages, each with one job.** `/learn/ibd-in-children` is the medicine, `/support/parents` is school, money, work and rights in the four nations, `/support/children-teens` is for talking to the child and for the teenager. Benefit amounts are left out, because they change every April.
+- **Donating shows things, not sums.** People sponsor a key, a kit or a month of our servers, or type an amount that we share out: mostly kits, about a fifth to the servers, keys for what is left (`src/lib/giving.ts`). Whole pounds only. The page says that we use a gift where it is needed most if we have enough of something, so that a gift is not tied to one item.
+- **Gift Aid is offered to UK taxpayers abroad too.** HMRC looks at tax paid, not at where somebody lives, so "Do you live in the UK?" has a third answer.
+- **Apple Pay and Google Pay are for single gifts** at first. For repeated ones PayPal asks for separate approval.

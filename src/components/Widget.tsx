@@ -8,9 +8,11 @@ import { Passage } from "./Passage";
 import { Planner } from "./Planner";
 import { StoolChart } from "./StoolChart";
 import { ProKit, WelcomeKit } from "./WelcomeKit";
+import { DonatePage } from "./DonatePage";
 import { JoinForm } from "./JoinForm";
 
 const WIDGETS: Record<string, () => React.ReactNode> = {
+  donate: () => <DonatePage />,
   planner: () => <Planner />,
   glossary: () => <GlossaryList />,
   days: () => <DaysGuide />,

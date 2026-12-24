@@ -1,6 +1,15 @@
 // The drawings of the welcome kit and the professional membership.
 const INK = "#1B3A5C";
 const ART = {
+  server: (
+    <>
+      <path d="M34 72A20 20 0 0 1 32 32 28 28 0 0 1 84 30 21 21 0 0 1 88 72Z" fill="#FDECEF" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M60 63s-14-8-14-18a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 10-14 18-14 18z" fill="#E86A7A" />
+      <rect x="22" y="80" width="76" height="24" rx="7" fill="#fff" stroke={INK} strokeWidth="4" />
+      <path d="M35 92H36M47 92H48" stroke="#E86A7A" strokeWidth="7" strokeLinecap="round" />
+      <path d="M64 92H86" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+    </>
+  ),
   booklets: (
     <>
       <path d="M60 24C48 16 30 14 14 16V92C30 90 48 92 60 100C72 92 90 90 106 92V16C90 14 72 16 60 24Z" fill="#fff" stroke={INK} strokeWidth="4" strokeLinejoin="round" />

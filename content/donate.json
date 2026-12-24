@@ -1,0 +1,14 @@
+{
+  "_note": "What a donation sponsors. Prices are whole pounds and come from the owner. Set giftAid to true only once HMRC has recognised the charity for Gift Aid, and put its registered name in charity: the declaration must name it.",
+  "giftAid": false,
+  "charity": "IBD Foundation",
+  "items": {
+    "key": { "art": "key", "price": 5, "title": "Sponsor a key", "one": "radar key", "many": "radar keys", "text": "Opens locked accessible toilets across the UK, so that somebody can leave the house without fear." },
+    "kit": { "art": "packs", "price": 15, "title": "Sponsor a kit", "one": "welcome kit", "many": "welcome kits", "text": "The parcel a new member gets by post, with a booklet, a radar key, a lanyard and a pin." },
+    "server": { "art": "server", "price": 20, "title": "Sponsor our servers", "one": "month of our servers", "many": "months of our servers", "text": "Keeps our pages, the members' area and the live chat running for a month, free for everyone." }
+  },
+  "bigger": [
+    { "label": "Ten welcome kits", "give": { "kit": 10 } },
+    { "label": "A year of our servers", "give": { "server": 12 } }
+  ]
+}

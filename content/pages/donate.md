@@ -1,19 +1,17 @@
 ---
-title: "Donate"
-lead: "Our pages are free for everyone, and they stay that way. Online donations are not open yet."
+title: "What will you make possible?"
+lead: "Choose what you would like to sponsor, or name your own amount and see what it does."
 form: donate
 related:
   - /team/editorial-policy
   - /volunteer
 ---
 
-## What a donation pays for
+[[donate]]
 
-Membership is free, and so are our pages. Donations pay for more welcome kits, more printed leaflets and booklets, and events that anyone can come to.
+## Where your gift goes
 
-## Would you like to support us?
-
-Write to us and we will let you know as soon as we can take donations. Please do not send payment details.
+Membership is free, and so are our pages. The things you can choose show what each amount pays for. If we already have enough of one of them, we use your gift where it is needed most.
 
 ## What we do not accept
 

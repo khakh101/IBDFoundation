@@ -25,8 +25,8 @@ IBD Foundation gives free education about Crohn's disease, ulcerative colitis an
 - No visitor tracking, no advertising, no third-party scripts, and no click or open tracking in emails. The privacy page promises this.
 
 **What we may say about ourselves**
-- Do not write "registered charity", a charity number or "Gift Aid" until the owner confirms the registration.
-- `/donate` takes no money yet. Do not suggest that it does.
+- Do not write "registered charity", a charity number or "Gift Aid" on the live site until the owner confirms the registration. The donate page has a Gift Aid step that shows only in previews until `giftAid` in `content/donate.json` is true.
+- `/donate` takes no money yet, and says so. Do not suggest that it does. Its prices are the owner's and are in `content/donate.json`.
 
 **Working with the owner**
 - Never push straight to `main`: it publishes the site. Work on a branch and merge when the owner says so.
