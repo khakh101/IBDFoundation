@@ -16,7 +16,7 @@ The site runs without these, and says honestly on the page that they are missing
    - **Passwords:** a minimum of 10 characters, and leaked password protection on if the plan has it
    - Leave "Confirm email" on: without it anyone could claim a member's address
 7. **Medicines check against the BNF** by a UK prescriber. The BNF could not be opened from the build environment (it is limited to the UK), so the side-effect pages use NHS pages where those exist. Biologics other than adalimumab, JAK inhibitors and S1P modulators have no NHS page behind them and need the closest look.
-8. **The welcome kit.** Stock, postage, printing the A5 booklet (`content/booklet.md`, a draft for the reviewer), and the wording on the toilet card. `/staff` says who gets a card. Addresses and what was posted are at `/staff`.
+8. **The IBD kit.** Stock, postage, printing the A5 booklet (`content/booklet.md`, a draft for the reviewer), and the wording on the toilet card. `/staff` says who gets a card. Addresses and what was posted are at `/staff`.
    **Renewal emails** are promised to members and are not sent yet. They need the sender from point 6.
 9. **Who writes and signs letters of support**, and how a request is checked.
 10. **How long messages and chats are kept.** The privacy page should give a number.
@@ -31,6 +31,9 @@ The site runs without these, and says honestly on the page that they are missing
 17. **Volunteers for the live chat.** Give each one an account under Team with only "Answer the live chat". They need to know what to do when somebody is unwell or in distress (NHS 111, 999), when to pass a chat to a founder, and that they may not give medical advice. Nobody is notified of a new message yet: somebody has to have the page open.
 18. **A data protection assessment (DPIA).** Members can now save health notes and chat with volunteers. UK law asks for one before launch.
 19. **Phone wallets.** *Apple:* a paid Apple Developer account, a Pass Type ID with its certificate, and Apple's WWDR certificate. *Google:* a Google Wallet issuer account approved for publishing, and a service account. The names for Vercel are in `.env.example`. The buttons appear once they are set. Swap in the official "Add to Apple Wallet" and "Add to Google Wallet" badges then, as both companies ask. An Apple certificate runs out after about a year.
+
+20. **Fundraising materials.** `/fundraise` offers a T-shirt, posters, bunting and balloons, leaflets, pins and lanyards. Decide which of them you will really stock, who posts them and who answers. Requests arrive at `/staff` as messages with the topic "fundraise". Also decide how the money is paid in, and have someone check the rules on collections and raffles, in Scotland and Northern Ireland too.
+21. **Research.** Who leads it, the first question, and whether you agree with the six steps on `/research` (for example that two people check every study). `/research` says "We are a group of doctors". Name them on `/about/who-we-are` when they agree.
 
 ## When available
 

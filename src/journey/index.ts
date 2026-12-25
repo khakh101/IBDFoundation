@@ -123,7 +123,7 @@ export function mountJourney(root: HTMLElement, options: JourneyOptions = {}) {
 
   const picture = () => {
     const id = ids[Math.max(0, shown)];
-    still.src = `${folder}/${id === "compare" ? `compare-${mode === "mc" ? "healthy" : mode}` : id === "home" ? "compare-healthy" : id}.webp`;
+    still.src = `${folder}/${id === "compare" ? `compare-${mode === "mc" ? "healthy" : mode}` : id === "home" ? "compare-healthy" : id.startsWith("inside-") || mode === "healthy" || mode === "mc" ? id : `${id}-${mode}`}.webp`;
   };
 
   // ── drawing ─────────────────────────────────────────────────────────────────
@@ -217,12 +217,13 @@ export function mountJourney(root: HTMLElement, options: JourneyOptions = {}) {
     paused = !paused;
     pauseBtn.firstElementChild!.textContent = paused ? "Play" : "Pause";
   }, { signal });
-  compare.addEventListener("change", (e) => {
+  root.addEventListener("change", (e) => {
     const t = e.target as HTMLInputElement;
     if (t.name === "j-type") compare.dataset.type = t.value;
     if (t.name !== "j-mode") return;
     mode = t.value as Mode;
-    compare.dataset.mode = mode;
+    root.dataset.mode = mode;
+    dirty = true;
     if (flat) picture();
   }, { signal });
   slider.addEventListener("input", () => {

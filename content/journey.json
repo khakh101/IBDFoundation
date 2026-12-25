@@ -54,7 +54,7 @@
     {
       "id": "duodenum",
       "name": "Duodenum",
-      "plain": "The first bend",
+      "plain": "The first bend.",
       "region": "small",
       "metres": 0.25,
       "does": {
@@ -74,12 +74,29 @@
         "label": "Tests & diagnosis",
         "source": "/learn/tests-diagnosis",
         "status": "needs-review"
+      },
+      "here": {
+        "crohns": {
+          "text": "Crohn's disease can appear here, though it is found more often further along.",
+          "source": "statpearls-crohns",
+          "status": "needs-review"
+        },
+        "uc": {
+          "text": "Ulcerative colitis stays in the large bowel, so this part is usually spared.",
+          "source": "pubmed-ibd",
+          "status": "needs-review"
+        },
+        "mc": {
+          "text": "Microscopic colitis is a disease of the large bowel, which comes later on this journey.",
+          "source": "ueg-mc",
+          "status": "needs-review"
+        }
       }
     },
     {
       "id": "jejunum",
       "name": "Jejunum",
-      "plain": "Where food becomes fuel",
+      "plain": "Where food becomes fuel.",
       "region": "small",
       "metres": 2.5,
       "does": {
@@ -99,12 +116,29 @@
         "label": "Vitamins and supplements",
         "source": "/support/supplements",
         "status": "needs-review"
+      },
+      "here": {
+        "crohns": {
+          "text": "Crohn's disease can appear here. Inflammation in this stretch can make it harder to get what you need from food.",
+          "source": null,
+          "status": "needs-review"
+        },
+        "uc": {
+          "text": "Ulcerative colitis stays in the large bowel, so this part is usually spared.",
+          "source": "pubmed-ibd",
+          "status": "needs-review"
+        },
+        "mc": {
+          "text": "Microscopic colitis is a disease of the large bowel, which comes later on this journey.",
+          "source": "ueg-mc",
+          "status": "needs-review"
+        }
       }
     },
     {
       "id": "ileum",
       "name": "Ileum",
-      "plain": "The long way round",
+      "plain": "The long way round.",
       "region": "small",
       "metres": 2.8,
       "does": {
@@ -124,12 +158,29 @@
         "label": "Tests & diagnosis",
         "source": "/learn/tests-diagnosis",
         "status": "needs-review"
+      },
+      "here": {
+        "crohns": {
+          "text": "Crohn's disease often comes in patches here, with healthy stretches between the inflamed ones.",
+          "source": "msd-compare",
+          "status": "needs-review"
+        },
+        "uc": {
+          "text": "Ulcerative colitis stays in the large bowel, so this part is usually spared.",
+          "source": "pubmed-ibd",
+          "status": "needs-review"
+        },
+        "mc": {
+          "text": "Microscopic colitis is a disease of the large bowel, which comes later on this journey.",
+          "source": "ueg-mc",
+          "status": "needs-review"
+        }
       }
     },
     {
       "id": "terminal-ileum",
       "name": "Terminal ileum",
-      "plain": "The last stretch before the colon",
+      "plain": "The last stretch before the colon.",
       "region": "small",
       "metres": 0.2,
       "does": {
@@ -149,12 +200,29 @@
         "label": "Vitamins and supplements",
         "source": "/support/supplements",
         "status": "needs-review"
+      },
+      "here": {
+        "crohns": {
+          "text": "This is where Crohn's disease is found most often.",
+          "source": "statpearls-crohns",
+          "status": "needs-review"
+        },
+        "uc": {
+          "text": "Ulcerative colitis stays in the large bowel, so this part is usually spared.",
+          "source": "pubmed-ibd",
+          "status": "needs-review"
+        },
+        "mc": {
+          "text": "Microscopic colitis is a disease of the large bowel, which comes later on this journey.",
+          "source": "ueg-mc",
+          "status": "needs-review"
+        }
       }
     },
     {
       "id": "caecum",
       "name": "Caecum",
-      "plain": "Through the valve",
+      "plain": "Through the valve.",
       "region": "large",
       "metres": 0.07,
       "does": {
@@ -174,12 +242,29 @@
         "label": "Tests & diagnosis",
         "source": "/learn/tests-diagnosis",
         "status": "needs-review"
+      },
+      "here": {
+        "crohns": {
+          "text": "Crohn's disease often reaches from the last stretch of the small bowel into the caecum.",
+          "source": "statpearls-crohns",
+          "status": "needs-review"
+        },
+        "uc": {
+          "text": "Ulcerative colitis reaches this far only when it is extensive. It always spreads upwards from the rectum, without gaps.",
+          "source": "bsg-2025",
+          "status": "needs-review"
+        },
+        "mc": {
+          "text": "In microscopic colitis the lining here usually looks normal to the camera. Only a tiny sample under a microscope shows the inflammation.",
+          "source": "ueg-mc",
+          "status": "needs-review"
+        }
       }
     },
     {
       "id": "ascending",
       "name": "Ascending colon",
-      "plain": "Uphill, on your right side",
+      "plain": "Uphill, on your right side.",
       "region": "large",
       "metres": 0.2,
       "does": {
@@ -199,12 +284,29 @@
         "label": "Food & nutrition",
         "source": "/support/food-nutrition",
         "status": "needs-review"
+      },
+      "here": {
+        "crohns": {
+          "text": "Crohn's disease can affect the colon too, in patches with healthy bowel between them. It can reach through the whole wall.",
+          "source": "msd-compare",
+          "status": "needs-review"
+        },
+        "uc": {
+          "text": "Ulcerative colitis reaches this far only when it is extensive. It always spreads upwards from the rectum, without gaps.",
+          "source": "bsg-2025",
+          "status": "needs-review"
+        },
+        "mc": {
+          "text": "In microscopic colitis the lining here usually looks normal to the camera. Only a tiny sample under a microscope shows the inflammation.",
+          "source": "ueg-mc",
+          "status": "needs-review"
+        }
       }
     },
     {
       "id": "transverse",
       "name": "Transverse colon",
-      "plain": "Across, home of the microbiome",
+      "plain": "Across, home of the microbiome.",
       "region": "large",
       "metres": 0.45,
       "does": {
@@ -224,12 +326,29 @@
         "label": "Food & nutrition",
         "source": "/support/food-nutrition",
         "status": "needs-review"
+      },
+      "here": {
+        "crohns": {
+          "text": "Crohn's disease can affect the colon too, in patches with healthy bowel between them. It can reach through the whole wall.",
+          "source": "msd-compare",
+          "status": "needs-review"
+        },
+        "uc": {
+          "text": "Ulcerative colitis reaches this far only when it is extensive. It always spreads upwards from the rectum, without gaps.",
+          "source": "bsg-2025",
+          "status": "needs-review"
+        },
+        "mc": {
+          "text": "In microscopic colitis the lining here usually looks normal to the camera. Only a tiny sample under a microscope shows the inflammation.",
+          "source": "ueg-mc",
+          "status": "needs-review"
+        }
       }
     },
     {
       "id": "descending",
       "name": "Descending colon",
-      "plain": "Down your left side",
+      "plain": "Down your left side.",
       "region": "large",
       "metres": 0.25,
       "does": {
@@ -249,12 +368,29 @@
         "label": "Ulcerative colitis",
         "source": "/learn/ulcerative-colitis",
         "status": "needs-review"
+      },
+      "here": {
+        "crohns": {
+          "text": "Crohn's disease can affect the colon too, in patches with healthy bowel between them. It can reach through the whole wall.",
+          "source": "msd-compare",
+          "status": "needs-review"
+        },
+        "uc": {
+          "text": "Ulcerative colitis that reaches up to this side is often called left-sided colitis.",
+          "source": null,
+          "status": "needs-review"
+        },
+        "mc": {
+          "text": "In microscopic colitis the lining here usually looks normal to the camera. Only a tiny sample under a microscope shows the inflammation.",
+          "source": "ueg-mc",
+          "status": "needs-review"
+        }
       }
     },
     {
       "id": "sigmoid",
       "name": "Sigmoid colon",
-      "plain": "The S-bend",
+      "plain": "The S-bend.",
       "region": "large",
       "metres": 0.4,
       "does": {
@@ -274,12 +410,29 @@
         "label": "Urgent help",
         "source": "/urgent-help",
         "status": "needs-review"
+      },
+      "here": {
+        "crohns": {
+          "text": "Crohn's disease can affect the colon too, in patches with healthy bowel between them. It can reach through the whole wall.",
+          "source": "msd-compare",
+          "status": "needs-review"
+        },
+        "uc": {
+          "text": "Ulcerative colitis often reaches here from the rectum just below, without a gap.",
+          "source": "bsg-2025",
+          "status": "needs-review"
+        },
+        "mc": {
+          "text": "In microscopic colitis the lining here usually looks normal to the camera. Only a tiny sample under a microscope shows the inflammation.",
+          "source": "ueg-mc",
+          "status": "needs-review"
+        }
       }
     },
     {
       "id": "rectum",
       "name": "Rectum",
-      "plain": "The last stop",
+      "plain": "The last stop.",
       "region": "large",
       "metres": 0.15,
       "does": {
@@ -299,6 +452,23 @@
         "label": "Medications explained",
         "source": "/learn/medications",
         "status": "needs-review"
+      },
+      "here": {
+        "crohns": {
+          "text": "Crohn's disease often leaves the rectum alone, but it can cause trouble around the back passage, such as a fistula.",
+          "source": "msd-compare",
+          "status": "needs-review"
+        },
+        "uc": {
+          "text": "Ulcerative colitis almost always begins here, and spreads upwards from here without gaps.",
+          "source": "ccf-uc",
+          "status": "needs-review"
+        },
+        "mc": {
+          "text": "In microscopic colitis the lining here usually looks normal to the camera. Only a tiny sample under a microscope shows the inflammation.",
+          "source": "ueg-mc",
+          "status": "needs-review"
+        }
       }
     }
   ],
@@ -349,10 +519,10 @@
     }
   },
   "words": {
-    "title": "See your gut from the inside",
-    "lead": "Free, independent education for people living with Crohn's disease, ulcerative colitis and microscopic colitis, and the people who care for them.",
+    "title": "See how IBD affects your body",
+    "lead": "Choose a condition above, then travel through the gut. The model and the notes change with your choice, and you can switch at any time.",
     "start": "Start the journey",
-    "find": "Find what I need",
+    "find": "Skip this part",
     "compareTitle": "A healthy bowel, and what IBD changes",
     "closing": "You know the way now.",
     "closing2": "You do not have to travel it alone. Take your questions to your next appointment.",

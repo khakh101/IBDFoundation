@@ -1,5 +1,6 @@
 // Healthy bowel beside affected bowel, seen from the inside. Works as pictures and text without 3D.
 import data from "../../content/passages.json";
+import { annotateText } from "@/lib/glossary";
 import { PassageMount } from "./PassageMount";
 
 export type PassageId = keyof typeof data;
@@ -39,11 +40,11 @@ export function Passage({ id }: { id: PassageId }) {
           <dl key={s.name} data-note={i}>
             <div>
               <dt>Healthy</dt>
-              <dd>{s.healthy}</dd>
+              <dd dangerouslySetInnerHTML={{ __html: annotateText(s.healthy) }} />
             </div>
             <div>
               <dt>{p.affected}</dt>
-              <dd>{s.affected}</dd>
+              <dd dangerouslySetInnerHTML={{ __html: annotateText(s.affected) }} />
             </div>
           </dl>
         ))}

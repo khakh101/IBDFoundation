@@ -11,6 +11,7 @@ export function SiteHeader() {
   const [menu, setMenu] = useState<string | null>(null);
   const [drawer, setDrawer] = useState(false);
   const [compact, setCompact] = useState(false);
+  const page = usePathname();
   const panel = useRef<HTMLElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
   const close = useRef<HTMLButtonElement>(null);
@@ -77,7 +78,6 @@ export function SiteHeader() {
   }, []);
 
   // the menu is the same file for everybody, so who is logged in is only known in the browser
-  const page = usePathname();
   useEffect(() => {
     document.documentElement.toggleAttribute("data-in", document.cookie.includes("ibd-in=1"));
   }, [page]);
@@ -153,20 +153,32 @@ export function SiteHeader() {
               </div>
 
               <ul className="menu">
-                {MENU.map((g) => (
-                  <li key={g.id}>
-                    <button className="menu-btn" type="button" aria-expanded={menu === g.id} aria-controls={`m-${g.id}`} onClick={() => setMenu(menu === g.id ? null : g.id)}>
-                      {g.label}
-                    </button>
-                    <div className={`panel${g.links.length > 12 ? " panel-wide panel-three" : g.links.length > 7 ? " panel-wide" : ""}`} id={`m-${g.id}`} hidden={menu !== g.id}>
-                      {g.links.map((l) => (
-                        <Link key={l.href} className={outsideOnly(l)} href={l.href} onClick={leave}>
-                          {l.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </li>
-                ))}
+                {MENU.map((m) => {
+                  const here = m.groups.some((g) => g.links.some((l) => l.href === page));
+                  return (
+                    <li key={m.id} className={m.groups.length > 2 ? "menu-wide" : undefined}>
+                      <button className={`menu-btn${here ? " is-here" : ""}`} type="button" aria-expanded={menu === m.id} aria-controls={`m-${m.id}`} onClick={() => setMenu(menu === m.id ? null : m.id)}>
+                        {m.label}
+                      </button>
+                      <div className={`panel panel-${m.groups.length}`} id={`m-${m.id}`} hidden={menu !== m.id}>
+                        {m.groups.map((g, i) => (
+                          <div key={i} className="panel-group" role="group" aria-labelledby={g.title && `m-${m.id}-${i}`} aria-label={g.title ? undefined : m.label}>
+                            {g.title && (
+                              <p className="panel-h" id={`m-${m.id}-${i}`}>
+                                {g.title}
+                              </p>
+                            )}
+                            {g.links.map((l) => (
+                              <Link key={l.href} className={outsideOnly(l)} href={l.href} aria-current={l.href === page ? "page" : undefined} onClick={leave}>
+                                {l.label}
+                              </Link>
+                            ))}
+                          </div>
+                        ))}
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
 
               <div className="actions">

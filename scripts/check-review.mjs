@@ -11,6 +11,7 @@ const need = (where, { source, status }) => {
 
 const j = JSON.parse(fs.readFileSync("content/journey.json", "utf8"));
 for (const s of j.stops) for (const k of ["does", "ibd", "answer"]) need(`journey / ${s.id} / ${k}`, s[k]);
+for (const s of j.stops) for (const [k, v] of Object.entries(s.here)) need(`journey / ${s.id} / ${k}`, v);
 for (const [k, v] of [...Object.entries(j.inside), ...Object.entries(j.compare)]) need(`journey / ${k}`, v);
 
 for (const [k, v] of Object.entries(JSON.parse(fs.readFileSync("content/passages.json", "utf8")))) need(`inside the gut / ${k}`, v);

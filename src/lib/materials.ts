@@ -1,5 +1,5 @@
 export const MATERIALS = [
-  { id: "packs", name: "Membership packs", text: "The welcome kit our members get, ready to hand to a patient." },
+  { id: "packs", name: "Membership packs", text: "The IBD kit our members get, ready to hand to a patient." },
   { id: "booklets", name: "Booklets", text: "What you need to know, in A5: condition, medicines, danger signs." },
   { id: "lanyards", name: "Lanyards", text: "To keep a toilet card or radar key to hand." },
   { id: "pins", name: "Pins", text: "A small sign for those who know." },

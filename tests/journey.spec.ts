@@ -24,10 +24,12 @@ test("the 3D model starts, and nothing fails on the way to the end", async ({ pa
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await page.goto("/");
+  await page.locator(".journey").scrollIntoViewIfNeeded();
   await live(page);
+  const start = await page.evaluate(() => document.querySelector(".journey")!.getBoundingClientRect().top + scrollY);
   const end = await page.evaluate(() => document.querySelector(".journey")!.getBoundingClientRect().bottom + scrollY - innerHeight);
   for (let i = 0; i <= 24; i++) {
-    await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), (end * i) / 24);
+    await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), start + ((end - start) * i) / 24);
     await page.waitForTimeout(120);
   }
   await expect(page.locator(".journey")).toHaveAttribute("data-at", "home");
@@ -87,10 +89,10 @@ test("the comparison changes with the choice", async ({ page }) => {
   await page.goto("/");
   await page.locator("#stop-compare").scrollIntoViewIfNeeded();
   await expect(page.locator('input[name="j-mode"][value="healthy"]')).toBeChecked();
-  await expect(page.locator(".j-text-healthy")).toBeVisible();
+  await expect(page.locator("#stop-compare .j-text-healthy")).toBeVisible();
   await page.locator('input[name="j-mode"][value="uc"]').check();
-  await expect(page.locator(".j-text-uc")).toBeVisible();
-  await expect(page.locator(".j-text-crohns")).toBeHidden();
+  await expect(page.locator("#stop-compare .j-text-uc")).toBeVisible();
+  await expect(page.locator("#stop-compare .j-text-crohns")).toBeHidden();
   await expect(page.locator("[data-j-extent]")).toBeVisible();
   await expect(page.locator(".j-walls .wall-uc")).toBeVisible();
   await page.locator('input[name="j-mode"][value="mc"]').check();
@@ -100,6 +102,21 @@ test("the comparison changes with the choice", async ({ page }) => {
     await page.locator(`input[name="j-type"][value="${type}"]`).check();
     await expect(page.locator(".j-walls .wall:visible")).toHaveCount(1);
     await expect(page.locator(`.j-walls .wall-${type}`)).toBeVisible();
+  }
+});
+
+test("the switch at the top changes the model and the notes at every stop", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("link", { name: "Start the journey" }).click();
+  await expect(page.locator("#stop-duodenum .j-here:visible")).toHaveCount(0);
+  for (const m of ["crohns", "uc", "mc"] as const) {
+    await page.locator(`.j-switch input[value="${m}"]`).check();
+    for (const s of [data.stops[0], data.stops[9]]) {
+      await page.locator(`.j-rail a[data-to="${s.id}"]`).click();
+      await expect(current(page)).toHaveAttribute("data-to", s.id);
+      await expect(page.locator(`#stop-${s.id} .j-here:visible`)).toHaveText(s.here[m].text);
+    }
   }
 });
 
@@ -135,8 +152,8 @@ test("the journey can be paused and skipped", async ({ page }) => {
   await page.getByRole("button", { name: "Pause motion" }).click();
   await expect(page.getByRole("button", { name: "Play motion" })).toBeVisible();
   await page.getByRole("link", { name: "Skip the journey" }).click();
-  await expect(page.locator("#paths-t")).toBeFocused();
-  await expect(page.locator("#paths-t")).toBeInViewport();
+  await expect(page.locator("#days-t")).toBeFocused();
+  await expect(page.locator("#days-t")).toBeInViewport();
 });
 
 test("cards fit between the bar and the edge, even opened on a small phone", async ({ page }) => {

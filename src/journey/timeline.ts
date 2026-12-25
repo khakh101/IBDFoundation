@@ -9,7 +9,7 @@ type Numbers = {
   route: number; heart: number;
   /** the stretch in full colour, and how far the rest fades (0..1) */
   from: number; to: number; ghost: number;
-  /** how much of the comparison shows */
+  /** how much of the chosen condition shows */
   disease: number;
   /** how far the bowel has bent into the shape of the logo (0..1) */
   morph: number;
@@ -44,7 +44,7 @@ function stop(id: StopId): Numbers[] {
   // look at the middle of the stretch, averaged so coils do not pull the camera about
   const pts = Array.from({ length: 9 }, (_, i) => pointAt(a + ((b - a) * i) / 8));
   const [x, y, z] = [0, 1, 2].map((k) => pts.reduce((sum, p) => sum + p[k], 0) / 9);
-  const base = { x, y, z, ...c, heart: 1, from: a, to: id === "terminal-ileum" ? b + 0.6 : b, ghost: 1, disease: 0, morph: 0 };
+  const base = { x, y, z, ...c, heart: 1, from: a, to: id === "terminal-ileum" ? b + 0.6 : b, ghost: 1, disease: 1, morph: 0 };
   return [
     { ...base, route: a + 0.4 },
     { ...base, az: c.az + 0.14, route: b - 0.4 },
@@ -52,7 +52,7 @@ function stop(id: StopId): Numbers[] {
 }
 
 const KEYS: Record<string, Numbers[]> = {
-  opening: [WHOLE],
+  opening: [{ ...WHOLE, disease: 1 }],
   ...Object.fromEntries(STOPS.map((id) => [id, stop(id)])),
   "inside-jejunum": [stop("jejunum")[1], { ...stop("ileum")[0], route: RANGE.jejunum[1] }],
   "inside-valve": [stop("terminal-ileum")[1], stop("caecum")[0]],

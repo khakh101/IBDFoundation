@@ -7,12 +7,16 @@ import { GlossaryList } from "./GlossaryList";
 import { Passage } from "./Passage";
 import { Planner } from "./Planner";
 import { StoolChart } from "./StoolChart";
-import { ProKit, WelcomeKit } from "./WelcomeKit";
+import { FundraiseIdeas, ResearchSteps } from "./Extras";
+import { FundraisePack, ProKit, WelcomeKit } from "./WelcomeKit";
 import { DonatePage } from "./DonatePage";
 import { JoinForm } from "./JoinForm";
 
 const WIDGETS: Record<string, () => React.ReactNode> = {
   donate: () => <DonatePage />,
+  "fundraise-pack": () => <FundraisePack />,
+  "fundraise-ideas": () => <FundraiseIdeas />,
+  "research-steps": () => <ResearchSteps />,
   planner: () => <Planner />,
   glossary: () => <GlossaryList />,
   days: () => <DaysGuide />,

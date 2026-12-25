@@ -86,7 +86,7 @@ These were children in one study, so your own path may be different. A new name 
 
 This is where the name matters most. After the large bowel is removed, some people have a pouch made from the small bowel. Across studies, pouches failed about as often as in ulcerative colitis, but problems such as fistulas and abscesses were more common, and more people later turned out to have Crohn's. A pouch can still be an option. Ask for a full check of the small bowel first, and time to talk it through with a surgeon who does this often.
 
-[Read about surgery](/learn/surgery)
+[Read about surgery](/learn/surgery).
 
 ## Living with "we don't know yet"
 

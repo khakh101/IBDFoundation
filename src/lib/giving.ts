@@ -35,7 +35,7 @@ export const pounds = (n: number) => `£${n.toLocaleString("en-GB", Number.isInt
 /** 25p for every pound */
 export const giftAid = (n: number) => n / 4;
 
-/** "5 welcome kits, 1 radar key and 1 month of our servers" */
+/** "5 IBD kits, 1 radar key and 1 month of our servers" */
 export function inWords(g: Gift) {
   const parts = THINGS.filter((t) => g[t]).map((t) => `${g[t].toLocaleString("en-GB")} ${g[t] === 1 ? ITEMS[t].one : ITEMS[t].many}`);
   if (g.rest) parts.push(`${pounds(g.rest)} towards ${parts.length ? "the next one" : `a ${ITEMS.key.one}`}`);

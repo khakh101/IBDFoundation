@@ -6,7 +6,7 @@ import { REASONS, type Member } from "@/lib/members";
 const MESSAGES: Record<Saved, string> = {
   idle: "",
   saved: "Saved.",
-  invalid: "Please fill in your name. We need an address and postcode to post a welcome kit.",
+  invalid: "Please fill in your name. We need an address and postcode to post an IBD kit.",
   error: "That was not saved. Please try again.",
 };
 
@@ -47,7 +47,7 @@ export function MemberDetails({ member: m }: { member: Member }) {
       <p id="why-hint" className="contact-hint">Members who have IBD get a card for urgent toilet access in their account.</p>
       <label className="consent">
         <input type="checkbox" name="kit" defaultChecked={m.wants_kit} />
-        <span>Send me the welcome kit</span>
+        <span>Send me the IBD kit</span>
       </label>
       <label className="consent">
         <input type="checkbox" name="newsletter" defaultChecked={m.newsletter} />

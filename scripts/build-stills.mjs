@@ -48,7 +48,7 @@ await page.setContent("<body></body>");
 await page.addScriptTag({ content: js });
 
 const STOPS = ["duodenum", "jejunum", "ileum", "terminal-ileum", "inside-valve", "caecum", "ascending", "transverse", "descending", "sigmoid", "rectum"];
-const shots = [["opening", "opening"], ...STOPS.map((s) => [s, s]), ["compare-healthy", "compare", "healthy"], ["compare-crohns", "compare", "crohns"], ["compare-uc", "compare", "uc"]];
+const shots = [["opening", "opening"], ...STOPS.map((s) => [s, s]), ...["opening", ...STOPS.filter((s) => s !== "inside-valve")].flatMap((s) => ["crohns", "uc"].map((m) => [`${s}-${m}`, s, m])), ["compare-healthy", "compare", "healthy"], ["compare-crohns", "compare", "crohns"], ["compare-uc", "compare", "uc"]];
 if (sheet) shots.push(["side", "opening", "", 1.57], ["back", "opening", "", 3.14]);
 const out = [];
 for (const [name, id, mode, spin] of shots) {

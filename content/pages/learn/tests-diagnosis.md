@@ -34,7 +34,7 @@ A thin, flexible camera looks at the lining of the large bowel, and often the ve
 
 Before it you follow a special diet and drink a strong laxative. Many people find that harder than the test itself. You can ask for sedation.
 
-**Tips for the preparation**
+A few tips for the preparation:
 
 - Chill the drink and use a straw
 - Stay close to a toilet, with soft paper and barrier cream

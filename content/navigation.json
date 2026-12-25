@@ -2,255 +2,172 @@
   "menu": [
     {
       "id": "learn",
-      "label": "Learn",
-      "links": [
+      "label": "About IBD",
+      "groups": [
         {
-          "label": "IBD Basics",
-          "href": "/learn/ibd-basics"
+          "title": "Types of IBD",
+          "links": [
+            { "label": "What Is IBD?", "href": "/learn/ibd-basics" },
+            { "label": "Crohn's Disease", "href": "/learn/crohns-disease" },
+            { "label": "Ulcerative Colitis", "href": "/learn/ulcerative-colitis" },
+            { "label": "Microscopic Colitis", "href": "/learn/microscopic-colitis" },
+            { "label": "Indeterminate Colitis", "href": "/learn/indeterminate-colitis" },
+            { "label": "IBD in Children", "href": "/learn/ibd-in-children" }
+          ]
         },
         {
-          "label": "Crohn's Disease",
-          "href": "/learn/crohns-disease"
+          "title": "Symptoms & Tests",
+          "links": [
+            { "label": "Flare Signs & Severity", "href": "/learn/flare-warning-signs" },
+            { "label": "Tests & Diagnosis", "href": "/learn/tests-diagnosis" },
+            { "label": "Stool Chart", "href": "/learn/stool-chart" },
+            { "label": "Glossary: Medical Words", "href": "/learn/glossary" }
+          ]
         },
         {
-          "label": "Ulcerative Colitis",
-          "href": "/learn/ulcerative-colitis"
-        },
-        {
-          "label": "Microscopic Colitis",
-          "href": "/learn/microscopic-colitis"
-        },
-        {
-          "label": "Indeterminate Colitis",
-          "href": "/learn/indeterminate-colitis"
-        },
-        {
-          "label": "IBD in Children",
-          "href": "/learn/ibd-in-children"
-        },
-        {
-          "label": "Tests & Diagnosis",
-          "href": "/learn/tests-diagnosis"
-        },
-        {
-          "label": "Medications Explained",
-          "href": "/learn/medications"
-        },
-        {
-          "label": "Side Effects & Safety",
-          "href": "/learn/side-effects"
-        },
-        {
-          "label": "Surgery & Procedures",
-          "href": "/learn/surgery"
-        },
-        {
-          "label": "Flare Signs & Severity",
-          "href": "/learn/flare-warning-signs"
-        },
-        {
-          "label": "Stool Chart",
-          "href": "/learn/stool-chart"
-        },
-        {
-          "label": "Glossary",
-          "href": "/learn/glossary"
+          "title": "Treatment",
+          "links": [
+            { "label": "Medications Explained", "href": "/learn/medications" },
+            { "label": "Side Effects & Safety", "href": "/learn/side-effects" },
+            { "label": "Surgery & Procedures", "href": "/learn/surgery" }
+          ]
         }
       ]
     },
     {
       "id": "support",
-      "label": "Life & Support",
-      "links": [
+      "label": "Help & Support",
+      "groups": [
         {
-          "label": "Newly Diagnosed: First 30 Days",
-          "href": "/support/first-30-days"
+          "title": "Just Diagnosed",
+          "links": [
+            { "label": "Your First 30 Days", "href": "/support/first-30-days" },
+            { "label": "Appointment Planner", "href": "/support/appointment-planner" },
+            { "label": "Questions & Answers", "href": "/faq" }
+          ]
         },
         {
-          "label": "Appointment Planner",
-          "href": "/support/appointment-planner"
+          "title": "Talk to Someone",
+          "links": [
+            { "label": "Help Centre", "href": "/support/help-centre" },
+            { "label": "Finding Other People", "href": "/community/finding-people" }
+          ]
         },
         {
-          "label": "Living with IBD",
-          "href": "/learn/living-with-ibd"
+          "title": "Daily Life",
+          "links": [
+            { "label": "Living with IBD", "href": "/learn/living-with-ibd" },
+            { "label": "Food & Nutrition", "href": "/support/food-nutrition" },
+            { "label": "Vitamins & Supplements", "href": "/support/supplements" },
+            { "label": "Mental Health", "href": "/support/mental-health" },
+            { "label": "Work, School & Travel", "href": "/support/work-school-travel" },
+            { "label": "Vaccines & Check-ups", "href": "/support/staying-well" }
+          ]
         },
         {
-          "label": "Food & Nutrition",
-          "href": "/support/food-nutrition"
+          "title": "Money & Rights",
+          "links": [
+            { "label": "Benefits & Money", "href": "/support/benefits" },
+            { "label": "PIP", "href": "/support/pip" },
+            { "label": "Blue Badge", "href": "/support/blue-badge" },
+            { "label": "Letter of Support", "href": "/support/letter-of-support" }
+          ]
         },
         {
-          "label": "Vitamins & Supplements",
-          "href": "/support/supplements"
-        },
-        {
-          "label": "Work, School & Travel",
-          "href": "/support/work-school-travel"
-        },
-        {
-          "label": "Mental Health & Gut",
-          "href": "/support/mental-health"
-        },
-        {
-          "label": "Benefits & Money",
-          "href": "/support/benefits"
-        },
-        {
-          "label": "PIP",
-          "href": "/support/pip"
-        },
-        {
-          "label": "Blue Badge",
-          "href": "/support/blue-badge"
-        },
-        {
-          "label": "Letter of Support",
-          "href": "/support/letter-of-support"
-        },
-        {
-          "label": "Fertility & Pregnancy",
-          "href": "/support/fertility-pregnancy"
-        },
-        {
-          "label": "Children & Teens",
-          "href": "/support/children-teens"
-        },
-        {
-          "label": "For Parents",
-          "href": "/support/parents"
-        },
-        {
-          "label": "Staying Well: Vaccines & Checks",
-          "href": "/support/staying-well"
-        },
-        {
-          "label": "Carers & Family",
-          "href": "/support/carers-family"
+          "title": "Family",
+          "links": [
+            { "label": "Fertility & Pregnancy", "href": "/support/fertility-pregnancy" },
+            { "label": "Children & Teens", "href": "/support/children-teens" },
+            { "label": "For Parents", "href": "/support/parents" },
+            { "label": "Partners, Family & Carers", "href": "/support/carers-family" }
+          ]
         }
       ]
     },
     {
-      "id": "community",
-      "label": "Community",
-      "links": [
+      "id": "research",
+      "label": "Research",
+      "groups": [
         {
-          "label": "Events",
-          "href": "/community/events"
-        },
-        {
-          "label": "Finding Other People",
-          "href": "/community/finding-people"
-        },
-        {
-          "label": "Patient Stories",
-          "href": "/community/stories"
-        },
-        {
-          "label": "Reviews",
-          "href": "/community/reviews"
-        },
-        {
-          "label": "Questions & Answers",
-          "href": "/faq"
-        },
-        {
-          "label": "Help Centre & Contact",
-          "href": "/support/help-centre"
-        }
-      ]
-    },
-    {
-      "id": "pro",
-      "label": "Professionals",
-      "links": [
-        {
-          "label": "Professional Membership",
-          "href": "/professionals/membership"
-        },
-        {
-          "label": "Professional Library",
-          "href": "/professionals/library"
-        },
-        {
-          "label": "Log In",
-          "href": "/sign-in"
+          "links": [
+            { "label": "Our Research", "href": "/research" },
+            { "label": "How to Read a Study", "href": "/research/understanding-studies" }
+          ]
         }
       ]
     },
     {
       "id": "involved",
       "label": "Get Involved",
-      "links": [
+      "groups": [
         {
-          "label": "Become a Member",
-          "href": "/join"
+          "title": "Give",
+          "links": [
+            { "label": "Donate", "href": "/donate" },
+            { "label": "Fundraise for Us", "href": "/fundraise" },
+            { "label": "Partner With Us", "href": "/partner" }
+          ]
         },
         {
-          "label": "Donate",
-          "href": "/donate"
+          "title": "Take Part",
+          "links": [
+            { "label": "Become a Member", "href": "/join" },
+            { "label": "Volunteer & Contribute", "href": "/volunteer" },
+            { "label": "Events", "href": "/community/events" }
+          ]
         },
         {
-          "label": "Volunteer & Contribute",
-          "href": "/volunteer"
-        },
+          "title": "Share",
+          "links": [
+            { "label": "Patient Stories", "href": "/community/stories" },
+            { "label": "Reviews", "href": "/community/reviews" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pro",
+      "label": "Professionals",
+      "groups": [
         {
-          "label": "Partner With Us",
-          "href": "/partner"
+          "links": [
+            { "label": "Professional Membership", "href": "/professionals/membership" },
+            { "label": "Professional Library", "href": "/professionals/library" },
+            { "label": "Log In", "href": "/sign-in" }
+          ]
         }
       ]
     },
     {
       "id": "about",
-      "label": "About",
-      "links": [
+      "label": "About Us",
+      "groups": [
         {
-          "label": "Who We Are",
-          "href": "/about/who-we-are"
+          "title": "Our People",
+          "links": [
+            { "label": "Who We Are", "href": "/about/who-we-are" },
+            { "label": "Founder", "href": "/team/founder" },
+            { "label": "Medical Reviewers", "href": "/team/medical-reviewers" },
+            { "label": "Contributors", "href": "/team/contributors" }
+          ]
         },
         {
-          "label": "Founder",
-          "href": "/team/founder"
-        },
-        {
-          "label": "Medical Reviewers",
-          "href": "/team/medical-reviewers"
-        },
-        {
-          "label": "Contributors",
-          "href": "/team/contributors"
-        },
-        {
-          "label": "Editorial Policy & Independence",
-          "href": "/team/editorial-policy"
-        },
-        {
-          "label": "News & Updates",
-          "href": "/news"
+          "title": "Our Work",
+          "links": [
+            { "label": "How We Work", "href": "/team/editorial-policy" },
+            { "label": "News & Updates", "href": "/news" },
+            { "label": "Contact Us", "href": "/contact" }
+          ]
         }
       ]
     }
   ],
   "legal": [
-    {
-      "label": "Contact",
-      "href": "/contact"
-    },
-    {
-      "label": "Privacy",
-      "href": "/privacy"
-    },
-    {
-      "label": "Terms",
-      "href": "/terms"
-    },
-    {
-      "label": "Accessibility",
-      "href": "/accessibility"
-    }
+    { "label": "Privacy", "href": "/privacy" },
+    { "label": "Terms", "href": "/terms" },
+    { "label": "Accessibility", "href": "/accessibility" }
   ],
   "other": [
-    {
-      "label": "Urgent Help",
-      "href": "/urgent-help"
-    }
+    { "label": "Urgent Help", "href": "/urgent-help" }
   ]
 }

@@ -13,6 +13,8 @@ const TOPICS: Record<string, string> = {
   volunteer: "Volunteering or contributing",
   partner: "Partnership",
   donate: "Donating",
+  fundraise: "Fundraising",
+  research: "Research",
   story: "Sharing my story",
   correction: "A correction to a page",
   accessibility: "Accessibility",
@@ -31,6 +33,8 @@ const SUBJECTS: Record<string, Subject> = {
   volunteer: { title: "Offer your help", label: "What would you like to do, and how much time do you have?", button: "Send" },
   accessibility: { title: "Report a problem using the site", label: "Which page was it, and what went wrong?", hint: "It helps to know what you use to browse, such as a phone or a screen reader.", button: "Send report" },
   donate: { title: "Tell us you would like to donate", label: "Your message", hint: "Please do not send payment details.", button: "Send" },
+  fundraise: { title: "Tell us your idea", label: "What are you planning, and when?", hint: "Say which free materials would help, how many, and your T-shirt size. We ask for your address when we are ready to post them.", button: "Send my idea" },
+  research: { title: "Suggest a question, or offer to help", label: "Your question for research, or how you would like to help", button: "Send" },
   letter: { title: "Ask for a letter of support", label: "What is the letter for, who is it addressed to, and when do you need it?", hint: "Please leave out medical details for now.", button: "Ask for a letter" },
 };
 

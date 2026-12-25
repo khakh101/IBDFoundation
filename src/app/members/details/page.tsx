@@ -12,7 +12,7 @@ export default async function Details() {
   const { member: m, email } = await memberOnly();
   return (
     <ToolPage title="My details" lead={`You log in with ${email}.`}>
-      {m.kit_sent_on ? <p>Your welcome kit was posted on {day(m.kit_sent_on)}.</p> : m.wants_kit && <p>Your welcome kit is on our list to post.</p>}
+      {m.kit_sent_on ? <p>Your IBD kit was posted on {day(m.kit_sent_on)}.</p> : m.wants_kit && <p>Your IBD kit is on our list to post.</p>}
       <MemberDetails member={m} />
       <p>
         <Link className="btn btn-member" href="/sign-in/password">

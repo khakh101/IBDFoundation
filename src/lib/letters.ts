@@ -21,7 +21,7 @@ export const welcome = (kit: boolean): Letter => ({
   subject: "Welcome to IBD Foundation",
   lines: [
     "Thank you for joining. Your membership is free and lasts one year.",
-    ...(kit ? ["You asked for the welcome kit. It is on our list to post."] : []),
+    ...(kit ? ["You asked for the IBD kit. It is on our list to post."] : []),
     "To log in for the first time, choose a password. After that you log in with your email address and password.",
   ],
   link: { label: "Choose a password", path: "/sign-in/new" },

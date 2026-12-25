@@ -25,18 +25,25 @@ export function SiteFooter() {
         </div>
 
         <div className="foot-grid">
-          {MENU.map((g) => (
-            <nav key={g.id} aria-labelledby={`f-${g.id}`}>
-              <h2 className="foot-h" id={`f-${g.id}`}>
-                {g.label}
+          {MENU.map((m) => (
+            <nav key={m.id} className={`foot-${m.id}`} aria-labelledby={`f-${m.id}`}>
+              <h2 className="foot-h" id={`f-${m.id}`}>
+                {m.label}
               </h2>
-              <ul>
-                {(g.id === "about" ? [...g.links, ...LEGAL] : g.links).map((l) => (
-                  <li key={l.href} className={outsideOnly(l)}>
-                    <Link href={l.href}>{l.label}</Link>
-                  </li>
+              <div className="foot-groups">
+                {[...m.groups, ...(m.id === "about" ? [{ title: "Small Print", links: LEGAL }] : [])].map((g, i) => (
+                  <div key={i}>
+                    {g.title && <h3>{g.title}</h3>}
+                    <ul>
+                      {g.links.map((l) => (
+                        <li key={l.href} className={outsideOnly(l)}>
+                          <Link href={l.href}>{l.label}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </nav>
           ))}
         </div>

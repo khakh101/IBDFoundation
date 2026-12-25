@@ -178,9 +178,9 @@ export function ColitisExtent() {
   // from the rectum backwards to the caecum
   const path = "M60 116V100C60 90 76 92 82 84C90 74 92 66 92 54V34C92 22 80 26 60 28S28 22 28 34V76";
   const forms = [
-    ["Proctitis", "Only the rectum", 11],
-    ["Left-sided colitis", "Up to the bend near the spleen", 47],
-    ["Extensive or total colitis", "Most or all of the colon", 100],
+    ["Proctitis", "Only the rectum.", 11],
+    ["Left-sided colitis", "Up to the bend near the spleen.", 47],
+    ["Extensive or total colitis", "Most or all of the colon.", 100],
   ] as const;
   return (
     <div className="extents">

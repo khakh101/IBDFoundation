@@ -1,16 +1,57 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Art, type ArtName } from "@/components/KitArt";
+import { Crowd } from "@/components/Crowd";
 import { Journey } from "@/components/Journey";
 import { DaysMount } from "@/components/DaysMount";
+import { outsideOnly } from "@/lib/navigation";
 import home from "../../content/home.json";
 
-export const metadata: Metadata = { title: { absolute: "IBD Foundation | Understand Crohn’s disease and colitis" } };
+export const metadata: Metadata = { title: { absolute: "IBD Foundation | Support from the day of your diagnosis" } };
 
 export default function Home() {
-  const { paths, days, learn, trust, pro, involved } = home;
+  const { hero, how, paths, days, learn, trust, pro, involved } = home;
   return (
     <>
-      <Journey />
+      <section className="h-hero" aria-labelledby="hero-t">
+        <div className="h-hero-in">
+          <div className="h-hero-text">
+            <h1 id="hero-t">{hero.title}</h1>
+            <p className="h-hero-source">
+              <button type="button" className="gl gl-more" aria-expanded="false" data-term={hero.info.title} data-text={hero.info.text}>
+                <i aria-hidden="true">i</i> <span>{hero.info.title}</span>
+              </button>
+            </p>
+            <p className="h-hero-lead">{hero.text}</p>
+            <div className="home-actions">
+              <Link className="btn j-go" href="/support/first-30-days">
+                {hero.start}
+              </Link>
+              <Link className="btn btn-member when-out" href="/join">
+                {hero.join}
+              </Link>
+            </div>
+            <p className="h-hero-ibd">{hero.ibd}</p>
+          </div>
+          <Crowd label={hero.art} />
+        </div>
+      </section>
+
+      <section className="h-how" aria-labelledby="how-t">
+        <h2 id="how-t">{how.title}</h2>
+        <ul>
+          {how.items.map((h) => (
+            <li key={h.title}>
+              <Art name={h.art as ArtName} />
+              <h3>{h.title}</h3>
+              <p>{h.text}</p>
+              <Link className={outsideOnly({ label: h.link, href: h.href })} href={h.href}>
+                {h.link}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="h-paths" id="paths" aria-labelledby="paths-t">
         <h2 id="paths-t">{paths.title}</h2>
@@ -26,7 +67,9 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="h-days" aria-labelledby="days-t">
+      <Journey />
+
+      <section className="h-days" id="days" aria-labelledby="days-t">
         <div className="h-days-in">
           <div className="h-days-head">
             <h2 id="days-t">{days.title}</h2>
@@ -96,8 +139,11 @@ export default function Home() {
           <Link className="btn btn-member when-out" href="/join">
             Become a Member
           </Link>
-          <Link className="btn btn-member" href="/community/events">
-            Community events
+          <Link className="btn btn-member" href="/fundraise">
+            Fundraise for us
+          </Link>
+          <Link className="btn btn-member" href="/donate">
+            See what a gift does
           </Link>
         </div>
       </section>

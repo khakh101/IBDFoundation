@@ -63,7 +63,7 @@ export function JoinForm() {
             </select>
           </label>
           <fieldset className="choice">
-            <legend>Would you like the welcome kit? It is free.</legend>
+            <legend>Would you like the IBD kit? It is free.</legend>
             <label>
               <input type="radio" name="kit" checked={kit} onChange={() => setKit(true)} /> Yes, please post it to me
             </label>

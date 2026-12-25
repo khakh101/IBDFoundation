@@ -128,7 +128,7 @@ Moving to adult care should not come as a surprise. NICE guidance says planning 
 
 At home, hand over one job at a time: first knowing the names of the medicines, then ordering them, then making the phone call.
 
-[What NICE says about the move, in plain words](https://www.nice.org.uk/guidance/ng43/ifp/chapter/About-this-information)
+[What NICE says about the move, in plain words](https://www.nice.org.uk/guidance/ng43/ifp/chapter/About-this-information).
 
 ## A letter for school or work
 

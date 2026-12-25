@@ -67,7 +67,7 @@ To undo a release, revert the commit on `main`. Database changes are not undone 
 
 | Where | What |
 | --- | --- |
-| `content/navigation.json` | Menu and footer |
+| `content/navigation.json` | Menu and footer. Each menu has groups with a title, and each link belongs to one group |
 | `content/pages/` | The text of the public pages, one Markdown file each |
 | `content/*.json`, `content/booklet.md` | Home page, glossary, FAQ, first 30 days, planner, events, reviews, medicines, nutrients, journey texts, booklet |
 | `src/app/` | Routes. `[...slug]` draws every page in the menu; the rest are forms, accounts and the team desk |
@@ -110,8 +110,12 @@ Text, with [links to our own pages](/learn/ibd-basics).
 - **Pages without clinical information** (work, money, carers, parents) leave out `medical` and `status`, so they show no review note. Keep clinical claims off them and link to a medical page instead.
 - **If you change medical text that was reviewed,** set it back to `needs-review` and tell the owner.
 - Public pages show no source list, and do not end in a list of outside links. Link only to official services people must use, such as NHS, GOV.UK and NICE.
-- Glossary words are marked by themselves from `content/glossary.json`.
+- Glossary words are marked by themselves from `content/glossary.json`, also on the journey. Use a hard word? Add it there.
+- Every sentence ends with a full stop, except the last one of a bullet point. A test checks this.
 - Professional pages are edited in the table `pro_pages`. They cite PubMed-indexed papers or guidelines, numbered in the text and listed at the bottom.
+
+- `/research` says that we do not fund research and have not published a review yet. Never list a project or result that does not exist.
+- `/fundraise` promises free materials "in stock". It takes no money: how it is paid in is agreed with each person.
 
 **How we write:** UK English, short sentences, plain words, warm and calm. Speak to the reader as "you". Explain a medical word the first time. Say "people with IBD", not "sufferers". Cover all four UK nations when rules or benefits differ.
 
@@ -119,6 +123,7 @@ Text, with [links to our own pages](/learn/ibd-basics).
 
 - Use the colours and fonts set at the top of `site.css`. Sections 1 to 5 are the owner's original header and footer: add new styles after them.
 - `--urgent` red is only for emergencies.
+- The home page starts with people, not with the bowel: 66 drawn people, one for everyone diagnosed on an average day. The number and its source are in `content/home.json`. If the number changes, `Crowd.tsx` and its test change too.
 - The site must work with a keyboard, a screen reader, large text, high contrast, dark colours and reduced motion. Never show something by colour alone. Buttons are at least 44 pixels high.
 - It must work at 320 pixels wide.
 - After changing the 3D model, run `npm run stills` to redraw its still pictures. `npm run build:journey` makes the version that works outside this site.

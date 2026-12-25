@@ -22,7 +22,7 @@ export function GlossaryList() {
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="For example: remission" />
       </label>
       <p role="status" className="gloss-count">
-        {want ? `${found.length} ${found.length === 1 ? "word" : "words"} found` : `${ALL.length} words, in plain English`}
+        {want ? `${found.length} ${found.length === 1 ? "word" : "words"} found` : `${ALL.length} words, in plain English.`}
       </p>
       {!want && (
         <nav className="gloss-az" aria-label="Letters">

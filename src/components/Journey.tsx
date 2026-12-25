@@ -1,6 +1,7 @@
 // The journey's HTML: a readable article on its own. JourneyMount adds the 3D model and controls.
 import Link from "next/link";
 import data from "../../content/journey.json";
+import { annotateText } from "@/lib/glossary";
 import { DraftNote } from "./DraftNote";
 import { JourneyMount } from "./JourneyMount";
 import { Notebook } from "./Notebook";
@@ -9,6 +10,15 @@ import "@/journey/journey.css";
 
 const W = data.words;
 type Inside = { after: string; title: string; text: string };
+/** Plain text with its glossary words marked. */
+const G = ({ className, children }: { className?: string; children: string }) => <p className={className} dangerouslySetInnerHTML={{ __html: annotateText(children) }} />;
+const MODES = [
+  { id: "healthy", name: "Healthy", short: "Healthy" },
+  { id: "crohns", name: "Crohn\u2019s disease", short: "Crohn\u2019s" },
+  { id: "uc", name: "Ulcerative colitis", short: "Ulcerative" },
+  { id: "mc", name: "Microscopic colitis", short: "Microscopic" },
+];
+const MORE = { crohns: "/learn/crohns-disease", uc: "/learn/ulcerative-colitis", mc: "/learn/microscopic-colitis" };
 const inside = Object.entries(data.inside) as [string, Inside][];
 
 function Scene({ id, h, metres, stop, children }: { id: string; h: number; metres?: number; stop?: string; children: React.ReactNode }) {
@@ -21,8 +31,20 @@ function Scene({ id, h, metres, stop, children }: { id: string; h: number; metre
 
 export function Journey() {
   return (
-    <section id="journey" className="journey" aria-label="A journey through the bowel">
+    <section id="journey" className="journey" data-mode="healthy" aria-label="A journey through the bowel">
       <div className="j-hud">
+        <fieldset className="j-switch" data-j-switch="">
+          <legend className="sr-only">Show the gut as healthy, or with</legend>
+          {MODES.map((m) => (
+            <label key={m.id}>
+              <input type="radio" name="j-mode" value={m.id} aria-label={m.name} defaultChecked={m.id === "healthy"} />
+              <span>
+                <b className="j-long">{m.name}</b>
+                <b className="j-brief">{m.short}</b>
+              </span>
+            </label>
+          ))}
+        </fieldset>
         <div className="j-bar">
           <nav className="j-rail" data-j-rail="" aria-label="Stops on the journey">
             <ol>
@@ -50,7 +72,7 @@ export function Journey() {
             <span className="j-short" aria-hidden="true">i</span>
             <span className="j-long">Disclaimer</span>
           </button>
-          <a className="j-tool" href="#paths" data-j-go="">
+          <a className="j-tool" href="#days" data-j-go="">
             <span>Skip</span>
             <span className="j-long">the journey</span>
           </a>
@@ -61,7 +83,7 @@ export function Journey() {
         <canvas data-j-canvas="" />
         <div className="j-frame" data-j-frame="">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img data-j-still="" src="/journey/opening.webp" width={840} height={1050} alt="" fetchPriority="high" />
+          <img data-j-still="" src="/journey/opening.webp" width={840} height={1050} alt="" loading="lazy" />
         </div>
         <div className="j-logo" data-j-logo="">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -73,13 +95,13 @@ export function Journey() {
       <div className="j-story">
         <Scene id="opening" h={100}>
           <div className="j-open">
-            <h1 id="t-opening">{W.title}</h1>
+            <h2 id="t-opening">{W.title}</h2>
             <p>{W.lead}</p>
             <div className="home-actions">
               <a className="btn j-go" href="#stop-duodenum" data-j-go="">
                 {W.start}
               </a>
-              <a className="btn btn-member" href="#paths" data-j-go="">
+              <a className="btn btn-member" href="#days" data-j-go="">
                 {W.find}
               </a>
             </div>
@@ -93,14 +115,19 @@ export function Journey() {
               <article className="j-card">
                 <h2 id={`t-${s.id}`}>{s.name}</h2>
                 <p className="j-plain">{s.plain}</p>
-                <p className="j-does">{s.does.text}</p>
-                <details name={`more-${s.id}`}>
+                <G className="j-does">{s.does.text}</G>
+                {Object.entries(s.here).map(([m, h]) => (
+                  <G key={m} className={`j-text j-here j-text-${m}`}>
+                    {h.text}
+                  </G>
+                ))}
+                <details name={`more-${s.id}`} className="j-text j-text-healthy">
                   <summary>What IBD can do here</summary>
-                  <p>{s.ibd.text}</p>
+                  <G>{s.ibd.text}</G>
                 </details>
                 <details name={`more-${s.id}`} className="j-ask">
                   <summary>{s.question}</summary>
-                  <p>{s.answer.text}</p>
+                  <G>{s.answer.text}</G>
                   <p>
                     <Link href={s.answer.href}>Read more: {s.answer.label}</Link>
                   </p>
@@ -115,7 +142,12 @@ export function Journey() {
               <Scene key={extra[0]} id={extra[0]} h={210} stop={s.id}>
                 <article className="j-card">
                   <h2 id={`t-${extra[0]}`}>{extra[1].title}</h2>
-                  <p className="j-does">{extra[1].text}</p>
+                  <G className="j-does">{extra[1].text}</G>
+                  {MODES.filter((m) => m.id !== "healthy").map((m) => (
+                    <p key={m.id} className={`j-text j-here j-text-${m.id}`}>
+                      You see a healthy lining here. <Link href={MORE[m.id as keyof typeof MORE]}>Look inside a gut with {m.name.replace(/^[UM]/, (c) => c.toLowerCase())}</Link>.
+                    </p>
+                  ))}
                 </article>
               </Scene>
             ),
@@ -123,28 +155,14 @@ export function Journey() {
         })}
 
         <Scene id="compare" h={180}>
-          <div className="j-card j-compare" data-j-compare="" data-mode="healthy" data-type="inflamed">
+          <div className="j-card j-compare" data-j-compare="" data-type="inflamed">
             <h2 id="t-compare" className="sr-only">
               {W.compareTitle}
             </h2>
-            <fieldset className="j-modes">
-              <legend className="sr-only">Show on the model</legend>
-              {[
-                ["healthy", "Healthy"],
-                ["crohns", "Crohn\u2019s disease"],
-                ["uc", "Ulcerative colitis"],
-                ["mc", "Microscopic colitis"],
-              ].map(([v, label]) => (
-                <label key={v}>
-                  <input type="radio" name="j-mode" value={v} defaultChecked={v === "healthy"} />
-                  <span>{label}</span>
-                </label>
-              ))}
-            </fieldset>
-            <p className="j-text j-text-healthy">{data.compare.healthy.text}</p>
-            <p className="j-text j-text-crohns">{data.compare.crohns.text}</p>
-            <p className="j-text j-text-uc">{data.compare.uc.text}</p>
-            <p className="j-text j-text-mc">{data.compare.mc.text}</p>
+            <G className="j-text j-text-healthy">{data.compare.healthy.text}</G>
+            <G className="j-text j-text-crohns">{data.compare.crohns.text}</G>
+            <G className="j-text j-text-uc">{data.compare.uc.text}</G>
+            <G className="j-text j-text-mc">{data.compare.mc.text}</G>
             <label className="j-extent">
               How far it reaches
               <input type="range" min={0} max={100} defaultValue={45} data-j-extent="" />

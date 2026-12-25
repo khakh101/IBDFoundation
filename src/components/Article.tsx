@@ -1,5 +1,6 @@
 // The layout every written page shares, public or behind the professional sign-in.
 import Link from "next/link";
+import { annotateText } from "@/lib/glossary";
 import { PAGES } from "@/lib/navigation";
 import type { Page } from "@/lib/pages";
 import { SITE_LIVE } from "@/lib/review";
@@ -13,7 +14,7 @@ export function Article({ page, sources = false, children }: { page: Page; /** p
     <article className="page">
       <header className="page-head">
         <h1>{page.title}</h1>
-        <p className="lead">{page.lead}</p>
+        <p className="lead" dangerouslySetInnerHTML={{ __html: page.medical ? annotateText(page.lead) : page.lead }} />
         {page.medical &&
           (page.status === "reviewed" ? (
             <p className="page-review">

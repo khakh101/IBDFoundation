@@ -66,7 +66,7 @@ European guidance for children asks for a fuller set of tests than adults may ge
 
 If a child is very young when it starts, the team may suggest a genetic test. In a few children, one changed gene is the cause, and this can change the treatment.
 
-[Read more about the tests](/learn/tests-diagnosis)
+[Read more about the tests](/learn/tests-diagnosis).
 
 ## Treating Crohn's disease
 

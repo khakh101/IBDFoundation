@@ -1,4 +1,4 @@
-// The drawings of the welcome kit and the professional membership.
+// The drawings of the IBD kit and the professional membership.
 const INK = "#1B3A5C";
 const ART = {
   server: (
@@ -24,6 +24,35 @@ const ART = {
       <rect x="14" y="26" width="92" height="18" rx="8" fill="#E86A7A" />
       <path d="M26 58H70M26 70H56" stroke={INK} strokeWidth="5" strokeLinecap="round" />
       <circle cx="88" cy="66" r="9" fill="#FDECEF" stroke={INK} strokeWidth="3" />
+    </>
+  ),
+  shirt: (
+    <>
+      <path d="M42 16L14 30 22 54 34 49V104H86V49L98 54 106 30 78 16C74 28 46 28 42 16Z" fill="#FDECEF" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M60 82s-15-8-15-20a8.5 8.5 0 0 1 15-5 8.5 8.5 0 0 1 15 5c0 12-15 20-15 20z" fill="#E86A7A" />
+    </>
+  ),
+  posters: (
+    <>
+      <rect x="40" y="12" width="62" height="86" rx="5" transform="rotate(7 71 55)" fill="#FDECEF" stroke={INK} strokeWidth="4" />
+      <rect x="18" y="18" width="62" height="86" rx="5" fill="#fff" stroke={INK} strokeWidth="4" />
+      <path d="M49 62s-13-7-13-17a7.5 7.5 0 0 1 13-4 7.5 7.5 0 0 1 13 4c0 10-13 17-13 17z" fill="#E86A7A" />
+      <path d="M30 76H68M36 88H62" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+    </>
+  ),
+  bunting: (
+    <>
+      <path d="M18 38L42 45 25 72Z" fill="#E86A7A" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M48 46L72 46 60 76Z" fill="#fff" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M78 45L102 38 95 72Z" fill="#E86A7A" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d="M6 32Q60 62 114 32" fill="none" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+    </>
+  ),
+  balloons: (
+    <>
+      <path d="M42 66Q50 88 60 106M80 58Q70 86 60 106" fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round" />
+      <ellipse cx="42" cy="40" rx="21" ry="26" fill="#E86A7A" stroke={INK} strokeWidth="4" />
+      <ellipse cx="80" cy="34" rx="19" ry="24" fill="#FDECEF" stroke={INK} strokeWidth="4" />
     </>
   ),
   key: (

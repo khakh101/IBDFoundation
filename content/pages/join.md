@@ -1,6 +1,6 @@
 ---
 title: "Become a member"
-lead: "Membership is free. You get a welcome kit, a members' area online, and people who understand."
+lead: "Membership is free. You get an IBD kit, a members' area online, and people who understand."
 widget: join-form
 related:
   - /donate

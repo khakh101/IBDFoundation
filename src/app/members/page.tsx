@@ -67,9 +67,9 @@ export default async function Members() {
           </ul>
           <h2>Your membership</h2>
           <ul className="pro-list">
-            <Tile href="/members/booklet" title="What you need to know" text="The booklet from the welcome kit, to read or print." />
+            <Tile href="/members/booklet" title="What you need to know" text="The booklet from the IBD kit, to read or print." />
             <Tile href="/community/events" title="Events" text="Talks and meet-ups, online and in person." />
-            <Tile href="/members/details" title="My details" text="Address, welcome kit, newsletter, leaving." />
+            <Tile href="/members/details" title="My details" text="Address, IBD kit, newsletter, leaving." />
           </ul>
           {(until || staff) && (
             <p>

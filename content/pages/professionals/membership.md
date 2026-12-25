@@ -15,7 +15,7 @@ related:
 
 Your membership lets you order materials to hand out in your clinic, at no extra cost:
 
-- **Membership packs,** the same welcome kit our members get
+- **Membership packs,** the same IBD kit our members get
 - **Booklets, lanyards and pins** on their own, in the number you need
 
 Log in, open **Request materials**, and tell us what you need, how many, and who will hand them out. We contact you to confirm before we post anything.
@@ -35,7 +35,7 @@ We depend on donations, so an order can take longer when materials or funding ru
 
 ## What it costs
 
-**£25 for one year.** It does not renew by itself, and we remind you before it ends. The fee pays for free information and welcome kits for patients. It does not buy any influence over what we write.
+**£25 for one year.** It does not renew by itself, and we remind you before it ends. The fee pays for free information and IBD kits for patients. It does not buy any influence over what we write.
 
 ## How to join
 

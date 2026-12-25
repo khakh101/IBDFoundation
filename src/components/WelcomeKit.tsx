@@ -30,6 +30,14 @@ const PATIENT: Item[] = [
   },
 ];
 
+const FUNDRAISER: Item[] = [
+  { name: "A T-shirt", text: "To wear on the day. Tell us your size.", art: "shirt" },
+  { name: "Posters", text: "With space for your date, place and time.", art: "posters" },
+  { name: "Bunting and balloons", text: "To make a kitchen, a pub or a school hall look the part.", art: "bunting" },
+  { name: "Leaflets and booklets", text: "So that people know what IBD is and why it matters.", art: "booklets" },
+  { name: "Pins and lanyards", text: "A small thank you for your helpers.", art: "pins" },
+];
+
 const ONLINE: Item[] = [
   { name: "Medicines, explained", text: "How to take yours, what not to mix with it, and what to do about a missed dose.", art: "medicines" },
   { name: "Stool diary", text: "Tap a day in the calendar and note each visit. See your month at a glance, and print it.", art: "diary" },
@@ -43,7 +51,7 @@ const ONLINE: Item[] = [
 ];
 
 const PROFESSIONAL: Item[] = [
-  { name: "Packs for your patients", text: "Order welcome kits, booklets, lanyards and pins to hand out, free of charge. As many as you need, while stocks last.", art: "packs" },
+  { name: "Packs for your patients", text: "Order IBD kits, booklets, lanyards and pins to hand out, free of charge. As many as you need, while stocks last.", art: "packs" },
   { name: "Score calculators", text: "Mayo, UCEIS, Harvey-Bradshaw, CDAI, SES-CD and more. Each shows its sums.", art: "calculator" },
   { name: "A page for each medicine", text: "Doses, time to response, side effects with their figures, pregnancy, and the checks before and during treatment.", art: "medicines" },
   { name: "Treatment steps", text: "European (ECCO) and British (BSG) guidelines side by side.", art: "steps" },
@@ -54,9 +62,11 @@ const PROFESSIONAL: Item[] = [
   { name: "Newsletter for professionals", text: "News for your work, separate from what patients get.", art: "events" },
 ];
 
+export const FundraisePack = () => <Kit id="kit-fund" title="What we send you, for free" text="Pick what suits your plan. We send what we have in stock, and tell you if something is missing." items={FUNDRAISER} />;
+
 export const WelcomeKit = () => (
   <>
-    <Kit id="kit-post" title="By post: your welcome kit" items={PATIENT} />
+    <Kit id="kit-post" title="By post: your IBD kit" items={PATIENT} />
     <Kit id="kit-online" title="Online: in your account" text="You can save your diary, weights, medicines and questions to your account, so that you do not lose them." items={ONLINE} />
   </>
 );

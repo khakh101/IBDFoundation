@@ -1,4 +1,49 @@
 {
+  "hero": {
+    "title": "Every day, 66 people in the UK learn that they have IBD.",
+    "info": {
+      "title": "Where does 66 come from?",
+      "text": "About 25,000 people in the UK were diagnosed with IBD in 2020. That is 66 a day. The figure comes from a study by the University of Nottingham for Crohn's & Colitis UK. In all, more than 500,000 people in the UK live with IBD."
+    },
+    "text": "We want every one of them to have an easier journey through those first weeks and months: clear answers, practical help, and people who understand.",
+    "ibd": "IBD is inflammatory bowel disease: Crohn's disease, ulcerative colitis and microscopic colitis.",
+    "start": "I was just diagnosed",
+    "join": "Become a member, free",
+    "art": "66 people, one for everyone who is diagnosed on an average day."
+  },
+  "how": {
+    "title": "How we help",
+    "items": [
+      {
+        "art": "booklets",
+        "title": "Clear answers",
+        "text": "Guides in plain words, from the first symptom to surgery, with a week-by-week plan for your first 30 days.",
+        "link": "Your first 30 days",
+        "href": "/support/first-30-days"
+      },
+      {
+        "art": "packs",
+        "title": "A free IBD kit",
+        "text": "A booklet, a radar key for accessible toilets, a toilet card and more, sent to members by post.",
+        "link": "See what is in it",
+        "href": "/join"
+      },
+      {
+        "art": "planner",
+        "title": "Ready for your appointment",
+        "text": "Pick the questions that matter to you, write your own, and take the list with you.",
+        "link": "Plan an appointment",
+        "href": "/support/appointment-planner"
+      },
+      {
+        "art": "chat",
+        "title": "Someone to write to",
+        "text": "Members can write to our volunteers in the live chat. If nobody is there, we email you when there is an answer.",
+        "link": "All the ways to reach us",
+        "href": "/support/help-centre"
+      }
+    ]
+  },
   "paths": {
     "title": "What brings you here today?",
     "items": [
@@ -84,7 +129,7 @@
   },
   "trust": {
     "title": "Why you can trust this",
-    "text": "And where you should not yet: many pages are still waiting for a medical reviewer. They say so at the top.",
+    "text": "We are open about what is not finished, too: many pages are still waiting for a medical reviewer. They say so at the top.",
     "points": [
       {
         "title": "No industry money",
@@ -106,7 +151,7 @@
     "link": "About professional membership"
   },
   "involved": {
-    "title": "Join us",
-    "text": "Membership is free and comes with a welcome kit. You do not have to pay anything, now or later."
+    "title": "Be there for the next 66",
+    "text": "Membership is free and comes with an IBD kit. If you would like to do more, bake a cake, run a race or sponsor a kit for somebody who has just been diagnosed."
   }
 }
