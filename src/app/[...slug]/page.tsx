@@ -3,8 +3,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Article } from "@/components/Article";
+import { isApproved } from "@/lib/approvals";
 import { PAGES } from "@/lib/navigation";
 import { readPage } from "@/lib/pages";
+import { textNow } from "@/lib/reviews";
 
 type Props = { params: Promise<{ slug: string[] }> };
 
@@ -26,6 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ContentPage({ params }: Props) {
-  const page = load(await hrefOf(params));
-  return <Article page={page} />;
+  const href = await hrefOf(params);
+  const page = load(href);
+  return <Article page={page} approved={!!page.medical && (await isApproved(textNow(href.slice(1))))} />;
 }

@@ -1,7 +1,8 @@
 "use server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { APPROVALS } from "@/lib/approvals";
 import { email } from "@/lib/forms";
 import { invitation } from "@/lib/letters";
 import { sendMail } from "@/lib/mail";
@@ -69,6 +70,7 @@ export async function sendReview(_: Verdict, f: FormData): Promise<Verdict> {
     console.error("review was not saved", error?.code ?? data);
     return "error";
   }
+  updateTag(APPROVALS); // the draft note on the site follows
   revalidatePath("/staff");
   redirect(`/staff?show=review&said=${verdict}`);
 }
@@ -76,9 +78,11 @@ export async function sendReview(_: Verdict, f: FormData): Promise<Verdict> {
 export async function settleReview(f: FormData) {
   const { error } = (await (await proClient())?.from("page_reviews").update({ handled: f.get("handled") === "yes" }).eq("id", z.uuid().parse(f.get("id")))) ?? { error: null };
   if (error) console.error("page_reviews was not changed", error.code);
+  updateTag(APPROVALS); // the draft note on the site follows
   revalidatePath("/staff");
 }
 export async function checkReviewer(f: FormData) {
   await (await proClient())?.rpc("check_reviewer", { p_email: email.parse(f.get("email")), p_gmc: String(f.get("gmc")) });
+  updateTag(APPROVALS); // the draft note on the site follows
   revalidatePath("/staff");
 }

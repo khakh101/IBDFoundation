@@ -36,9 +36,11 @@ const logo = uri("public/brand/ibd-logo-lockup.svg", "image/svg+xml");
 const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
 const page = await browser.newPage();
 await page.emulateMedia({ media: "print" });
-fs.mkdirSync(out, { recursive: true });
+fs.mkdirSync(`${out}approved`, { recursive: true });
 const pages = {};
-for (const { file, title, html } of mod.exports.all) {
+const DRAFT = "Draft, awaiting medical review. ";
+// each one twice: with the draft note, and for when a doctor has approved it on the team desk
+for (const { file, title, html, dir } of mod.exports.all.flatMap((l) => [{ ...l, dir: "" }, { ...l, dir: "approved/", html: l.html.replaceAll(DRAFT, "") }])) {
   await page.setContent(`<!doctype html><html lang="en-GB"><title>${title}</title><style>${css}</style><body>${html.replaceAll('src="logo"', `src="${logo}"`)}</body></html>`);
   await page.evaluate(() => document.fonts.ready);
   const { boxes, over } = await page.evaluate(() => {
@@ -72,7 +74,7 @@ for (const { file, title, html } of mod.exports.all) {
   doc.setProducer("IBD Foundation");
   doc.setCreator("ibdfoundation.com");
   pages[file] = doc.getPageCount();
-  fs.writeFileSync(`${out}${file}.pdf`, await doc.save());
+  fs.writeFileSync(`${out}${dir}${file}.pdf`, await doc.save());
 }
 await browser.close();
 fs.writeFileSync(`${out}built.json`, JSON.stringify({ key, pages }, null, 2) + "\n");

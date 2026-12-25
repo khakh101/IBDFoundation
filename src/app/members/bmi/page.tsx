@@ -10,7 +10,7 @@ export default async function Page() {
   await memberOnly();
   const kept = await mySaves();
   return (
-    <ToolPage title="BMI and weight tracker" lead="For adults. Not for use in pregnancy, or if you have or had an eating disorder." status="needs-review">
+    <ToolPage title="BMI and weight tracker" lead="For adults. Not for use in pregnancy, or if you have or had an eating disorder." medical="text/bmi">
       <Bmi kept={kept} />
     </ToolPage>
   );

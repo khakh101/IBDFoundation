@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Article } from "@/components/Article";
 import { VerdictForm } from "@/components/ReviewForms";
+import { Bmi } from "@/components/tools/Bmi";
 import { Foods } from "@/components/tools/Foods";
 import { Medicines } from "@/components/tools/Medicines";
 import { Widget } from "@/components/Widget";
@@ -51,7 +52,7 @@ export default async function ReviewOne({ params }: { params: Promise<{ key: str
         )}
       </section>
       {page ? (
-        <Article page={{ ...page, form: undefined, related: [] }} sources />
+        <Article page={{ ...page, form: undefined, related: [] }} sources approved={state === "approved"} />
       ) : (
         <article className="page">
           <header className="page-head">
@@ -63,6 +64,7 @@ export default async function ReviewOne({ params }: { params: Promise<{ key: str
             </p>
           )}
           {key === "text/medicines" && <Medicines kept={{ on: false, rows: {} }} />}
+          {key === "text/bmi" && <Bmi kept={{ on: false, rows: {} }} />}
           {key === "text/nutrients" && <Foods />}
           {["days", "faq", "glossary"].map((w) => key === `text/${w}` && <Widget key={w} name={w} />)}
           {(leaflet || text) && (

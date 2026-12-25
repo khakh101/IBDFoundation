@@ -1,7 +1,7 @@
 export type Item = { key: string; group: string; title: string; /** where visitors read it */ href?: string; version: string };
 export type Review = {
   id: string; page: string; title: string; version: string; verdict: "approved" | "changes"; comment: string; links: string[]; wording_only: boolean;
-  reviewer: string; gmc: string; handled: boolean; created_at: string;
+  reviewer: string; gmc: string; /** a founder has checked the number */ trusted: boolean; handled: boolean; created_at: string;
 };
 export type State = "waiting" | "asked" | "again" | "approved" | "old";
 export const STATES: Record<State, string> = { asked: "Changes requested", again: "Changed, please look again", old: "Approved, but the text has changed since", waiting: "Waiting for a doctor", approved: "Approved" };

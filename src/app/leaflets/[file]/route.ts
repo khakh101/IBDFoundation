@@ -7,7 +7,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ file: st
   const paid = !!me?.until && me.until >= new Date().toISOString().slice(0, 10);
   if (!me?.member && !me?.staff && !paid) return Response.redirect(new URL("/sign-in", req.url), 303);
   const { file } = await params;
-  const pdf = leaflet(file);
+  const pdf = await leaflet(file);
   if (!pdf) return new Response("Not found", { status: 404 });
   const how = new URL(req.url).searchParams.has("save") ? "attachment" : "inline";
   return new Response(new Uint8Array(pdf), {

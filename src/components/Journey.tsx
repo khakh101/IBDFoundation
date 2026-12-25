@@ -2,6 +2,8 @@
 import Link from "next/link";
 import data from "../../content/journey.json";
 import { annotateText } from "@/lib/glossary";
+import { isApproved } from "@/lib/approvals";
+import { textNow } from "@/lib/reviews";
 import { DraftNote } from "./DraftNote";
 import { JourneyMount } from "./JourneyMount";
 import { Notebook } from "./Notebook";
@@ -29,7 +31,8 @@ function Scene({ id, h, metres, stop, children }: { id: string; h: number; metre
   );
 }
 
-export function Journey() {
+export async function Journey() {
+  const approved = await isApproved(textNow("text/journey"), textNow("text/passages"));
   return (
     <section id="journey" className="journey" data-mode="healthy" aria-label="A journey through the bowel">
       <div className="j-hud">
@@ -135,7 +138,7 @@ export function Journey() {
                 <button type="button" className="j-save" data-ask={s.question}>
                   Add to my questions
                 </button>
-                <DraftNote />
+                <DraftNote approved={approved} />
               </article>
             </Scene>,
             extra && (
@@ -192,7 +195,7 @@ export function Journey() {
               <Wall kind="uc" />
               <Microscope />
             </div>
-            <DraftNote />
+            <DraftNote approved={approved} />
           </div>
         </Scene>
 

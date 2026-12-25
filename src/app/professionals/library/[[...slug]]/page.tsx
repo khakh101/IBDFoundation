@@ -5,9 +5,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Article } from "@/components/Article";
 import { LogOut, ProClosed, ProTabs } from "@/components/ProFrame";
+import { isApproved } from "@/lib/approvals";
 import { day, endless } from "@/lib/members";
 import { renderPage } from "@/lib/pages";
 import { membership } from "@/lib/pro";
+import { bookNow } from "@/lib/reviews";
 
 /** pro_pages.place 100 to 199 is on the first shelf, 200 to 299 on the second, and so on */
 const SHELVES = ["Score calculators", "Treatment steps", "Medicines", "Risk and safety", "For your clinic"];
@@ -30,7 +32,7 @@ export default async function Library({ params }: Props) {
         <p className="pro-back">
           <Link href="/professionals/library">Professional library</Link>
         </p>
-        <Article page={renderPage(data.body, { glossary: false })} sources />
+        <Article page={renderPage(data.body, { glossary: false })} sources approved={await isApproved(bookNow(slug[0], data.body))} />
       </>
     );
   }

@@ -8,7 +8,7 @@ import { ContactForm } from "./ContactForm";
 import { ScoreTool } from "./ScoreTool";
 import { Widget } from "./Widget";
 
-export function Article({ page, sources = false, children }: { page: Page; /** professionals see what a page is based on */ sources?: boolean; children?: React.ReactNode }) {
+export function Article({ page, sources = false, approved = false, children }: { page: Page; /** professionals see what a page is based on */ sources?: boolean; /** by a doctor on the team desk, as it stands now */ approved?: boolean; children?: React.ReactNode }) {
   const related = (page.related ?? []).map((href) => PAGES.find((p) => p.href === href)).filter((p) => !!p);
   return (
     <article className="page">
@@ -21,7 +21,7 @@ export function Article({ page, sources = false, children }: { page: Page; /** p
               Medically reviewed by {page.reviewer}, {page.reviewedOn}.
             </p>
           ) : (
-            !SITE_LIVE && <p className="page-review page-draft">Draft. A medical reviewer has not checked this page yet, so please do not rely on it for decisions about care.</p>
+            !SITE_LIVE && !approved && <p className="page-review page-draft">Draft. A medical reviewer has not checked this page yet, so please do not rely on it for decisions about care.</p>
           ))}
       </header>
       {page.headings.length > 3 && (

@@ -16,6 +16,7 @@ export function ReviewCard({ r, settle }: { r: Review; /** founders only */ sett
       <p>
         {r.reviewer}, GMC {r.gmc}, <time dateTime={r.created_at}>{day(r.created_at)}</time>
       </p>
+      {r.verdict === "approved" && !r.trusted && <p>The GMC number was not checked yet, so the page still says Draft.</p>}
       {r.comment && <blockquote>{r.comment}</blockquote>}
       {r.links.length > 0 && (
         <ul className="rv-links">
