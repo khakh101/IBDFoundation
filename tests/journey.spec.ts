@@ -156,6 +156,14 @@ test("the journey can be paused and skipped", async ({ page }) => {
   await expect(page.locator("#days-t")).toBeInViewport();
 });
 
+test("a stop is whole on the screen when its address is opened without the script", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 568 }, reducedMotion: "reduce" });
+  await page.goto("/#stop-duodenum");
+  const card = page.locator("#stop-duodenum .j-card");
+  await expect.poll(async () => { const b = (await card.boundingBox())!; return b.y > 0 && b.y + b.height <= 569; }).toBe(true);
+  await page.close();
+});
+
 test("cards fit between the bar and the edge, even opened on a small phone", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 320, height: 568 });

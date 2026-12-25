@@ -16,6 +16,8 @@
 
 .j-story{position:relative;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
 .j-scene{height:calc(var(--h)*1vh);height:calc(var(--h)*1svh)}
+/* a stop chosen before the script runs, or by its address, lands where goTo() in index.ts would: 30% in */
+.j-scene{scroll-margin-top:calc((100 - var(--h))*.3svh - var(--top,121px) - 16px)}
 .j-stick{position:sticky;top:0;height:100vh;height:100svh;max-width:1200px;margin:0 auto;padding:calc(var(--top,121px) + 96px) 20px 104px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .j-card,.j-open{pointer-events:auto}
 .j-open{width:min(100%,520px)}
