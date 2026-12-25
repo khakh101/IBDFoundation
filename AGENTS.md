@@ -138,6 +138,8 @@ Text, with [links to our own pages](/learn/ibd-basics).
 
 **Kinds of account.** Members (patients, carers, supporters) have `/members`. Both kinds, and the team, can open the PDFs at `/leaflets/<name>.pdf`. Professionals who have paid have `/professionals/library`. The team has `/staff`. People log in with an email address and password, chosen once through an emailed link.
 
+**Doctors who review.** Founders invite them (Team, on the desk). They have the task `review`, give their name, photo and GMC number, and then approve a text or request changes with links to papers. Each review is tied to the version of the text, so a later change shows as "changed since". What must be reviewed is listed in `src/lib/reviews.ts`; keep it in step with `scripts/check-review.mjs`. An approval on the desk does not change a page: `status`, `reviewer` and `reviewedOn` in the file still do. Before setting them, check that the approval is for this version and that the number was checked.
+
 **The team** has single permissions, given by a founder and with an end date if wished. Founders can do everything.
 
 **The database decides who may see what, not the pages.** Hiding a button protects nothing.

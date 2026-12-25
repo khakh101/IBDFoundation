@@ -3,6 +3,7 @@ import { among, doubles, people, type Account, type Signup } from "../src/lib/au
 import { trend } from "../src/lib/bmi";
 import { sayDay, severe, sumMonth, weeks } from "../src/lib/diary";
 import { dueReminder } from "../src/lib/members";
+import { papers, stateOf, type Review } from "../src/lib/review-state";
 import { issueHtml } from "../src/lib/issue";
 
 const signup = (email: string, more: Partial<Signup> = {}): Signup => ({ email, status: "confirmed", since: "2026-12-01", linked_to: null, ...more });
@@ -70,6 +71,19 @@ test("only people with IBD are promised the key", async ({ page }) => {
   await why.selectOption("family");
   await expect(page.locator("#join .choice")).toContainText("In yours: a member card, a lanyard and a pin.");
   await expect(page.locator(".kit li", { hasText: "What you need to know" })).toHaveCount(0);
+});
+
+test("a review counts for the text it was given for, and an open request is not lost", () => {
+  const item = { key: "learn/x", group: "", title: "X", version: "b" };
+  const r = (o: Partial<Review>) => ({ page: "learn/x", version: "b", verdict: "approved", handled: false, ...o }) as Review;
+  expect(stateOf(item, []).state).toBe("waiting");
+  expect(stateOf(item, [r({})]).state).toBe("approved");
+  expect(stateOf(item, [r({ version: "a" })]).state).toBe("old");
+  expect(stateOf(item, [r({}), r({ verdict: "changes" })]).state).toBe("asked");
+  expect(stateOf(item, [r({ verdict: "changes", handled: true })]).state).toBe("again");
+  expect(papers("10.1000/xyz123\nhttps://pubmed.ncbi.nlm.nih.gov/1/")).toEqual(["https://doi.org/10.1000/xyz123", "https://pubmed.ncbi.nlm.nih.gov/1/"]);
+  expect(papers("javascript:alert(1)")).toBeNull();
+  expect(papers("")).toEqual([]);
 });
 
 test("the diary sums up a day and a month", () => {

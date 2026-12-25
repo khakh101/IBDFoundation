@@ -7,6 +7,7 @@ export const PARTS = {
   professionals: { tab: "Professionals", may: "Add and renew professionals" },
   materials: { tab: "Material requests", may: "Handle material requests" },
   newsletter: { tab: "Newsletter", may: "Manage and send the newsletter" },
+  review: { tab: "Page reviews", may: "Review medical pages (doctors with a GMC number)" },
   feedback: { tab: "Page feedback", may: "Read page feedback" },
 } as const;
 export type Part = keyof typeof PARTS | "team";

@@ -64,6 +64,28 @@ export const renewal = (first: string, until: string, ended: boolean): Letter =>
   end: "You get this email because you are a member of IBD Foundation and your year is ending. We write at most twice about it.",
 });
 
+/** From a founder to a doctor. */
+export const invitation = (name: string): Letter => ({
+  subject: "An invitation to review our medical pages",
+  title: "Will you check our pages?",
+  art: "news",
+  lines: [
+    `Hello ${name},`,
+    "IBD Foundation would like you to join as a medical reviewer. You check whether our texts are correct, and approve them or tell us what to change.",
+    "Press the button and enter this email address. We then send you a second email, where you choose your password.",
+  ],
+  link: { label: "Open my account", path: "/sign-in/new" },
+  box: {
+    title: "How it works",
+    rows: [
+      { art: "phone", title: "1. Tell us who you are", text: "Your full name, a photo, your GMC number, your role and any conflicts of interest." },
+      { art: "booklets", title: "2. Read a text with its sources", text: "Pick any page. You do not have to do them all." },
+      { art: "chat", title: "3. Approve it, or ask for changes", text: "Write what should change, with links to the papers." },
+    ],
+  },
+  end: "You get this email because a founder of IBD Foundation invited you. If you did not expect it, you can ignore it.",
+});
+
 // about the live chat, to the team and to the member; never what was written
 export const chatWaiting: Letter = {
   subject: "A member is waiting in the live chat",

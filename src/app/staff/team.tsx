@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { InviteForm } from "@/components/ReviewForms";
 import { day, today } from "@/lib/members";
 import { PARTS, type StaffMember } from "@/lib/staff";
 import { removeStaff, saveStaff } from "./actions";
@@ -12,6 +13,7 @@ export async function Team({ me, edit }: { me: Me; edit?: string }) {
   const one = list.find((s) => s.email === edit);
   return (
     <>
+      {!one && <InviteForm />}
       <form className="contact team-form" action={saveStaff} key={one?.email ?? "new"}>
         <h2>{one ? `Change ${one.name || one.email}` : "Add somebody"}</h2>
         <div className="contact-row">

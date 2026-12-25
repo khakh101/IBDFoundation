@@ -25,6 +25,7 @@ When you log in, we set the cookies that keep you logged in, and one that tells 
 - **Live chat:** what you write, and when. Volunteers see your first name and the first letter of your surname, not your email address. If nobody is there, we email our team that somebody is waiting, without your name or your words. If you have left when we answer, we email you that there is an answer. You can delete the conversation yourself, for you and for us
 - **Contact form:** your name, email address, topic and message. We use them only to answer you or to write a letter you asked for
 - **"Was this page useful?"** Your answers and your comment, without your name or address. Our team reads them to improve the page
+- **Doctors who review our pages:** full name, email address, photo, GMC number, role, place of work and conflicts of interest. Only our founders see these details. The name and GMC number are kept with each review, also after a doctor leaves, so that we can show who checked a text
 - **Professional members:** your email address, your name, and the date your membership is paid until. If you request materials: your organisation, phone number, delivery address, who hands them out, and what you asked for. We use these only to confirm and send your order
 - **Your password.** It is stored in a scrambled form that we cannot read
 

@@ -10,11 +10,12 @@ import { can, PARTS, type Part } from "@/lib/staff";
 import { FeedbackList, MemberList, MessageList, ProList, RequestList } from "./lists";
 import { Newsletter } from "./newsletter";
 import { Numbers } from "./numbers";
+import { Reviews } from "./reviews";
 import { Team } from "./team";
 
 export const metadata: Metadata = { title: "Team desk", robots: { index: false } };
 
-export default async function Staff({ searchParams }: { searchParams: Promise<{ show?: string; done?: string; edit?: string }> }) {
+export default async function Staff({ searchParams }: { searchParams: Promise<{ show?: string; done?: string; edit?: string; said?: string; profile?: string }> }) {
   const me = await account();
   if (!me) redirect("/sign-in");
   const staff = me.staff;
@@ -53,6 +54,7 @@ export default async function Staff({ searchParams }: { searchParams: Promise<{ 
       {show === "professionals" && <ProList me={me} />}
       {show === "materials" && <RequestList me={me} />}
       {show === "newsletter" && <Newsletter me={me} />}
+      {show === "review" && <Reviews me={me} said={q.said} profile={q.profile === "1"} />}
       {show === "team" && <Team me={me} edit={q.edit} />}
       <form action={signOut} className="signout home-actions">
         <Link className="btn btn-member" href="/sign-in/password">

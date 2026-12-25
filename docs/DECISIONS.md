@@ -49,3 +49,5 @@
 - **The welcome email does not say which kit somebody gets.** Anyone can type anyone's address into the join form, and the kind of kit would tell that person about somebody's health.
 - **Reminders use a first name** because they go only to members. The date is noted before the email leaves, and taken back if it fails, so nobody gets the same one twice.
 - **Pictures in emails** are the same files for everybody, on our own site. They do not count who opens them.
+- **Reviews by doctors** copy the name and GMC number into each review, so the record stays true after somebody leaves. A changed name or number has to be looked up again by a founder. A request for changes needs a paper, unless it is only about wording. An open request counts even if somebody else approves the same text.
+- **Reviewers' photos** are made small in the browser and kept in the table, not in a public store. Only founders see them.
