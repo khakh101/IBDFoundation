@@ -152,6 +152,13 @@
   },
   "involved": {
     "title": "Be there for the next 66",
-    "text": "Membership is free and comes with an IBD kit. If you would like to do more, bake a cake, run a race or sponsor a kit for somebody who has just been diagnosed."
+    "text": "Tomorrow, around 66 more people in the UK will learn that they have IBD. There is a place for you beside them.",
+    "you": "You?",
+    "art": "A row of people with cakes, parcels, posters and mugs of tea. One place in the middle is still free, for you.",
+    "ways": [
+      { "id": "join", "art": "card", "href": "/join", "title": "Join us", "text": "For everyone who lives with IBD, and everyone who loves somebody who does. It is free and comes with an IBD kit.", "link": "Become a member" },
+      { "id": "fund", "art": "bunting", "href": "/fundraise", "title": "Do something fun", "text": "Bake a cake, run a race, hold a quiz. We send you free materials and help you make it work.", "link": "Fundraise for us" },
+      { "id": "gift", "art": "packs", "href": "/donate", "title": "Send a parcel", "text": "A radar key, a toilet card, a booklet: an IBD kit makes the first days out a little easier.", "link": "See what a gift does" }
+    ]
   }
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Art, type ArtName } from "@/components/KitArt";
-import { Crowd } from "@/components/Crowd";
+import { Crowd, NextCrowd } from "@/components/Crowd";
 import { Journey } from "@/components/Journey";
 import { DaysMount } from "@/components/DaysMount";
 import { outsideOnly } from "@/lib/navigation";
@@ -133,19 +133,23 @@ export default function Home() {
       </section>
 
       <section className="h-involved" aria-labelledby="inv-t">
-        <h2 id="inv-t">{involved.title}</h2>
-        <p>{involved.text}</p>
-        <div className="home-actions">
-          <Link className="btn btn-member when-out" href="/join">
-            Become a Member
-          </Link>
-          <Link className="btn btn-member" href="/fundraise">
-            Fundraise for us
-          </Link>
-          <Link className="btn btn-member" href="/donate">
-            See what a gift does
-          </Link>
+        <div className="h-involved-in">
+          <h2 id="inv-t">{involved.title}</h2>
+          <p className="next-lead">{involved.text}</p>
+          <ul className="next-ways">
+            {involved.ways.map((w) => (
+              <li key={w.id} className={w.id === "join" ? "to-join when-out" : `to-${w.id}`}>
+                <Link href={w.href}>
+                  <Art name={w.art as ArtName} />
+                  <strong>{w.title}</strong>
+                  <span>{w.text}</span>
+                  <em>{w.link}</em>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
+        <NextCrowd label={involved.art} you={involved.you} />
       </section>
     </>
   );

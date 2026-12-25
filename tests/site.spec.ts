@@ -39,13 +39,20 @@ test("the menu is sorted into named groups, and shows where you are", async ({ p
 test("the home page opens with the people we are here for", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("66");
-  await expect(page.locator(".crowd-one")).toHaveCount(66);
+  await expect(page.locator(".h-hero .crowd-one")).toHaveCount(66);
   const info = page.getByRole("button", { name: "Where does 66 come from?" });
   await info.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#gl-tip")).toContainText("University of Nottingham");
   await page.keyboard.press("Escape");
   await expect(page.locator("#gl-tip")).toBeHidden();
+});
+
+test("the home page ends with a free place, and three ways to take it", async ({ page }) => {
+  await page.goto("/");
+  const end = page.locator(".h-involved");
+  await expect(end.getByRole("img", { name: /still free, for you/ })).toBeVisible();
+  expect(await end.getByRole("link").evaluateAll((a) => a.map((x) => x.getAttribute("href")))).toEqual(["/join", "/fundraise", "/donate"]);
 });
 
 test("every sentence outside a list ends with a full stop", async ({ page }) => {
