@@ -2,7 +2,9 @@
 // cannot reveal more.
 import Link from "next/link";
 import { MATERIALS, share, type MaterialRequest } from "@/lib/materials";
-import { day, daysUntil, type Member } from "@/lib/members";
+import { canMail } from "@/lib/mail";
+import { day, daysUntil, dueReminder, hasIbd, kitFor, type Member } from "@/lib/members";
+import { Remind } from "@/components/Remind";
 import type { account } from "@/lib/pro";
 import { kitPosted, moveRequest, savePro, settle } from "./actions";
 
@@ -70,7 +72,7 @@ export async function MessageList({ me, done }: { me: Me; done: boolean }) {
 }
 
 export async function MemberList({ me }: { me: Me }) {
-  const { data } = await me.db.from("members").select("email,first_name,last_name,reason,address,postcode,wants_kit,kit_sent_on,renews_on,joined_on").order("joined_on").limit(1000);
+  const { data } = await me.db.from("members").select("email,first_name,last_name,reason,address,postcode,wants_kit,kit_sent_on,reminded_on,renews_on,joined_on").order("joined_on").limit(1000);
   const list = (data ?? []) as Member[];
   const kits = list.filter((m) => m.wants_kit && !m.kit_sent_on);
   const ending = list.filter((m) => daysUntil(m.renews_on) <= 30).sort((a, b) => a.renews_on.localeCompare(b.renews_on));
@@ -89,7 +91,9 @@ export async function MemberList({ me }: { me: Me }) {
               <br />
               {m.postcode}
             </address>
-            <p>{m.reason === "ibd" ? "With the toilet card." : "Without the toilet card: this member has not told us that they have IBD."}</p>
+            <p>
+              <strong>{hasIbd(m.reason) ? "Kit for people with IBD" : "Kit for supporters"}:</strong> {kitFor(m.reason)}.{!hasIbd(m.reason) && " No key and no toilet card: this member has not told us that they have IBD."}
+            </p>
             <form action={kitPosted}>
               <input type="hidden" name="email" value={m.email} />
               <button className="btn btn-member">Posted today</button>
@@ -98,13 +102,14 @@ export async function MemberList({ me }: { me: Me }) {
         ))}
       </ul>
       <h2>Memberships ending within 30 days, or ended</h2>
-      <p>Until automatic emails are set up, write to these members and ask them to log in and renew. It is free.</p>
+      <Remind due={list.filter(dueReminder).length} ready={canMail()} />
       {!ending.length && <Nothing />}
       <ul className="desk">
         {ending.map((m) => (
           <li key={m.email}>
             <p>
               <strong>{day(m.renews_on)}</strong> {m.first_name} {m.last_name}, <a href={`mailto:${m.email}`}>{m.email}</a>
+              {m.reminded_on && `. Reminded on ${day(m.reminded_on)}.`}
             </p>
           </li>
         ))}

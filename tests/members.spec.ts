@@ -97,7 +97,7 @@ test("only the general contact form asks for a topic", async ({ page }) => {
 });
 
 test("the members' area and the staff page need a login", async ({ page }) => {
-  for (const href of ["/members", "/members/booklet", "/members/leaflets", "/leaflets/my-flare-plan.pdf", "/leaflets/crohns-disease.pdf?save=1", "/members/medicines", "/members/foods", "/members/diary", "/members/bmi", "/members/chat", "/members/questions", "/members/details", "/staff"]) {
+  for (const href of ["/members", "/members/leaflets", "/leaflets/my-flare-plan.pdf", "/leaflets/crohns-disease.pdf?save=1", "/members/medicines", "/members/foods", "/members/diary", "/members/bmi", "/members/chat", "/members/questions", "/members/details", "/staff"]) {
     await page.goto(href);
     await expect(page, href).toHaveURL(/\/sign-in/);
   }

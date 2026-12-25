@@ -5,7 +5,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { signOut } from "@/app/sign-in/actions";
 import { MemberCard } from "@/components/MemberCard";
-import { day, daysUntil, endless } from "@/lib/members";
+import { day, daysUntil, endless, hasIbd } from "@/lib/members";
 import { account } from "@/lib/pro";
 import { wallets } from "@/lib/wallet";
 import { KeepHistory } from "@/components/tools/Keep";
@@ -49,7 +49,7 @@ export default async function Members() {
             </section>
           )}
 
-          {m.reason === "ibd" && left >= 0 && <MemberCard name={`${m.first_name} ${m.last_name}`} until={endless(m.renews_on) ? null : day(m.renews_on)} wallet={wallets()} />}
+          {left >= 0 && <MemberCard ibd={hasIbd(m.reason)} name={`${m.first_name} ${m.last_name}`} until={endless(m.renews_on) ? null : day(m.renews_on)} wallet={wallets()} />}
 
           {kept && <KeepHistory kept={kept} />}
 
@@ -68,7 +68,6 @@ export default async function Members() {
           <h2>Your membership</h2>
           <ul className="pro-list">
             <Tile href="/members/leaflets" title="Leaflets and charts" text="PDFs to type into or print: your condition, stool charts, flare plan, emergency card." />
-            <Tile href="/members/booklet" title="What you need to know" text="The booklet from the IBD kit, to read or print." />
             <Tile href="/community/events" title="Events" text="Talks and meet-ups, online and in person." />
             <Tile href="/members/details" title="My details" text="Address, IBD kit, newsletter, leaving." />
           </ul>

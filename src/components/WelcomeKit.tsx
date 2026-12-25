@@ -2,31 +2,21 @@
 import { Art, type ArtName } from "./KitArt";
 
 type Item = { name: string; text: string; art: ArtName };
-const PATIENT: Item[] = [
+const LANYARD: Item = { name: "Lanyard", text: "Keeps your card to hand when there is no time to look for it.", art: "lanyards" };
+const PIN: Item = { name: "Pin", text: "A small sign for those who know, and a way to start a conversation if you want one.", art: "pins" };
+const KITS: { who: string; items: Item[] }[] = [
   {
-    name: "What you need to know",
-    text: "A small A5 booklet with the essentials: your condition, your medicines, the danger signs and who to call. Members can also read and print it online.",
-    art: "booklets",
+    who: "If you have IBD",
+    items: [
+      { name: "Toilet card", text: "It asks staff to let you use a toilet urgently. Shops and cafés do not have to agree, but many do.", art: "card" },
+      { name: "Radar key", text: "Opens locked accessible toilets across the UK that are part of the National Key Scheme.", art: "key" },
+      LANYARD,
+      PIN,
+    ],
   },
   {
-    name: "Toilet card, if you have IBD",
-    text: "It asks staff to let you use a toilet urgently. Shops and cafés do not have to agree, but many do.",
-    art: "card",
-  },
-  {
-    name: "Radar key",
-    text: "Opens locked accessible toilets across the UK that are part of the National Key Scheme.",
-    art: "key",
-  },
-  {
-    name: "Lanyard",
-    text: "Keeps your card or key to hand when there is no time to look for it.",
-    art: "lanyards",
-  },
-  {
-    name: "Pin",
-    text: "A small sign for those who know, and a way to start a conversation if you want one.",
-    art: "pins",
+    who: "If you do not have IBD",
+    items: [{ name: "Member card", text: "A simple card with your name. It shows that you stand beside people with IBD.", art: "member" }, LANYARD, PIN],
   },
 ];
 
@@ -45,7 +35,7 @@ const ONLINE: Item[] = [
   { name: "BMI and weight tracker", text: "Save your weight and see how much you have lost or gained, and when to tell your team.", art: "weight" },
   { name: "Foods and vitamins", text: "Iron, B12, vitamin D and more: where to find them.", art: "food" },
   { name: "Live chat", text: "Write to our volunteers. If nobody is there, we email you when there is an answer.", art: "chat" },
-  { name: "Card on your phone", text: "Your toilet card in one tap, if you have IBD.", art: "phone" },
+  { name: "Card on your phone", text: "Your card in one tap. For people with IBD it asks for a toilet.", art: "phone" },
   { name: "Appointment planner", text: "Your questions in one list, ready for the day.", art: "planner" },
   { name: "Letter of support", text: "For a Blue Badge, PIP, work or school.", art: "letter" },
   { name: "Events and newsletter", text: "Talks and meet-ups, and news that fits why you joined.", art: "events" },
@@ -68,7 +58,16 @@ export const FundraisePack = () => <Kit id="kit-fund" title="What we send you, f
 
 export const WelcomeKit = () => (
   <>
-    <Kit id="kit-post" title="On paper: your IBD kit" items={PATIENT} />
+    <section className="kit" aria-labelledby="kit-post">
+      <h2 id="kit-post">By post: your IBD kit</h2>
+      <p>Family, friends, carers and supporters get one too.</p>
+      {KITS.map((k) => (
+        <div key={k.who} className="kit-who">
+          <h3>{k.who}</h3>
+          <Items items={k.items} tag="h4" />
+        </div>
+      ))}
+    </section>
     <Kit id="kit-online" title="Online: in your account" text="You can save your diary, weights, medicines and questions to your account, so that you do not lose them." items={ONLINE} />
   </>
 );
@@ -79,15 +78,21 @@ function Kit({ id, title, text, items }: { id: string; title: string; text?: str
     <section className="kit" aria-labelledby={id}>
       <h2 id={id}>{title}</h2>
       {text && <p>{text}</p>}
-      <ul>
-        {items.map((i) => (
-          <li key={i.name}>
-            <Art name={i.art} />
-            <h3>{i.name}</h3>
-            <p>{i.text}</p>
-          </li>
-        ))}
-      </ul>
+      <Items items={items} />
     </section>
+  );
+}
+
+function Items({ items, tag: Name = "h3" }: { items: Item[]; tag?: "h3" | "h4" }) {
+  return (
+    <ul>
+      {items.map((i) => (
+        <li key={i.name}>
+          <Art name={i.art} />
+          <Name>{i.name}</Name>
+          <p>{i.text}</p>
+        </li>
+      ))}
+    </ul>
   );
 }

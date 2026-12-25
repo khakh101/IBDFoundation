@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { REASONS } from "@/lib/members";
+import { hasIbd, kitFor, REASONS } from "@/lib/members";
 import { done, sendForm, type FormResult } from "@/lib/send-form";
 
 const MESSAGES: Record<FormResult, string> = {
@@ -15,6 +15,7 @@ const MESSAGES: Record<FormResult, string> = {
 export function JoinForm() {
   const [state, setState] = useState<"idle" | "sending" | FormResult>("idle");
   const [kit, setKit] = useState(true);
+  const [reason, setReason] = useState("");
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -51,7 +52,7 @@ export function JoinForm() {
           <p id="join-mail" className="contact-hint">You log in with this address, and we write to it when your membership is about to end.</p>
           <label>
             Why are you joining?
-            <select name="reason" defaultValue="" required>
+            <select name="reason" value={reason} onChange={(e) => setReason(e.target.value)} required>
               <option value="" disabled>
                 Please choose
               </option>
@@ -64,6 +65,12 @@ export function JoinForm() {
           </label>
           <fieldset className="choice">
             <legend>Would you like the IBD kit? It is free.</legend>
+            {reason && (
+              <p>
+                <strong>In yours:</strong> {kitFor(reason)}.{!hasIbd(reason) && " The toilet card and the radar key are for people who have IBD."}
+                {reason === "waiting" && " If you are diagnosed later, write to us and we send you those."}
+              </p>
+            )}
             <p>Our leaflets and charts are also in your account as PDFs, so you can start today and save paper.</p>
             <label>
               <input type="radio" name="kit" checked={kit} onChange={() => setKit(true)} /> Yes, please post it to me

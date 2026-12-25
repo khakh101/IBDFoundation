@@ -16,8 +16,8 @@ The site runs without these, and says honestly on the page that they are missing
    - **Passwords:** a minimum of 10 characters, and leaked password protection on if the plan has it
    - Leave "Confirm email" on: without it anyone could claim a member's address
 7. **Medicines check against the BNF** by a UK prescriber. The BNF could not be opened from the build environment (it is limited to the UK), so the side-effect pages use NHS pages where those exist. Biologics other than adalimumab, JAK inhibitors and S1P modulators have no NHS page behind them and need the closest look.
-8. **The IBD kit.** Stock, postage, printing the A5 booklet (`content/booklet.md`, a draft for the reviewer), and the wording on the toilet card. `/staff` says who gets a card. Addresses and what was posted are at `/staff`.
-   **Renewal emails** are promised to members and are not sent yet. They need the sender from point 6.
+8. **The IBD kit.** Stock and postage, and two cards to print: the toilet card, and the simple member card for people without IBD ("I stand beside people with IBD."). `/staff` says who gets which kit. Addresses and what was posted are at `/staff`.
+   **Renewal emails.** Somebody with the task Members presses "Send reminders" on the team desk, about once a week. Decide who. Sending them by itself every day would need a new database function that the website can call without a login: the owner has to agree to that first.
 9. **Who writes and signs letters of support**, and how a request is checked.
 10. **How long messages and chats are kept.** The privacy page should give a number.
 11. **The independence promise.** "No pharmaceutical or medical device money" comes from the supplied footer and is repeated on several pages. Check that it holds.

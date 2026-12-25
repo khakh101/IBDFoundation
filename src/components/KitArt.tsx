@@ -26,6 +26,14 @@ const ART = {
       <circle cx="88" cy="66" r="9" fill="#FDECEF" stroke={INK} strokeWidth="3" />
     </>
   ),
+  member: (
+    <>
+      <rect x="8" y="24" width="104" height="72" rx="10" fill="#fff" stroke={INK} strokeWidth="4" />
+      <path d="M8 44V34A10 10 0 0 1 18 24H102A10 10 0 0 1 112 34V44Z" fill={INK} />
+      <path d="M22 62H58M22 78H48" stroke={INK} strokeWidth="4" strokeLinecap="round" />
+      <path d="M86 86s-16-9-16-20a9 9 0 0 1 16-5 9 9 0 0 1 16 5c0 11-16 20-16 20z" fill="#E86A7A" />
+    </>
+  ),
   shirt: (
     <>
       <path d="M42 16L14 30 22 54 34 49V104H86V49L98 54 106 30 78 16C74 28 46 28 42 16Z" fill="#FDECEF" stroke={INK} strokeWidth="4" strokeLinejoin="round" />

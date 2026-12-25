@@ -232,7 +232,7 @@ function Compose({ kinds, count, ready, done }: { kinds: string[]; count: number
             Text
             <textarea rows={14} value={body} maxLength={20000} onChange={(e) => setBody(e.target.value)} aria-describedby="write-hint" />
           </label>
-          <p id="write-hint" className="contact-hint">An empty line starts a new paragraph. ## makes a heading, **bold**, and [words](https://address) a link. The link to stop the emails is added by itself.</p>
+          <p id="write-hint" className="contact-hint">An empty line starts a new paragraph. ## makes a heading, **bold**, - a list, and [words](https://address) a link. A link alone in its paragraph becomes a button. A line that starts with &gt; goes into a pink box, --- draws a line, and ![what it shows](https://address) adds a picture. The subject is the big heading. The link to stop the emails is added by itself.</p>
           <div className="home-actions">
             <button type="button" className="btn btn-member" disabled={!ready || !full || busy} onClick={() => void run(async () => setSaid((await tryIssue(subject, body)) ? "A test is on its way to you." : "The test was not sent."))}>
               Send me a test
@@ -243,7 +243,7 @@ function Compose({ kinds, count, ready, done }: { kinds: string[]; count: number
           </div>
           <p role="status">{said}</p>
         </form>
-        <iframe title="Preview" sandbox="" srcDoc={issueHtml(body || "Your text appears here.", "#")} />
+        <iframe title="Preview" sandbox="" srcDoc={issueHtml(subject || "Your subject", body || "Your text appears here.", "#")} />
       </div>
     </section>
   );

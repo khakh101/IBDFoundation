@@ -479,8 +479,6 @@ html{scroll-padding-top:calc(var(--top,121px) + 16px)}
 .desk time{color:#4A4F55;font-size:.9rem}
 .desk blockquote{margin:0 0 12px;padding-inline-start:14px;border-inline-start:3px solid var(--coral);white-space:pre-wrap}
 .desk address{font-style:normal;white-space:pre-line;margin-bottom:12px}
-.booklet{padding-bottom:40px}
-.booklet>.btn{display:flex;margin:0 auto}
 
 /* ── was this page useful? ── */
 .ask{position:fixed;right:16px;bottom:16px;z-index:56;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - var(--top,121px) - 32px);overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 14px 40px rgba(27,58,92,.22);animation:ask-in .35s ease-out}
@@ -564,7 +562,7 @@ html[data-a-colours="contrast"]{--ink:#000;--navy:#001B3A;--bg:#fff;--line:#000;
 html[data-a-colours="dark"]{filter:invert(.93) hue-rotate(180deg);background:#fff}
 [data-a-colours="dark"] :is(img:not(.brand-full),video,canvas,.j-logo){filter:invert(1) hue-rotate(180deg)}
 
-@media print{.ask,.cookies,.access,.tint,.ruler,.no-print{display:none!important}.booklet{font-size:.8rem}}
+@media print{.ask,.cookies,.access,.tint,.ruler,.no-print{display:none!important}}
 
 /* ── score calculators ── */
 .score{max-width:760px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 26px;margin:20px 0 32px}
@@ -1162,3 +1160,6 @@ body:has(.journey[data-at]:not([data-at="opening"],[data-at="home"])) .chat-word
 .reduce-motion :is(.next-one,.next-ways a){transition:none}
 body:has(.h-involved) .footer{margin-top:0}
 @media (min-width:1500px){.next-crowd{-webkit-mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}}
+.kit-who{margin-top:22px}.kit-who+.kit-who{margin-top:28px;padding-top:24px;border-top:3px dashed var(--coral)}
+.kit-who>h3{margin:0;font-size:1.3rem}.kit h4{font:700 1.15rem var(--font-head);color:var(--navy);margin:8px 0 2px}
+@media (max-width:479px){.kit h4{margin-top:0}}

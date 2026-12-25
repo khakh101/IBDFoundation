@@ -14,6 +14,7 @@ const nextConfig: NextConfig = {
       ["/support/communities", "/community/finding-people"],
       ["/support/patient-stories", "/community/stories"],
       ["/professionals/sign-in", "/sign-in"],
+      ["/members/booklet", "/members/leaflets"],
       ...["for-my-patient", "clinical-guidance", "patient-education", "meetings"].map((p) => [`/professionals/${p}`, `/professionals/library/${p}`]),
     ].map(([source, destination]) => ({ source, destination, permanent: false }));
   },

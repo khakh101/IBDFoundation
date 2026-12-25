@@ -44,7 +44,7 @@ export function MemberDetails({ member: m }: { member: Member }) {
           ))}
         </select>
       </label>
-      <p id="why-hint" className="contact-hint">Members who have IBD get a card for urgent toilet access in their account.</p>
+      <p id="why-hint" className="contact-hint">People with IBD get a card and a kit that help with toilets. Everybody else gets a simple member card and a kit without the key.</p>
       <label className="consent">
         <input type="checkbox" name="kit" defaultChecked={m.wants_kit} />
         <span>Send me the IBD kit</span>

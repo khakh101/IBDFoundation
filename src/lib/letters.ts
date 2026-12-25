@@ -17,14 +17,51 @@ export const contact = (topic: string): Letter =>
     ? { subject: "We have your application", lines: ["Thank you for applying for professional membership.", "We check your details on the public register, then write to you about payment and your login."] }
     : { subject: "We have your message", lines: ["Thank you for writing to us. Your message has arrived, and someone from our team will read it and reply.", URGENT] };
 
+/** Anyone can enter anyone's address, so it does not say why they joined or what that means for their kit. */
 export const welcome = (kit: boolean): Letter => ({
   subject: "Welcome to IBD Foundation",
+  title: "Welcome. We are glad you are here.",
+  art: "welcome",
   lines: [
-    "Thank you for joining. Your membership is free and lasts one year.",
-    ...(kit ? ["You asked for the IBD kit. It is on our list to post."] : []),
-    "To log in for the first time, choose a password. After that you log in with your email address and password.",
+    "Thank you for joining. You are now part of a community that looks out for one another. Your membership is free and lasts one year.",
+    "One small step is left: choose a password, and your account is open.",
   ],
-  link: { label: "Choose a password", path: "/sign-in/new" },
+  link: { label: "Choose my password", path: "/sign-in/new" },
+  box: {
+    title: "Waiting for you inside",
+    rows: [
+      ...(kit ? [{ art: "packs", title: "Your IBD kit", text: "It is on our list to post." }] : []),
+      { art: "booklets", title: "Leaflets and charts", text: "PDFs to type into or print, from a stool chart to a flare plan.", path: "/members/leaflets" },
+      { art: "diary", title: "Your diary and tools", text: "Keep track of your days, your weight and your medicines.", path: "/members" },
+      { art: "chat", title: "Live chat", text: "Write to our volunteers when you want to talk to somebody.", path: "/members/chat" },
+      { art: "events", title: "Events", text: "Talks and meet-ups, for you and the people close to you.", path: "/community/events" },
+    ],
+  },
+  after: [URGENT],
+});
+
+/** To somebody whose year is ending or has ended. This goes to real members only, so it may use their name. */
+export const renewal = (first: string, until: string, ended: boolean): Letter => ({
+  subject: ended ? "Your membership has ended. Come back any time" : `Your membership ends on ${until}`,
+  title: ended ? "We kept your place" : "Stay with us for another year?",
+  art: "renew",
+  lines: [
+    `Hello ${first},`,
+    ended ? `Your membership ended on ${until}. We would love to have you back.` : `Your year with us ends on ${until}. We would love you to stay.`,
+    "Renewing is free and takes one minute: log in and press one button. That is all.",
+  ],
+  link: { label: "Renew for a year, free", path: "/members" },
+  box: {
+    title: ended ? "What you get back" : "What you keep",
+    rows: [
+      { art: "phone", title: "Your card", text: "On your phone, valid for another year." },
+      { art: "diary", title: "Your diary and tools", text: "And everything you have saved in your account." },
+      { art: "chat", title: "Live chat", text: "Volunteers who listen." },
+      { art: "booklets", title: "Leaflets and charts", text: "Ready to type into or print." },
+    ],
+  },
+  after: ["Every member makes our voice stronger, for the people who are diagnosed tomorrow.", "Would you rather not stay? Then you do not need to do anything. You can also delete your details under \"My details\" in your account."],
+  end: "You get this email because you are a member of IBD Foundation and your year is ending. We write at most twice about it.",
 });
 
 // about the live chat, to the team and to the member; never what was written

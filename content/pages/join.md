@@ -36,14 +36,15 @@ Anyone living with Crohn's disease, ulcerative colitis or microscopic colitis, a
 
 Do you look after people with IBD as part of your job? Then see [Professional Membership](/professionals/membership).
 
-## About the toilet card and the radar key
+## About the cards and the radar key
 
-- The card is for members who have Crohn's disease, ulcerative colitis or microscopic colitis
-- The card asks staff to let you use a toilet urgently. Shops and cafés do not have to agree, but many do
+- **No IBD yourself?** Family, friends, carers and supporters get a simple member card, a lanyard and a pin
+- The toilet card and the radar key are for members who have Crohn's disease, ulcerative colitis or microscopic colitis
+- The toilet card asks staff to let you use a toilet urgently. Shops and cafés do not have to agree, but many do
 - The radar key opens locked accessible toilets of the National Key Scheme across the UK. It is meant for people who need these toilets because of a disability or health condition
 
 ## Your details
 
-We ask why you are joining so that we can invite you to the right things, and so that the toilet card goes to people who need it. You can choose "I would rather not say". You can change your details or leave at any time in the members' area, and then we delete them. More in our [privacy page](/privacy).
+We ask why you are joining so that we can invite you to the right things, and so that the toilet card and the key go to people who need them. You can choose "I would rather not say". You can change your details or leave at any time in the members' area, and then we delete them. More in our [privacy page](/privacy).
 
 If you only want our newsletter, sign up at the bottom of the page instead.

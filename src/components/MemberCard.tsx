@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useRef } from "react";
 
 /** Behind a button, so that nobody reading over a shoulder learns about the condition. */
-export function MemberCard({ name, until, wallet }: { name: string; until: string | null; wallet: { apple: boolean; google: boolean } }) {
+export function MemberCard({ name, until, wallet, ibd }: { /** without it, a simple card that does not ask for a toilet */ ibd: boolean; name: string; until: string | null; wallet: { apple: boolean; google: boolean } }) {
   const ref = useRef<HTMLDialogElement>(null);
   return (
     <>
@@ -15,7 +15,7 @@ export function MemberCard({ name, until, wallet }: { name: string; until: strin
         </svg>
         <span>
           <strong>Show my card</strong>
-          For when you need a toilet urgently
+          {ibd ? "For when you need a toilet urgently" : "Your member card"}
         </span>
       </button>
       {/* a click beside the card closes it too */}
@@ -27,7 +27,7 @@ export function MemberCard({ name, until, wallet }: { name: string; until: strin
             <span>IBD Foundation</span>
           </div>
           <p className="card-ask" id="card-ask">
-            Please help. I have a medical condition and need to use a toilet urgently.
+            {ibd ? "Please help. I have a medical condition and need to use a toilet urgently." : "I stand beside people with IBD."}
           </p>
           <p className="card-name">
             <strong>{name}</strong>
@@ -38,7 +38,7 @@ export function MemberCard({ name, until, wallet }: { name: string; until: strin
           <button className="btn card-close">Close</button>
         </form>
       </dialog>
-      {(wallet.apple || wallet.google) && (
+      {ibd && (wallet.apple || wallet.google) && (
         <div className="wallets">
           {wallet.apple && (
             <Link className="btn" prefetch={false} href="/api/wallet/apple">

@@ -69,8 +69,9 @@ To undo a release, revert the commit on `main`. Database changes are not undone 
 | --- | --- |
 | `content/navigation.json` | Menu and footer. Each menu has groups with a title, and each link belongs to one group |
 | `content/pages/` | The text of the public pages, one Markdown file each |
-| `content/*.json`, `content/booklet.md` | Home page, glossary, FAQ, first 30 days, planner, events, reviews, medicines, nutrients, journey texts, booklet |
+| `content/*.json` | Home page, glossary, FAQ, first 30 days, planner, events, reviews, medicines, nutrients, journey texts |
 | `content/leaflets/`, `scripts/leaflets/` | The PDFs for members and professionals: their text, their layout, and the finished files in `pdf/`. After any change run `npm run build:leaflets` and look at the pages. The build fails when text and PDFs do not match |
+| `src/lib/email.ts`, `letters.ts`, `issue.ts` | How emails look, what each one says, and the newsletter. Their pictures are in `public/brand/email/`, made by `npm run build:email`. It also writes the login emails in `docs/emails/` |
 | `src/app/` | Routes. `[...slug]` draws every page in the menu; the rest are forms, accounts and the team desk |
 | `src/components/` | Parts of pages. `Article.tsx` draws a written page, `Widget.tsx` lists the interactive parts |
 | `src/lib/` | Shared logic: forms, emails, accounts, scores |
@@ -118,6 +119,7 @@ Text, with [links to our own pages](/learn/ibd-basics).
 - `/research` says that we do not fund research and have not published a review yet. Never list a project or result that does not exist.
 - `/fundraise` promises free materials "in stock". It takes no money: how it is paid in is agreed with each person.
 
+- IBD kits: people who told us that they have IBD get a toilet card, a radar key, a lanyard and a pin. Everybody else gets a simple member card, a lanyard and a pin, with no key and nothing about toilets. The rule is `hasIbd` in `src/lib/members.ts`.
 - IBD kits: the goal is to have them with IBD nurses across the country. Members and professionals can also order them online. Do not name a hospital, or say how many have them, until the owner confirms it.
 
 **How we write:** UK English, short sentences, plain words, warm and calm. Speak to the reader as "you". Explain a medical word the first time. Say "people with IBD", not "sufferers". Cover all four UK nations when rules or benefits differ.

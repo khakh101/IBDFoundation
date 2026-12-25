@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { among, doubles, people, type Account, type Signup } from "../src/lib/audience";
 import { trend } from "../src/lib/bmi";
 import { sayDay, severe, sumMonth, weeks } from "../src/lib/diary";
+import { dueReminder } from "../src/lib/members";
 import { issueHtml } from "../src/lib/issue";
 
 const signup = (email: string, more: Partial<Signup> = {}): Signup => ({ email, status: "confirmed", since: "2026-12-01", linked_to: null, ...more });
@@ -32,12 +33,43 @@ test("likely doubles are suggested, clear strangers are not", () => {
 });
 
 test("a newsletter shows typed HTML as text and always has the link to stop", () => {
-  const html = issueHtml('## Hello\n\n<script>x</script> [here](https://example.com) [bad](javascript:alert(1))', "https://example.com/stop");
+  const html = issueHtml("News", '## Hello\n\n<script>x</script> [here](https://example.com) [bad](javascript:alert(1))', "https://example.com/stop");
   expect(html).toContain("Hello</h2>");
   expect(html).not.toContain("<script>");
   expect(html).toContain('href="https://example.com"');
   expect(html).toContain('href="https://example.com/stop"');
   expect(html).not.toContain('href="javascript:');
+});
+
+test("a link alone is a button in the newsletter, and pictures come only from secure addresses", () => {
+  const html = issueHtml("News & more", "[Read it](https://example.com/a)\n\n> A thought\n\n![x](http://example.com/bad.png)\n\n![A cake](https://example.com/cake.png)", "#");
+  expect(html).toMatch(/bgcolor="#1B3A5C"[^>]*><a href="https:\/\/example.com\/a"/);
+  expect(html).toContain("News &#38; more</h1>");
+  expect(html).not.toContain("bad.png");
+  expect(html).toContain('alt="A cake"');
+  expect(html).not.toContain("&#62; A thought");
+});
+
+test("a member is reminded once before the end and once after it", () => {
+  const on = (n: number) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  const due = (end: number, told: number | null) => dueReminder({ renews_on: on(end), reminded_on: told === null ? null : on(told) });
+  expect(due(31, null)).toBe(false);
+  expect(due(30, null)).toBe(true);
+  expect(due(10, -5)).toBe(false);
+  expect(due(10, -300)).toBe(true);
+  expect(due(-1, -15)).toBe(true);
+  expect(due(-20, -10)).toBe(false);
+  expect(due(-61, null)).toBe(false);
+});
+
+test("only people with IBD are promised the key", async ({ page }) => {
+  await page.goto("/join");
+  const why = page.getByLabel("Why are you joining?");
+  await why.selectOption("ibd");
+  await expect(page.locator("#join .choice")).toContainText("a radar key");
+  await why.selectOption("family");
+  await expect(page.locator("#join .choice")).toContainText("In yours: a member card, a lanyard and a pin.");
+  await expect(page.locator(".kit li", { hasText: "What you need to know" })).toHaveCount(0);
 });
 
 test("the diary sums up a day and a month", () => {
@@ -63,7 +95,7 @@ test("the stool chart shows seven types, and the patient page every benefit", as
   await page.goto("/learn/stool-chart");
   await expect(page.locator(".stool-chart li")).toHaveCount(7);
   await page.goto("/join");
-  for (const b of ["Radar key", "Stool diary", "BMI and weight tracker", "Live chat", "Card on your phone"]) await expect(page.locator(".kit h3", { hasText: b })).toBeVisible();
+  for (const b of ["Radar key", "Stool diary", "BMI and weight tracker", "Live chat", "Card on your phone"]) await expect(page.locator(".kit li", { hasText: b }).first()).toBeVisible();
 });
 
 test("chat, wallet and newsletter links refuse strangers", async ({ page, request }) => {

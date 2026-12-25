@@ -11,6 +11,7 @@
     "review": "node scripts/check-review.mjs --list",
     "build:journey": "node scripts/build-journey.mjs",
     "build:leaflets": "node scripts/build-leaflets.mjs",
+    "build:email": "node scripts/build-email-art.mjs",
     "stills": "node scripts/build-stills.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "test:e2e": "playwright test --trace off"

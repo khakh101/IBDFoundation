@@ -1,19 +1,26 @@
 import "server-only";
 import nodemailer from "nodemailer";
+import { box, button, escape, footLink, P, shell, type Row, type Shell } from "./email";
 
 /** Links in emails go to the public site, whatever address the request came in on. */
 export const SITE = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "localhost:3000"}`;
 
-export type Letter = { subject: string; lines: string[]; link?: { label: string; path: string }; /** why they get it, where it is not a form */ end?: string };
+export type Letter = {
+  subject: string; /** the heading, if not the subject */ title?: string; art?: Shell["art"]; lines: string[]; link?: { label: string; path: string };
+  /** a box with drawings under the button */ box?: { title: string; rows: Row[] }; /** after the box */ after?: string[];
+  /** why they get it, where it is not a form */ end?: string;
+};
 
-const escape = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-
-/** The same letter as plain text and as a simple page. */
-export function write({ lines, link, end = "You get this email because this address was entered on our website. If that was not you, please tell us on our contact page." }: Letter) {
+/** The same letter as plain text and as a page. */
+export function write({ subject, title = subject, art, lines, link, box: extra, after = [], end = "You get this email because this address was entered on our website. If that was not you, please tell us on our contact page." }: Letter) {
   const url = link && SITE + link.path;
+  const says = (l: string) => `<p style="${P};white-space:pre-line">${escape(l)}</p>`;
   return {
-    text: [...lines, ...(link ? [`${link.label}: ${url}`] : []), "IBD Foundation", `${end} ${SITE}/contact`].join("\n\n"),
-    html: `<div style="background:#FAF7F5;padding:24px 12px;font:16px/1.6 Arial,sans-serif;color:#2D2D2D"><div style="max-width:560px;margin:0 auto;background:#fff;border-top:5px solid #E86A7A;border-radius:12px;padding:28px"><p style="margin:0 0 18px;font-size:20px;font-weight:bold;color:#1B3A5C">IBD Foundation</p>${lines.map((l) => `<p style="margin:0 0 14px;white-space:pre-line">${escape(l)}</p>`).join("")}${link ? `<p style="margin:22px 0"><a href="${url}" style="background:#1B3A5C;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold">${escape(link.label)}</a></p>` : ""}<p style="margin:24px 0 0;font-size:13px;color:#4A4F55">${end} <a href="${SITE}/contact" style="color:#1B3A5C">Contact us</a></p></div></div>`,
+    text: [...lines, ...(link ? [`${link.label}: ${url}`] : []), ...(extra ? [extra.title, ...extra.rows.map((r) => `${r.title}: ${r.text}${r.path ? ` ${SITE}${r.path}` : ""}`)] : []), ...after, "IBD Foundation", `${end} ${SITE}/contact`].join("\n\n"),
+    html: shell({
+      base: SITE, title, art, peek: lines[0], end: `${escape(end)}<br>${footLink(`${SITE}/contact`, "Contact us")}`,
+      inner: lines.map(says).join("") + (link ? button(escape(url!), escape(link.label)) : "") + (extra ? box(SITE, extra.title, extra.rows) : "") + after.map(says).join(""),
+    }),
   };
 }
 

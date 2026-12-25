@@ -136,9 +136,9 @@ const FRONT: [number, keyof typeof HOLD, string][] = [
 ];
 
 /** A row of helpers with one free place in the middle: the reader's. */
-export function NextCrowd({ label, you }: { label: string; you: string }) {
+export function NextCrowd({ label, you, view = "0 0 1240 232" }: { label: string; /** without it, somebody stands there already */ you?: string; view?: string }) {
   return (
-    <svg className="next-crowd" viewBox="0 0 1240 232" preserveAspectRatio="xMidYMax slice" role="img" aria-label={label}>
+    <svg className="next-crowd" viewBox={view} preserveAspectRatio="xMidYMax slice" role="img" aria-label={label}>
       <g className="next-back">
         {Array.from({ length: 12 }, (_, k) => k !== 5 && k !== 6 && <Person key={k} i={48 + k} x={0} y={0} />).map((p, k) => p && <g key={k} transform={`translate(${48 + k * 104} 62) scale(1.32)`}>{p}</g>)}
       </g>
@@ -155,13 +155,21 @@ export function NextCrowd({ label, you }: { label: string; you: string }) {
           </g>
         );
       })}
-      <g className="next-you" transform="translate(620 100) scale(1.5)">
+      {!you && (
+        <g transform="translate(620 100) scale(1.5)">
+          <Person i={5} x={0} y={0}>
+            {HOLD.poster.art}
+            {[-25, 25].map((x) => <circle key={x} cx={x} cy={66} r="5" fill={skinOf(5)} stroke={INK} strokeWidth="2" />)}
+          </Person>
+        </g>
+      )}
+      {you && <g className="next-you" transform="translate(620 100) scale(1.5)">
         <path d="M-31 92V60C-31 46-20 39-9 37.500C-22 28-18-3 0-3S22 28 9 37.500C20 39 31 46 31 60V92Z" />
         <path className="next-heart" transform="translate(0 66)" d={HEART} />
         <text x="0" y="-13" textAnchor="middle">
           {you}
         </text>
-      </g>
+      </g>}
     </svg>
   );
 }
