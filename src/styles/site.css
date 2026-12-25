@@ -1131,3 +1131,10 @@ body:has(.journey[data-at]:not([data-at="opening"],[data-at="home"])) .chat-word
 @media (max-width:999px){.h-how ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:799px){.h-hero-in{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:28px}.h-hero-text{padding-bottom:16px}.h-hero-lead{font-size:1.1rem}.h-how{padding-top:48px}}
 @media (max-width:539px){.h-how ul{grid-template-columns:minmax(0,1fr)}.h-how li{display:grid;grid-template-columns:76px minmax(0,1fr);column-gap:16px}.h-how svg{width:76px;grid-row:span 3}.h-how h3{margin-top:0}}
+/* leaflets as PDFs, in both members' areas */
+.leaflets{list-style:none;margin:20px 0 34px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.leaflets li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column}
+.leaflets h3{font:700 1.15rem var(--font-head);color:var(--navy);margin:0 0 4px}
+.leaflets p{margin:0;line-height:1.5}
+.leaflet-do{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:auto!important;padding-top:14px}
+.leaflet-do a:not(.btn){display:inline-flex;align-items:center;min-height:44px;color:var(--navy);font-weight:600}

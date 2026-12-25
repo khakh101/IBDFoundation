@@ -15,7 +15,7 @@ export default async function Materials() {
     <article className="page">
       <header className="page-head">
         <h1>Request materials</h1>
-        <p className="lead">Packs and more to hand to your patients, free with your membership. Choose what you need and how many.</p>
+        <p className="lead">Packs and more to hand to your patients, free with your membership. Our goal is that every IBD nurse has them ready, so that patients get one as soon as possible.</p>
       </header>
       <ProTabs at="materials" />
       <MaterialsForm email={email!} last={mine[0]} />

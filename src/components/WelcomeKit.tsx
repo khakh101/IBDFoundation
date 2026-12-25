@@ -39,6 +39,7 @@ const FUNDRAISER: Item[] = [
 ];
 
 const ONLINE: Item[] = [
+  { name: "Leaflets and charts", text: "PDFs to type into or print: a leaflet on your condition, stool charts, a flare plan, an emergency card and more.", art: "booklets" },
   { name: "Medicines, explained", text: "How to take yours, what not to mix with it, and what to do about a missed dose.", art: "medicines" },
   { name: "Stool diary", text: "Tap a day in the calendar and note each visit. See your month at a glance, and print it.", art: "diary" },
   { name: "BMI and weight tracker", text: "Save your weight and see how much you have lost or gained, and when to tell your team.", art: "weight" },
@@ -52,6 +53,7 @@ const ONLINE: Item[] = [
 
 const PROFESSIONAL: Item[] = [
   { name: "Packs for your patients", text: "Order IBD kits, booklets, lanyards and pins to hand out, free of charge. As many as you need, while stocks last.", art: "packs" },
+  { name: "Leaflets to hand out", text: "Our patient leaflets and charts as PDFs. Type your team's numbers in once, then email or print them.", art: "diary" },
   { name: "Score calculators", text: "Mayo, UCEIS, Harvey-Bradshaw, CDAI, SES-CD and more. Each shows its sums.", art: "calculator" },
   { name: "A page for each medicine", text: "Doses, time to response, side effects with their figures, pregnancy, and the checks before and during treatment.", art: "medicines" },
   { name: "Treatment steps", text: "European (ECCO) and British (BSG) guidelines side by side.", art: "steps" },
@@ -66,7 +68,7 @@ export const FundraisePack = () => <Kit id="kit-fund" title="What we send you, f
 
 export const WelcomeKit = () => (
   <>
-    <Kit id="kit-post" title="By post: your IBD kit" items={PATIENT} />
+    <Kit id="kit-post" title="On paper: your IBD kit" items={PATIENT} />
     <Kit id="kit-online" title="Online: in your account" text="You can save your diary, weights, medicines and questions to your account, so that you do not lose them." items={ONLINE} />
   </>
 );

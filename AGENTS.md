@@ -70,6 +70,7 @@ To undo a release, revert the commit on `main`. Database changes are not undone 
 | `content/navigation.json` | Menu and footer. Each menu has groups with a title, and each link belongs to one group |
 | `content/pages/` | The text of the public pages, one Markdown file each |
 | `content/*.json`, `content/booklet.md` | Home page, glossary, FAQ, first 30 days, planner, events, reviews, medicines, nutrients, journey texts, booklet |
+| `content/leaflets/`, `scripts/leaflets/` | The PDFs for members and professionals: their text, their layout, and the finished files in `pdf/`. After any change run `npm run build:leaflets` and look at the pages. The build fails when text and PDFs do not match |
 | `src/app/` | Routes. `[...slug]` draws every page in the menu; the rest are forms, accounts and the team desk |
 | `src/components/` | Parts of pages. `Article.tsx` draws a written page, `Widget.tsx` lists the interactive parts |
 | `src/lib/` | Shared logic: forms, emails, accounts, scores |
@@ -117,6 +118,8 @@ Text, with [links to our own pages](/learn/ibd-basics).
 - `/research` says that we do not fund research and have not published a review yet. Never list a project or result that does not exist.
 - `/fundraise` promises free materials "in stock". It takes no money: how it is paid in is agreed with each person.
 
+- IBD kits: the goal is to have them with IBD nurses across the country. Members and professionals can also order them online. Do not name a hospital, or say how many have them, until the owner confirms it.
+
 **How we write:** UK English, short sentences, plain words, warm and calm. Speak to the reader as "you". Explain a medical word the first time. Say "people with IBD", not "sufferers". Cover all four UK nations when rules or benefits differ.
 
 ## 6. Design
@@ -124,13 +127,14 @@ Text, with [links to our own pages](/learn/ibd-basics).
 - Use the colours and fonts set at the top of `site.css`. Sections 1 to 5 are the owner's original header and footer: add new styles after them.
 - `--urgent` red is only for emergencies.
 - The home page starts with people, not with the bowel: 66 drawn people, one for everyone diagnosed on an average day. The number and its source are in `content/home.json`. If the number changes, `Crowd.tsx` and its test change too.
+- That figure is for Crohn's and ulcerative colitis only. Never say that it includes microscopic colitis.
 - The site must work with a keyboard, a screen reader, large text, high contrast, dark colours and reduced motion. Never show something by colour alone. Buttons are at least 44 pixels high.
 - It must work at 320 pixels wide.
 - After changing the 3D model, run `npm run stills` to redraw its still pictures. `npm run build:journey` makes the version that works outside this site.
 
 ## 7. Accounts, database and forms
 
-**Kinds of account.** Members (patients, carers, supporters) have `/members`. Professionals who have paid have `/professionals/library`. The team has `/staff`. People log in with an email address and password, chosen once through an emailed link.
+**Kinds of account.** Members (patients, carers, supporters) have `/members`. Both kinds, and the team, can open the PDFs at `/leaflets/<name>.pdf`. Professionals who have paid have `/professionals/library`. The team has `/staff`. People log in with an email address and password, chosen once through an emailed link.
 
 **The team** has single permissions, given by a founder and with an end date if wished. Founders can do everything.
 

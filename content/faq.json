@@ -17,6 +17,7 @@
   ] },
   { "title": "Membership", "items": [
     { "q": "What does membership cost?", "a": "Nothing. The IBD kit is free, and so is renewing each year. A donation is welcome, because it pays for more kits and leaflets, but you never have to give one. [Become a member](/join)." },
+    { "q": "How do I get an IBD kit?", "a": "Ask your IBD nurse: our goal is to have kits with IBD nurses across the country, so that you get one as soon as possible. You can also order one online when you [become a member](/join), and professional members can order them for their patients." },
     { "q": "Do I have to renew?", "a": "Only if you want to stay. We email you when your year is about to end. You log in and press one button." },
     { "q": "Does the toilet card give me a legal right?", "a": "No. It asks for help politely and quickly. Many shops and cafés say yes, but they do not have to." },
     { "q": "Who can use a radar key?", "a": "Anyone who needs accessible toilets because of a disability or health condition, and that includes IBD." }

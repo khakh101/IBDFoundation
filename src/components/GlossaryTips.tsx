@@ -66,7 +66,7 @@ export function GlossaryTips() {
       }
     }, on);
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && open) hide();
+      if (e.key === "Escape" && !box.hidden) hide();
       const el = word(e);
       if (el && (e.key === "Enter" || e.key === " ")) {
         e.preventDefault();
@@ -74,7 +74,10 @@ export function GlossaryTips() {
       }
     }, on);
     window.addEventListener("scroll", hide, { ...on, passive: true });
-    return () => off.abort();
+    return () => {
+      hide();
+      off.abort();
+    };
   }, []);
   return <div ref={ref} id="gl-tip" className="gl-tip" role="tooltip" hidden />;
 }

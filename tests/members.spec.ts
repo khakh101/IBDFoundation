@@ -97,7 +97,7 @@ test("only the general contact form asks for a topic", async ({ page }) => {
 });
 
 test("the members' area and the staff page need a login", async ({ page }) => {
-  for (const href of ["/members", "/members/booklet", "/members/medicines", "/members/foods", "/members/diary", "/members/bmi", "/members/chat", "/members/questions", "/members/details", "/staff"]) {
+  for (const href of ["/members", "/members/booklet", "/members/leaflets", "/leaflets/my-flare-plan.pdf", "/leaflets/crohns-disease.pdf?save=1", "/members/medicines", "/members/foods", "/members/diary", "/members/bmi", "/members/chat", "/members/questions", "/members/details", "/staff"]) {
     await page.goto(href);
     await expect(page, href).toHaveURL(/\/sign-in/);
   }
@@ -162,8 +162,11 @@ test("log-in asks for an email address and a password", async ({ page }) => {
 
 test("professionals see what they receive, and materials stay behind the membership", async ({ page }) => {
   await page.goto("/professionals/membership");
-  await expect(page.locator(".kit li")).toHaveCount(9);
+  await expect(page.locator(".kit li")).toHaveCount(10);
   await expect(page.locator(".kit")).toContainText("Packs for your patients");
+  await page.goto("/professionals/leaflets");
+  await expect(page.locator(".locked")).toBeVisible();
+  await expect(page.locator(".leaflets")).toHaveCount(0);
   await page.goto("/professionals/materials");
   await expect(page.locator(".locked")).toBeVisible();
   await expect(page.locator(".ask-for")).toHaveCount(0);

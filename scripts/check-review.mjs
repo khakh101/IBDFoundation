@@ -22,6 +22,9 @@ for (const f of ["medicines", "nutrients"]) {
   need(`members / ${f}`, { source: sources?.length, status });
 }
 
+const { leaflets, sheets, status } = JSON.parse(fs.readFileSync("content/leaflets/leaflets.json", "utf8"));
+for (const l of [...leaflets, ...sheets]) need(`leaflet / ${l.file}`, { source: l.sources?.length, status });
+
 for (const f of fs.readdirSync("content/pages", { recursive: true }).filter((f) => f.endsWith(".md"))) {
   const { data } = matter(fs.readFileSync(`content/pages/${f}`, "utf8"));
   if (!data.title || !data.lead) throw new Error(`${f}: needs a title and a lead`);

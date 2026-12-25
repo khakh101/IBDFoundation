@@ -64,6 +64,7 @@ export function JoinForm() {
           </label>
           <fieldset className="choice">
             <legend>Would you like the IBD kit? It is free.</legend>
+            <p>Our leaflets and charts are also in your account as PDFs, so you can start today and save paper.</p>
             <label>
               <input type="radio" name="kit" checked={kit} onChange={() => setKit(true)} /> Yes, please post it to me
             </label>

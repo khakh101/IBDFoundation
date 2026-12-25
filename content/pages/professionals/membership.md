@@ -13,14 +13,22 @@ related:
 
 ## Free packs for your patients
 
+**We want IBD kits to be with IBD nurses across the country,** so that patients get one as soon as possible, best of all on the day of their diagnosis. If you are an IBD nurse, you are the person we are looking for.
+
 Your membership lets you order materials to hand out in your clinic, at no extra cost:
 
 - **Membership packs,** the same IBD kit our members get
 - **Booklets, lanyards and pins** on their own, in the number you need
 
+Patients can also order their own kit online when they [join as a member](/join).
+
 Log in, open **Request materials**, and tell us what you need, how many, and who will hand them out. We contact you to confirm before we post anything.
 
 We depend on donations, so an order can take longer when materials or funding run short. If your department has a budget, you can offer to cover a part. You never have to.
+
+## Leaflets you can use today
+
+Under **Leaflets for patients** you find a two-page leaflet for each condition, stool charts for 14 and 30 days, a flare plan, a steroid plan and more. They are PDFs that you can type into. Add your team's names and numbers once, save your copy, and email or print it for every patient.
 
 ## What is in the library
 

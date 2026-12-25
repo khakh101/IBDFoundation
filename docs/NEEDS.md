@@ -35,6 +35,9 @@ The site runs without these, and says honestly on the page that they are missing
 20. **Fundraising materials.** `/fundraise` offers a T-shirt, posters, bunting and balloons, leaflets, pins and lanyards. Decide which of them you will really stock, who posts them and who answers. Requests arrive at `/staff` as messages with the topic "fundraise". Also decide how the money is paid in, and have someone check the rules on collections and raffles, in Scotland and Northern Ireland too.
 21. **Research.** Who leads it, the first question, and whether you agree with the six steps on `/research` (for example that two people check every study). `/research` says "We are a group of doctors". Name them on `/about/who-we-are` when they agree.
 
+22. **The leaflets and charts.** Twelve PDFs in `content/leaflets/`. A gastroenterologist and a pharmacist need to check them before professionals hand them out widely: medicines, danger signs, and the emergency card's note on steroids. Then set `status` to `reviewed` in `leaflets.json` and run `npm run build:leaflets`.
+23. **Kits for IBD nurses.** Which hospitals first, who contacts them, how many kits each gets and who pays the postage. Tell us which ones have them, and the site can list them.
+
 ## When available
 
 - The founder's own words and a photo (`/team/founder`)

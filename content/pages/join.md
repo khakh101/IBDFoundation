@@ -14,6 +14,16 @@ Everything below is free. The planner, the letters and the events are open to ev
 
 [[welcome-kit]]
 
+## Three ways to get an IBD kit
+
+**Our goal is to have IBD kits with IBD nurses across the country,** so that you can take one home from your appointment instead of waiting for the post. We are at the start of that, so please ask your nurse, and order online if they do not have any.
+
+- **From your IBD nurse,** if your hospital has them
+- **Online as a member.** Say yes to the kit when you join, or ask for it later under "My details"
+- **Through a professional.** Doctors, nurses and other [professional members](/professionals/membership) can order kits for their patients
+
+You do not have to wait for any of them. The leaflets and charts are in your account as soon as you log in, to type into or print.
+
 ## What it costs
 
 **We are proud not to charge for membership.** We do need support to order more kits and print more leaflets, so any [donation](/donate) is welcome.

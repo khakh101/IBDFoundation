@@ -2,8 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // read from disk when a wallet card is made
-  outputFileTracingIncludes: { "/api/wallet/apple": ["./public/brand/wallet/*"] },
+  // read from disk when a wallet card is made or a leaflet opened
+  outputFileTracingIncludes: { "/api/wallet/apple": ["./public/brand/wallet/*"], "/leaflets/[file]": ["./content/leaflets/pdf/*"] },
   serverExternalPackages: ["passkit-generator"],
   // addresses that moved
   async redirects() {

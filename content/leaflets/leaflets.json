@@ -1,0 +1,493 @@
+{
+  "status": "needs-review",
+  "version": "December 2026",
+  "leaflets": [
+    {
+      "id": "crohns",
+      "file": "crohns-disease",
+      "title": "Crohn's disease",
+      "lead": "The short version, to keep and to share.",
+      "text": "What it is, the medicines, the danger signs, and room for your team's names and numbers.",
+      "sources": [
+        {
+          "title": "Crohn's Disease, edition 10 (Crohn's & Colitis UK)",
+          "url": "https://www.crohnsandcolitis.org.uk/media/q3hfe1vt/crohns-disease-ed-10-a5-booklet.pdf"
+        },
+        {
+          "title": "British Society of Gastroenterology guidelines on inflammatory bowel disease in adults (2025)",
+          "url": "https://doi.org/10.1136/gutjnl-2024-334395"
+        },
+        {
+          "title": "Medicines A to Z (NHS)",
+          "url": "https://www.nhs.uk/medicines/"
+        },
+        {
+          "title": "Helpline service: urgent help (Crohn's & Colitis UK)",
+          "url": "https://www.crohnsandcolitis.org.uk/info-support/support-for-you/helpline-service#urgent"
+        }
+      ],
+      "what": [
+        "Crohn's is a type of inflammatory bowel disease (IBD). Your immune system keeps parts of the gut inflamed when it does not need to.",
+        "It can appear anywhere from mouth to bottom, most often where the small bowel meets the large one. It comes in patches and can go deep into the wall.",
+        "You did not cause it, and nobody can catch it from you."
+      ],
+      "notice": [
+        "Diarrhoea, sometimes with blood or mucus",
+        "Tummy pain and cramps, often after eating",
+        "Deep tiredness, weight loss, fever",
+        "Mouth ulcers, sore joints, skin or eye problems",
+        "Pain, a lump or leaking near your bottom"
+      ],
+      "meds": [
+        [
+          "Steroids: prednisolone, budesonide",
+          "Calm a flare, for a short time",
+          "Never stop them suddenly. Carry your steroid card."
+        ],
+        [
+          "Injections and drips: adalimumab, infliximab, ustekinumab, risankizumab, vedolizumab",
+          "Settle a flare and keep it away",
+          "Tell your team about any infection before the next dose. Ask before a live vaccine."
+        ],
+        [
+          "Tablet: upadacitinib",
+          "Settles a flare and keeps it away",
+          "Check every antibiotic with your team or pharmacist. Not in pregnancy."
+        ],
+        [
+          "Azathioprine, mercaptopurine",
+          "Keep the bowel calm. They take 3 to 4 months to work",
+          "Keep them away from milk. Go to every blood test. Protect your skin from the sun."
+        ],
+        [
+          "Methotrexate",
+          "Keeps the bowel calm. Used less often",
+          "Once a week, never every day. Not in pregnancy."
+        ]
+      ],
+      "also": "Some people need an operation, for example for a narrowing or a fistula. Special liquid diets help mainly children.",
+      "red": [
+        "Sudden, severe tummy pain, or a hard, swollen tummy",
+        "Vomiting that will not stop, above all if you cannot poo or pass wind",
+        "Very heavy bleeding, or large clots",
+        "Six or more bloody poos in a day with a fever, a racing heart or feeling very ill",
+        "Fainting, confusion, or feeling too weak to stand",
+        "Chest pain, trouble breathing, or a hot, swollen, painful leg"
+      ],
+      "same": [
+        "A high temperature while you take a medicine that lowers your immune system",
+        "Clearly more trips to the toilet than usual, or new blood",
+        "A painful lump or discharge near your bottom",
+        "A painful red eye, or blurred sight",
+        "Very dark pee, a dry mouth and dizziness",
+        "No steroids left, or you cannot keep them down"
+      ],
+      "well": [
+        "Take your medicine when you feel well too",
+        "If you smoke, ask for help to stop. It is one of the most useful things you can do",
+        "Ask about paracetamol instead of ibuprofen",
+        "With a narrowing in the bowel, ask a dietitian about fibre",
+        "Go to your blood, poo and camera checks"
+      ],
+      "ask": [
+        "Is this medicine for the flare, or for staying well?",
+        "How will we know that it works, and when?",
+        "Which vaccines and checks do I need?"
+      ]
+    },
+    {
+      "id": "uc",
+      "file": "ulcerative-colitis",
+      "title": "Ulcerative colitis",
+      "lead": "The short version, to keep and to share.",
+      "text": "What it is, the medicines, the danger signs, and room for your team's names and numbers.",
+      "sources": [
+        {
+          "title": "Ulcerative Colitis, edition 12 (Crohn's & Colitis UK)",
+          "url": "https://www.crohnsandcolitis.org.uk/media/slkckqwe/ulcerative-colitis-ed-12-a5-booklet.pdf"
+        },
+        {
+          "title": "British Society of Gastroenterology guidelines on inflammatory bowel disease in adults (2025)",
+          "url": "https://doi.org/10.1136/gutjnl-2024-334395"
+        },
+        {
+          "title": "Medicines A to Z (NHS)",
+          "url": "https://www.nhs.uk/medicines/"
+        },
+        {
+          "title": "Helpline service: urgent help (Crohn's & Colitis UK)",
+          "url": "https://www.crohnsandcolitis.org.uk/info-support/support-for-you/helpline-service#urgent"
+        }
+      ],
+      "what": [
+        "Ulcerative colitis is a type of inflammatory bowel disease (IBD). Your immune system keeps the lining of the large bowel inflamed when it does not need to.",
+        "It starts in the rectum, the last part of the bowel, and can spread upwards without gaps. It stays in the inner lining.",
+        "You did not cause it, and nobody can catch it from you."
+      ],
+      "notice": [
+        "Diarrhoea, often with blood or mucus",
+        "Having to rush, also at night",
+        "Feeling you need to go when nothing is left",
+        "Cramps that ease after a poo",
+        "Tiredness, poor appetite, weight loss"
+      ],
+      "meds": [
+        [
+          "Mesalazine: suppository, enema, foam or tablets",
+          "Settles a mild or moderate flare, and helps you stay well",
+          "Keep taking it when you feel well. Leave 2 hours between it and indigestion remedies."
+        ],
+        [
+          "Steroids: prednisolone, budesonide",
+          "Calm a flare, for a short time",
+          "Never stop them suddenly. Carry your steroid card."
+        ],
+        [
+          "Injections and drips: infliximab, vedolizumab, ustekinumab, mirikizumab, risankizumab",
+          "Settle a flare and keep it away",
+          "Tell your team about any infection before the next dose. Ask before a live vaccine."
+        ],
+        [
+          "Tablets: upadacitinib, tofacitinib, filgotinib, ozanimod, etrasimod",
+          "Settle a flare and keep it away",
+          "Check other medicines with your team or pharmacist. Not in pregnancy."
+        ],
+        [
+          "Azathioprine, mercaptopurine",
+          "Keep the bowel calm. They take 3 to 4 months to work",
+          "Keep them away from milk. Go to every blood test. Protect your skin from the sun."
+        ]
+      ],
+      "also": "Some people have an operation to remove the large bowel, and then live with a stoma or a pouch.",
+      "red": [
+        "Six or more bloody poos in a day with a fever, a racing heart or feeling very ill",
+        "Very heavy bleeding, or large clots",
+        "Sudden, severe tummy pain, or a hard, swollen tummy",
+        "Fainting, confusion, or feeling too weak to stand",
+        "Chest pain, trouble breathing, or a hot, swollen, painful leg"
+      ],
+      "same": [
+        "A high temperature while you take a medicine that lowers your immune system",
+        "Clearly more trips to the toilet than usual, or new blood",
+        "A painful red eye, or blurred sight",
+        "Very dark pee, a dry mouth and dizziness",
+        "No steroids left, or you cannot keep them down"
+      ],
+      "well": [
+        "Take your medicine when you feel well too",
+        "Ask about paracetamol instead of ibuprofen",
+        "No loperamide in a flare, unless your team agrees",
+        "No food causes or cures colitis. Eat as widely as you can",
+        "Ask when your next bowel cancer check is due"
+      ],
+      "ask": [
+        "Is this medicine for the flare, or for staying well?",
+        "How will we know that it works, and when?",
+        "Which vaccines and checks do I need?"
+      ]
+    },
+    {
+      "id": "mc",
+      "file": "microscopic-colitis",
+      "title": "Microscopic colitis",
+      "lead": "The short version, to keep and to share.",
+      "text": "What it is, the medicines, the danger signs, and room for your team's names and numbers.",
+      "sources": [
+        {
+          "title": "European guidelines on microscopic colitis (UEG and EMCG, 2021)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33619914/"
+        },
+        {
+          "title": "Microscopic Colitis, edition 6e (Crohn's & Colitis UK)",
+          "url": "https://www.crohnsandcolitis.org.uk/media/1r3ivt05/microscopic-colitis-ed-6e.pdf"
+        },
+        {
+          "title": "Medicines A to Z (NHS)",
+          "url": "https://www.nhs.uk/medicines/"
+        },
+        {
+          "title": "Helpline service: urgent help (Crohn's & Colitis UK)",
+          "url": "https://www.crohnsandcolitis.org.uk/info-support/support-for-you/helpline-service#urgent"
+        }
+      ],
+      "what": [
+        "Microscopic colitis is a type of inflammatory bowel disease (IBD) in the large bowel. The lining usually looks normal to the camera. The inflammation shows only under a microscope.",
+        "There are two main types, lymphocytic and collagenous colitis. They feel the same and are treated in the same way.",
+        "It does not raise your risk of bowel cancer."
+      ],
+      "notice": [
+        "Watery diarrhoea, often many times a day",
+        "Having to rush, and sometimes leaking",
+        "Needing the toilet at night",
+        "Tummy pain, bloating and wind",
+        "Tiredness, joint pain, some weight loss"
+      ],
+      "meds": [
+        [
+          "Budesonide capsules",
+          "The main treatment. Most people feel better within weeks",
+          "Do not stop suddenly. No grapefruit. If you take it for longer, ask about your bones."
+        ],
+        [
+          "Loperamide",
+          "Slows mild diarrhoea",
+          "Not with blood in your poo or a fever. Keep to the dose on the packet."
+        ],
+        [
+          "Bile acid binders, such as colestyramine",
+          "Help if bile acids add to the diarrhoea",
+          "Take other medicines at least 1 hour before, or 4 to 6 hours after."
+        ],
+        [
+          "Azathioprine, mercaptopurine or a biologic",
+          "If budesonide does not work or cannot be taken",
+          "Only on a specialist's advice, with regular blood tests."
+        ]
+      ],
+      "also": "Some common medicines are linked with it: ibuprofen and similar painkillers, aspirin, omeprazole, lansoprazole, some antidepressants and some statins. Do not stop one on your own. Ask your GP or pharmacist to go through your list.",
+      "red": [
+        "Fainting, confusion, or feeling too weak to stand",
+        "Sudden, severe tummy pain, or a hard, swollen tummy",
+        "Very heavy bleeding, or large clots",
+        "Vomiting that will not stop",
+        "Chest pain, trouble breathing, or a hot, swollen, painful leg"
+      ],
+      "same": [
+        "Blood in your poo. It is not typical, so it needs a check",
+        "Very dark pee, very little pee, a dry mouth and dizziness",
+        "A high temperature",
+        "Clearly more trips to the toilet than usual"
+      ],
+      "well": [
+        "Drink enough. Rehydration sachets from a pharmacy help",
+        "Less caffeine and alcohol can help",
+        "If you smoke, ask for help to stop",
+        "Ask about lactose if milk makes things worse",
+        "Keep a diary of food and symptoms for two weeks"
+      ],
+      "ask": [
+        "Could one of my medicines make it worse?",
+        "How long will I take budesonide, and how do we bring it down?",
+        "Whom do I call if it comes back?"
+      ]
+    },
+    {
+      "id": "ibdu",
+      "file": "indeterminate-colitis",
+      "title": "IBD unclassified",
+      "lead": "Also called indeterminate colitis. The short version, to keep and to share.",
+      "text": "For when it is not clear yet whether it is Crohn's or ulcerative colitis.",
+      "sources": [
+        {
+          "title": "Indeterminate colitis: update on treatment options (review, 2021)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34876831/"
+        },
+        {
+          "title": "Indeterminate colitis: definition, diagnosis and management (review, 2007)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17229217/"
+        },
+        {
+          "title": "British Society of Gastroenterology guidelines on inflammatory bowel disease in adults (2025)",
+          "url": "https://doi.org/10.1136/gutjnl-2024-334395"
+        },
+        {
+          "title": "Medicines A to Z (NHS)",
+          "url": "https://www.nhs.uk/medicines/"
+        },
+        {
+          "title": "Helpline service: urgent help (Crohn's & Colitis UK)",
+          "url": "https://www.crohnsandcolitis.org.uk/info-support/support-for-you/helpline-service#urgent"
+        }
+      ],
+      "what": [
+        "You have inflammatory bowel disease (IBD) in the large bowel, but the signs do not clearly fit Crohn's disease or ulcerative colitis.",
+        "Treatment can start without a final name, and many medicines work in both. The name may change later, or stay as it is.",
+        "You did not cause it, and nobody can catch it from you."
+      ],
+      "notice": [
+        "Diarrhoea, often with blood or mucus",
+        "Having to rush, also at night",
+        "Tummy pain and cramps",
+        "Tiredness, poor appetite, weight loss",
+        "Sore joints, skin or eye problems"
+      ],
+      "meds": [
+        [
+          "Mesalazine: suppository, enema, foam or tablets",
+          "Settles a mild or moderate flare, and helps you stay well",
+          "Keep taking it when you feel well. Leave 2 hours between it and indigestion remedies."
+        ],
+        [
+          "Steroids: prednisolone, budesonide",
+          "Calm a flare, for a short time",
+          "Never stop them suddenly. Carry your steroid card."
+        ],
+        [
+          "Biologics: injections and drips",
+          "Settle a flare and keep it away",
+          "Tell your team about any infection before the next dose. Ask before a live vaccine."
+        ],
+        [
+          "Azathioprine, mercaptopurine",
+          "Keep the bowel calm. They take 3 to 4 months to work",
+          "Keep them away from milk. Go to every blood test. Protect your skin from the sun."
+        ]
+      ],
+      "also": "Most people are treated in the same way as for ulcerative colitis. If an operation comes up, ask for a full check of the small bowel first.",
+      "red": [
+        "Six or more bloody poos in a day with a fever, a racing heart or feeling very ill",
+        "Very heavy bleeding, or large clots",
+        "Sudden, severe tummy pain, or a hard, swollen tummy",
+        "Vomiting that will not stop, above all if you cannot poo or pass wind",
+        "Fainting, confusion, or feeling too weak to stand",
+        "Chest pain, trouble breathing, or a hot, swollen, painful leg"
+      ],
+      "same": [
+        "A high temperature while you take a medicine that lowers your immune system",
+        "Clearly more trips to the toilet than usual, or new blood",
+        "A painful lump or discharge near your bottom",
+        "A painful red eye, or blurred sight",
+        "Very dark pee, a dry mouth and dizziness",
+        "No steroids left, or you cannot keep them down"
+      ],
+      "well": [
+        "Take your medicine when you feel well too",
+        "You can say \"I have IBD\". It is true, and it is enough",
+        "Ask what is written in your notes",
+        "Ask about paracetamol instead of ibuprofen",
+        "Go to your blood, poo and camera checks"
+      ],
+      "ask": [
+        "Which signs point to Crohn's, and which to colitis?",
+        "Has my small bowel been checked?",
+        "When will we look at this again?"
+      ]
+    }
+  ],
+  "sheets": [
+    {
+      "id": "stool-14",
+      "file": "stool-chart-14-days",
+      "title": "Stool chart, 14 days",
+      "text": "Two weeks on one page: how often, which type, blood, nights and pain.",
+      "sources": [
+        {
+          "title": "Stool form scale as a useful guide to intestinal transit time (Lewis and Heaton, 1997)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9299672/"
+        },
+        {
+          "title": "British Society of Gastroenterology guidelines on inflammatory bowel disease in adults (2025)",
+          "url": "https://doi.org/10.1136/gutjnl-2024-334395"
+        }
+      ]
+    },
+    {
+      "id": "stool-30",
+      "file": "stool-chart-30-days",
+      "title": "Stool chart, 30 days",
+      "text": "A whole month on one page, for a new medicine or your next appointment.",
+      "sources": [
+        {
+          "title": "Stool form scale as a useful guide to intestinal transit time (Lewis and Heaton, 1997)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9299672/"
+        },
+        {
+          "title": "British Society of Gastroenterology guidelines on inflammatory bowel disease in adults (2025)",
+          "url": "https://doi.org/10.1136/gutjnl-2024-334395"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "file": "food-and-symptom-diary",
+      "title": "Food and symptom diary, 14 days",
+      "text": "What you ate and how you felt, to look for patterns with a dietitian.",
+      "sources": [
+        {
+          "title": "European guidelines on microscopic colitis (UEG and EMCG, 2021)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33619914/"
+        },
+        {
+          "title": "British Society of Gastroenterology guidelines on inflammatory bowel disease in adults (2025)",
+          "url": "https://doi.org/10.1136/gutjnl-2024-334395"
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "file": "my-flare-plan",
+      "title": "My flare plan",
+      "text": "What to do on a good day, in a flare and in an emergency. Fill it in with your IBD nurse.",
+      "sources": [
+        {
+          "title": "British Society of Gastroenterology guidelines on inflammatory bowel disease in adults (2025)",
+          "url": "https://doi.org/10.1136/gutjnl-2024-334395"
+        },
+        {
+          "title": "Helpline service: urgent help (Crohn's & Colitis UK)",
+          "url": "https://www.crohnsandcolitis.org.uk/info-support/support-for-you/helpline-service#urgent"
+        }
+      ]
+    },
+    {
+      "id": "steroids",
+      "file": "my-steroid-plan",
+      "title": "My steroid plan",
+      "text": "Your dose week by week, so that nobody has to guess how to step down.",
+      "sources": [
+        {
+          "title": "British Society of Gastroenterology guidelines on inflammatory bowel disease in adults (2025)",
+          "url": "https://doi.org/10.1136/gutjnl-2024-334395"
+        },
+        {
+          "title": "Medicines A to Z (NHS)",
+          "url": "https://www.nhs.uk/medicines/"
+        }
+      ]
+    },
+    {
+      "id": "record",
+      "file": "medicines-tests-and-vaccines",
+      "title": "Medicines, tests and vaccines",
+      "text": "One record for every clinic: what you take, what you tried, your results.",
+      "sources": [
+        {
+          "title": "British Society of Gastroenterology guidelines on inflammatory bowel disease in adults (2025)",
+          "url": "https://doi.org/10.1136/gutjnl-2024-334395"
+        },
+        {
+          "title": "ACG Clinical Guideline: Preventive Care in IBD (2017)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28071656/"
+        }
+      ]
+    },
+    {
+      "id": "visit",
+      "file": "appointment-sheet",
+      "title": "Appointment sheet",
+      "text": "Your three questions before you go in, and what you agreed when you come out.",
+      "sources": [
+        {
+          "title": "British Society of Gastroenterology guidelines on inflammatory bowel disease in adults (2025)",
+          "url": "https://doi.org/10.1136/gutjnl-2024-334395"
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "file": "emergency-card",
+      "title": "Emergency card",
+      "text": "Cut out, fold, keep it in your wallet. A second one for somebody close to you.",
+      "sources": [
+        {
+          "title": "British Society of Gastroenterology guidelines on inflammatory bowel disease in adults (2025)",
+          "url": "https://doi.org/10.1136/gutjnl-2024-334395"
+        },
+        {
+          "title": "Helpline service: urgent help (Crohn's & Colitis UK)",
+          "url": "https://www.crohnsandcolitis.org.uk/info-support/support-for-you/helpline-service#urgent"
+        }
+      ]
+    }
+  ]
+}

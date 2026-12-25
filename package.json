@@ -4,12 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/check-review.mjs && node scripts/build-anatomy.mjs --check",
+    "prebuild": "node scripts/check-review.mjs && node scripts/build-anatomy.mjs --check && node scripts/build-leaflets.mjs --check",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "review": "node scripts/check-review.mjs --list",
     "build:journey": "node scripts/build-journey.mjs",
+    "build:leaflets": "node scripts/build-leaflets.mjs",
     "stills": "node scripts/build-stills.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "test:e2e": "playwright test --trace off"
@@ -29,6 +30,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@fontsource/inter": "^6.0.0",
+    "@fontsource/nunito": "^6.0.0",
     "@playwright/test": "^1.65.2",
     "@types/node": "^22",
     "@types/nodemailer": "^8.0.2",
@@ -38,6 +41,7 @@
     "esbuild": "^0.28.2",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "pdf-lib": "^1.17.1",
     "sharp": "^0.35.6",
     "typescript": "^5"
   },

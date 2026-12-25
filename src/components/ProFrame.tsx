@@ -3,11 +3,14 @@ import Link from "next/link";
 import { signOut } from "@/app/sign-in/actions";
 import { day } from "@/lib/members";
 
-export function ProTabs({ at }: { at: "library" | "materials" }) {
+export function ProTabs({ at }: { at: "library" | "leaflets" | "materials" }) {
   return (
     <nav className="tabs" aria-label="Professional membership">
       <Link href="/professionals/library" aria-current={at === "library" ? "page" : undefined}>
         Library
+      </Link>
+      <Link href="/professionals/leaflets" aria-current={at === "leaflets" ? "page" : undefined}>
+        Leaflets for patients
       </Link>
       <Link href="/professionals/materials" aria-current={at === "materials" ? "page" : undefined}>
         Request materials
