@@ -67,10 +67,13 @@ test("only people with IBD are promised the key", async ({ page }) => {
   await page.goto("/join");
   const why = page.getByLabel("Why are you joining?");
   await why.selectOption("ibd");
-  await expect(page.locator("#join .choice")).toContainText("a radar key");
+  await expect(page.locator("#join .choice")).toContainText("a radar key, a booklet");
   await why.selectOption("family");
   await expect(page.locator("#join .choice")).toContainText("In yours: a member card, a lanyard and a pin.");
-  await expect(page.locator(".kit li", { hasText: "What you need to know" })).toHaveCount(0);
+  await expect(page.locator(".kit-who", { hasText: "If you have IBD" }).getByRole("heading", { name: "Booklet" })).toBeVisible();
+  await expect(page.locator(".kit-who", { hasText: "If you do not have IBD" }).getByRole("heading", { name: "Booklet" })).toHaveCount(0);
+  await page.goto("/donate");
+  await expect(page.getByText("A booklet with the essentials", { exact: false }).first()).toBeAttached();
 });
 
 test("a review counts for the text it was given for, and an open request is not lost", () => {

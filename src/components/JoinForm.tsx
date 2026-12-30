@@ -67,7 +67,7 @@ export function JoinForm() {
             <legend>Would you like the IBD kit? It is free.</legend>
             {reason && (
               <p>
-                <strong>In yours:</strong> {kitFor(reason)}.{!hasIbd(reason) && " The toilet card and the radar key are for people who have IBD."}
+                <strong>In yours:</strong> {kitFor(reason)}.{!hasIbd(reason) && " The toilet card, the radar key and the booklet are for people who have IBD."}
                 {reason === "waiting" && " If you are diagnosed later, write to us and we send you those."}
               </p>
             )}

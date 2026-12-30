@@ -12,7 +12,7 @@ export const CONSENT = "member-2026-12b";
 
 /** The toilet card and the radar key go to people who have told us that they have IBD. Everybody else gets a simple card. */
 export const hasIbd = (reason: string) => reason === "ibd";
-export const kitFor = (reason: string) => (hasIbd(reason) ? "a toilet card, a radar key, a lanyard and a pin" : "a member card, a lanyard and a pin");
+export const kitFor = (reason: string) => (hasIbd(reason) ? "a toilet card, a radar key, a booklet, a lanyard and a pin" : "a member card, a lanyard and a pin");
 
 export type Member = {
   email: string; first_name: string; last_name: string; address: string; postcode: string; reason: string;

@@ -10,6 +10,7 @@ const KITS: { who: string; items: Item[] }[] = [
     items: [
       { name: "Toilet card", text: "It asks staff to let you use a toilet urgently. Shops and cafés do not have to agree, but many do.", art: "card" },
       { name: "Radar key", text: "Opens locked accessible toilets across the UK that are part of the National Key Scheme.", art: "key" },
+      { name: "Booklet", text: "Small, in A5, with the essentials: your condition, your medicines, the danger signs and who to call.", art: "booklets" },
       LANYARD,
       PIN,
     ],
